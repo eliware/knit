@@ -21,7 +21,7 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 6. Set both Discord variables or keep both unset.
 7. Run `npm start`.
 
-Knit listens on TCP port `3456` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
+Knit listens on TCP port `4010` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
 
 ## Start Knit from a container
 
@@ -29,7 +29,7 @@ Use the GHCR image after release publication:
 
 ```sh
 docker pull ghcr.io/eliware/knit:v15.2.1
-docker run --rm -p 3456:3456 \
+docker run --rm -p 4010:4010 \
   --env GITHUB_WEBHOOK_SECRET \
   --env GITHUB_READ_TOKEN \
   --env DISCORD_TOKEN \
@@ -44,7 +44,7 @@ docker run --rm -p 3456:3456 \
 
 Replace each source path with a host file or directory. Put `targets.yaml` in `/path/to/config`. Use the container paths in that file. Set secrets in your container secret store. Do not put secret values in shell history.
 
-The image uses Node.js 26 and listens on TCP port `3456` by default. The image runs Knit. It does not deploy Knit. Use GitOps to deploy a published image by its version tag and recorded digest.
+The image uses Node.js 26 and listens on TCP port `4010` by default. The image runs Knit. It does not deploy Knit. Use GitOps to deploy a published image by its version tag and recorded digest.
 
 ## Configure the GitHub webhook
 

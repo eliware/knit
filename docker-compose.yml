@@ -2,7 +2,7 @@ services:
   knit:
     build: .
     ports:
-      - "${PORT:-3456}:3456"
+      - "${PORT:-4010}:4010"
     env_file:
       - path: .env
         format: raw
@@ -12,19 +12,20 @@ services:
       - ${KNIT_CONFIG_PATH:-./repos}:/etc/knit/config:ro
       - ${HOME}/.ssh/id_rsa:/run/secrets/eliware/ssh/id_rsa:ro
       - ${HOME}/.ssh/known_hosts:/run/secrets/eliware/ssh/known_hosts:ro
-      - ${HOME}/.ssh/eliware_host_ca_ed25519.pub:/run/secrets/eliware/ssh/eliware_host_ca_ed25519.pub:ro
+      - type: bind
+        source: ${HOME}/.ssh/eliware_host_ca_ed25519.pub
+        target: /run/secrets/eliware/ssh/eliware_host_ca_ed25519.pub
+        read_only: true
     restart: unless-stopped
     stop_grace_period: 30s
     init: true
     pull_policy: build
     healthcheck:
       test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3456/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
-        ]
+        - "CMD"
+        - "node"
+        - "-e"
+        - "fetch('http://127.0.0.1:4010/health').then(r=>process.exit(+!r.ok),()=>process.exit(1))"
       interval: 30s
       timeout: 5s
       retries: 3

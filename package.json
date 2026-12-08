@@ -1,6 +1,6 @@
 {
   "name": "@eliware/knit",
-  "version": "15.2.1",
+  "version": "17.0.0",
   "type": "module",
   "description": "GitHub webhook handler and SSH deployment automation tool with Discord notifications, message status, and metadata-aware validation workflows.",
   "keywords": [
@@ -51,17 +51,17 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^15.0.1",
-    "@eliware/discord": "^15.0.2",
-    "@eliware/ssh-client": "^15.0.1",
+    "@eliware/common": "^17.0.0",
+    "@eliware/discord": "^17.0.0",
+    "@eliware/ssh-client": "^17.0.0",
     "body-parser": "^2.4.0",
     "dotenv": "^18.0.10",
-    "express": "^5.1.0",
-    "inquirer": "^14.3.1",
-    "js-yaml": "^5.5.0"
+    "express": "^5.3.0",
+    "inquirer": "^15.0.0",
+    "js-yaml": "^5.5.1"
   },
   "devDependencies": {
-    "@eliware/test": "^15.2.0"
+    "@eliware/test": "^17.0.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -110,7 +110,7 @@
     "url": "https://github.com/eliware/knit/issues"
   },
   "eliware": {
-    "id": "E-1310",
+    "id": "E-4010",
     "apply": [
       "general",
       "application",

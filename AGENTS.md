@@ -38,7 +38,7 @@ Run focused tests first during development.
 Run one test file with `npm test -- tests/path/to/example.test.mjs`.
 Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/path/to/second.test.mjs`.
 Prevent repeated full-suite runs during development.
-Run the full `npm test` suite for final validation before a commit, milestone, or release.
+Run the full `npm test` suite for final validation before a commit.
 
 ## Discord
 
@@ -48,7 +48,7 @@ Use only the `Guilds` intent. Document commands, events, intents, and permission
 
 Image: ghcr.io/eliware/knit
 
-Pull command: docker pull ghcr.io/eliware/knit:v15.2.1
+Pull command: docker pull ghcr.io/eliware/knit:v17.0.0
 
 Supported tags: vMAJOR.MINOR.PATCH
 

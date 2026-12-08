@@ -44,7 +44,7 @@ test("uses the default port and logger", () => {
         },
       }),
     ).toEqual({});
-    expect(listen).toHaveBeenCalledWith(3456, expect.any(Function));
+    expect(listen).toHaveBeenCalledWith(4010, expect.any(Function));
   } finally {
     if (originalPort === undefined) delete process.env.PORT;
     else process.env.PORT = originalPort;

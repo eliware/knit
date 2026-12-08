@@ -12,7 +12,7 @@ Knit reads runtime settings from environment variables. It reads trusted SSH tar
 | `DISCORD_CLIENT_ID`     | As a pair | None                                             | Identifies the Discord application.                                                                       |
 | `KNIT_CONFIG_PATH`      | No        | `repos` under the current directory              | Selects the target configuration directory.                                                               |
 | `KNIT_TARGETS_PATH`     | No        | `targets.yaml` under the configuration directory | Selects the target inventory file. This value overrides `KNIT_CONFIG_PATH`.                               |
-| `PORT`                  | No        | `3456`                                           | Selects the HTTP listener endpoint.                                                                       |
+| `PORT`                  | No        | `4010`                                           | Selects the HTTP listener endpoint.                                                                       |
 
 Keep both Discord values unset to disable Discord notices. Set both values to enable Discord. Knit stops at startup if only one value exists.
 
@@ -28,7 +28,7 @@ GITHUB_WEBHOOK_SECRET=replace-with-a-random-secret
 # Optional: DISCORD_CLIENT_ID=replace-with-the-application-id
 # Optional: KNIT_CONFIG_PATH=./repos
 # Optional: KNIT_TARGETS_PATH=./repos/targets.yaml
-# Optional: PORT=3456
+# Optional: PORT=4010
 ```
 
 Do not commit filled values. Use the container or host secret store for production values.

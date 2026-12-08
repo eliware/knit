@@ -2,7 +2,7 @@ FROM ghcr.io/eliware/centos10-node26:latest
 
 WORKDIR /home/node/knit
 ENV NODE_ENV=production \
-    PORT=3456
+    PORT=4010
 
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
@@ -13,5 +13,5 @@ COPY commands ./commands
 COPY events ./events
 COPY locales ./locales
 
-EXPOSE 3456
+EXPOSE 4010
 CMD ["node", "bin/knit.mjs"]

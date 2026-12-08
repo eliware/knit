@@ -15,7 +15,6 @@ GitHub webhook handler and SSH deployment automation tool with Discord notificat
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Events](#events)
 - [Intents and permissions](#intents-and-permissions)
@@ -39,6 +38,14 @@ Run `npm ci` to install packages. Set runtime values and create the target inven
 
 Run `npm start` to start Knit. Configure the GitHub webhook as described in the [usage guide](docs/usage.md). Read [release notes](RELEASE_NOTES.md) for version changes.
 
+Knit validates targets before it connects. For a branch push, it reads `.knit/deploy.yaml` at the webhook commit and runs the configured commands. It returns HTTP 200 after it verifies and queues a valid request.
+
+The GHCR image runs Knit. The publish workflow runs on version tags and does not set a target platform. GHCR package settings define image visibility and pull access. The publish job uses `GITHUB_TOKEN` with `packages: write`. This permission does not set pull access.
+
+GitOps deploys the published image by immutable version tag and recorded SHA-256 digest. Image publication does not deploy Knit.
+
+Read the [usage guide](docs/usage.md) for startup, webhook behavior, health checks, and shutdown.
+
 ## Development
 
 Read [AGENTS.md](AGENTS.md) and the [specifications index](specs/README.md) before you change files. Keep documentation and records in this repository.
@@ -59,19 +66,9 @@ Keep secrets, credentials, private data, and runtime state out of Git. Knit veri
 
 Set `GITHUB_WEBHOOK_SECRET` at runtime. Set `GITHUB_READ_TOKEN` to read private repository contents. Set both `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` to enable Discord notices.
 
-Set `KNIT_CONFIG_PATH` or `KNIT_TARGETS_PATH` to select the target inventory. Set `PORT` to change the default port, `3456`.
+Set `KNIT_CONFIG_PATH` or `KNIT_TARGETS_PATH` to select the target inventory. Set `PORT` to change the default port, `4010`.
 
 Read the [configuration guide](docs/knit-config-guide.md) for all settings and examples.
-
-## Operations
-
-Knit validates targets before it connects. For a branch push, it reads `.knit/deploy.yaml` at the webhook commit and runs the configured commands. It returns HTTP 200 after it verifies and queues a valid request.
-
-The GHCR image runs Knit. The publish workflow runs on version tags and does not set a target platform. GHCR package settings define image visibility and pull access. The publish job uses `GITHUB_TOKEN` with `packages: write`. This permission does not set pull access.
-
-GitOps deploys the published image by immutable version tag and recorded SHA-256 digest. Image publication does not deploy Knit.
-
-Read the [usage guide](docs/usage.md) for startup, webhook behavior, health checks, and shutdown.
 
 ## Commands
 

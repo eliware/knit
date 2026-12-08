@@ -1,7 +1,7 @@
-version: "15.0"
+version: "17.0"
 description: Requirements for the Knit application.
 directives:
-  - id: E-1310.0
+  - id: E-4010.0
     dos:
       - Accept signed GitHub webhook events at the application endpoint.
       - Return HTTP 200 after Knit adds each valid signed webhook to its queue.
@@ -38,7 +38,7 @@ directives:
       - Do not deploy mutable container tags.
       - Do not run unvalidated repository workflows.
     children:
-      - id: E-1310.0.0
+      - id: E-4010.0.0
         dos:
           - Require a valid GitHub webhook signature before event processing.
           - Preserve request IDs during event processing.
@@ -47,7 +47,7 @@ directives:
         donts:
           - Do not execute deployment commands from unsigned events.
           - Do not report a deployment when the repository target is missing.
-      - id: E-1310.0.1
+      - id: E-4010.0.1
         dos:
           - Load target profiles from the configured YAML inventory.
           - Fetch workflow files from the exact webhook commit.
@@ -55,7 +55,7 @@ directives:
         donts:
           - Do not use a central repository workflow fallback.
           - Do not bypass strict SSH host verification.
-      - id: E-1310.0.2
+      - id: E-4010.0.2
         dos:
           - Run aggregate repository validation through npm test.
           - Keep runtime secrets and private SSH keys outside Git.
