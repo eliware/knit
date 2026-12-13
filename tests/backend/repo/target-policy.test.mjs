@@ -80,3 +80,13 @@ test("rejects a working directory outside its allowed root", () => {
     expect.objectContaining({ target: "dev", stage: "target_validation" }),
   );
 });
+
+test("rejects a working directory that traverses outside its allowed root", () => {
+  const input = options({
+    deploymentOverrides: { cwd: "/opt/app/../../etc" },
+    targetOverrides: { allowedCwdRoot: "/opt/app" },
+  });
+  expect(() => validateDeploymentTarget(input)).toThrow(
+    "Deployment cwd is outside target root: dev",
+  );
+});

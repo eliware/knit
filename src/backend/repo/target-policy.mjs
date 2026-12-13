@@ -1,3 +1,4 @@
+import path from "node:path";
 import __knitModule0 from "./deploymentLog.mjs";
 const { logDeploymentFailure } = __knitModule0;
 
@@ -23,8 +24,10 @@ function validateDeploymentTarget({ deployment, targets, context, log }) {
     });
     throw new Error(`Repository is not approved for target: ${deployment.target}`);
   }
-  const root = target.allowedCwdRoot?.replace(/\/+$/u, "") || "";
-  if (root && !(deployment.cwd === root || deployment.cwd.startsWith(`${root}/`))) {
+  const root = target.allowedCwdRoot ? path.posix.resolve(target.allowedCwdRoot) : "";
+  const cwd = path.posix.resolve(deployment.cwd);
+  const withinRoot = cwd === root || cwd.startsWith(root === "/" ? root : `${root}/`);
+  if (root && !withinRoot) {
     logDeploymentFailure({
       log,
       context,
