@@ -1,13 +1,13 @@
 # Release Notes
 
-## 17.0.0 — 2026-12-07
+## 19.0.0 — 2026-12-13
 
 ### Changed
 
-- Knit updates its runtime and development dependencies.
-- Knit changes the default HTTP port from 3456 to 4010 to match its Eliware ID.
-- Knit aligns package and directive IDs with repository ID 4010.
-- Knit removes the former Docker entrypoint and example files.
+- Knit updates its runtime and development dependencies to current releases.
+- Knit changes its default HTTP port from 3456 to 1100.
+- Knit removes the former container entrypoint and example files.
+- Knit aligns its package, directive IDs, description, keywords, and profiles with repo-map record 1100.
 
 ## 15.2.1 — 2026-11-26
 

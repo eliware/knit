@@ -4,15 +4,28 @@ Knit reads runtime settings from environment variables. It reads trusted SSH tar
 
 ## Environment variables
 
-| Name                    | Required  | Default                                          | Purpose                                                                                                   |
-| ----------------------- | --------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `GITHUB_WEBHOOK_SECRET` | Yes       | None                                             | Checks the GitHub signature.                                                                              |
-| `GITHUB_READ_TOKEN`     | No        | None                                             | Reads private repository files and raises the GitHub API limit. Grant read access to repository contents. |
-| `DISCORD_TOKEN`         | As a pair | None                                             | Starts the Discord bot.                                                                                   |
-| `DISCORD_CLIENT_ID`     | As a pair | None                                             | Identifies the Discord application.                                                                       |
-| `KNIT_CONFIG_PATH`      | No        | `repos` under the current directory              | Selects the target configuration directory.                                                               |
-| `KNIT_TARGETS_PATH`     | No        | `targets.yaml` under the configuration directory | Selects the target inventory file. This value overrides `KNIT_CONFIG_PATH`.                               |
-| `PORT`                  | No        | `4010`                                           | Selects the HTTP listener endpoint.                                                                       |
+| Name                        | Required  | Default                                          | Purpose                                                                                                   |
+| --------------------------- | --------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `GITHUB_WEBHOOK_SECRET`     | Yes       | None                                             | Checks the GitHub signature.                                                                              |
+| `GITHUB_READ_TOKEN`         | No        | None                                             | Reads private repository files and raises the GitHub API limit. Grant read access to repository contents. |
+| `DISCORD_TOKEN`             | As a pair | None                                             | Starts the Discord bot.                                                                                   |
+| `DISCORD_CLIENT_ID`         | As a pair | None                                             | Identifies the Discord application.                                                                       |
+| `KNIT_CONFIG_PATH`          | No        | `repos` under the current directory              | Selects the target configuration directory.                                                               |
+| `KNIT_TARGETS_PATH`         | No        | `targets.yaml` under the configuration directory | Selects the target inventory file. This value overrides `KNIT_CONFIG_PATH`.                               |
+| `PORT`                      | No        | `1100`                                           | Selects the HTTP listener endpoint.                                                                       |
+| `MYSQL_URL`                 | Yes       | None                                             | Connects to the MariaDB 12.3.4 database.                                                                  |
+| `KNIT_SESSION_SECRET`       | Yes       | None                                             | Signs cookies and encrypts stored web sessions. Use 48 random bytes encoded as base64url.                 |
+| `KNIT_LOG_RETENTION_DAYS`   | No        | `30`                                             | Sets how many days Knit keeps run history.                                                                |
+| `KNIT_MAX_RUN_OUTPUT_BYTES` | No        | `67108864`                                       | Limits stored command output for each run.                                                                |
+| `KNIT_API_TOKEN`            | No        | None                                             | Allows bearer token access for API and CLI clients.                                                       |
+| `KNIT_API_URL`              | No        | `http://127.0.0.1:1100`                          | Selects the API URL for the CLI.                                                                          |
+| `KNIT_ENV_PATH`             | No        | `/eliware/knit/.env`                             | Selects the environment file that the CLI reads.                                                          |
+| `ELID_ISSUER_URL`           | Yes       | None                                             | Sets the EliD issuer URL. Use `https://auth.eliware.org`.                                                 |
+| `ELID_CLIENT_ID`            | Yes       | None                                             | Identifies the registered Knit client.                                                                    |
+| `ELID_CLIENT_SECRET`        | Yes       | None                                             | Authenticates Knit with the EliD issuer.                                                                  |
+| `ELID_ALLOWED_SUBJECT`      | Yes       | None                                             | Restricts dashboard access to one EliD subject.                                                           |
+| `ELID_REDIRECT_URI`         | Yes       | None                                             | Sets the registered callback URL. Use `https://knit.eliware.org/auth/callback`.                           |
+| `ELID_SCOPES`               | No        | `openid profile`                                 | Sets the requested EliD scopes.                                                                           |
 
 Keep both Discord values unset to disable Discord notices. Set both values to enable Discord. Knit stops at startup if only one value exists.
 
@@ -23,15 +36,35 @@ Keep optional values unset when you do not use them.
 
 ```dotenv
 GITHUB_WEBHOOK_SECRET=replace-with-a-random-secret
+MYSQL_URL=mysql://knit:replace-with-database-password@127.0.0.1:3306/knit
+KNIT_SESSION_SECRET=replace-with-a-64-character-base64url-secret
+ELID_ISSUER_URL=https://auth.eliware.org
+ELID_CLIENT_ID=knit
+ELID_CLIENT_SECRET=replace-with-the-client-secret
+ELID_ALLOWED_SUBJECT=replace-with-the-allowed-eliD-subject
+ELID_REDIRECT_URI=https://knit.eliware.org/auth/callback
 # Optional: GITHUB_READ_TOKEN=replace-with-a-read-only-token
 # Optional: DISCORD_TOKEN=replace-with-a-bot-token
 # Optional: DISCORD_CLIENT_ID=replace-with-the-application-id
 # Optional: KNIT_CONFIG_PATH=./repos
 # Optional: KNIT_TARGETS_PATH=./repos/targets.yaml
-# Optional: PORT=4010
+# Optional: PORT=1100
+# Optional: KNIT_API_TOKEN=replace-with-a-long-random-token
+# Optional: KNIT_API_URL=http://127.0.0.1:1100
+# Optional: KNIT_ENV_PATH=/eliware/knit/.env
+# Optional: KNIT_LOG_RETENTION_DAYS=30
+# Optional: KNIT_MAX_RUN_OUTPUT_BYTES=67108864
 ```
 
 Do not commit filled values. Use the container or host secret store for production values.
+
+Create the `knit` database in MariaDB 12.3.4, then apply [`schema.sql`](../schema.sql) with `mysql -D knit < schema.sql`. Knit checks for schema version 1 at startup. Set `MYSQL_URL` to the database connection string. For production, add a URL-encoded `ssl` query value with verified TLS options. Knit rejects production connections without verified TLS.
+
+For a TLS connection, encode the SSL options as JSON in the URL. Use `ssl=%7B%22minVersion%22%3A%22TLSv1.2%22%7D` to require TLS 1.2 or later. Knit rejects duplicate SSL values and disabled certificate checks.
+
+Knit stores run data, redacted command output, and encrypted EliD sessions in MariaDB. It hashes session IDs before storage. Set `KNIT_SESSION_SECRET` to 48 random bytes encoded as base64url. Create a value with `node --input-type=module -e "import { randomBytes } from 'node:crypto'; console.log(randomBytes(48).toString('base64url'))"`. Keep a copy of the secret in the runtime secret store because Knit cannot read existing sessions after the secret changes.
+
+Knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It caps stored command output for each run according to `KNIT_MAX_RUN_OUTPUT_BYTES`. When a run exceeds that cap, Knit stores an omission message and marks the run as failed.
 
 ## Target inventory
 

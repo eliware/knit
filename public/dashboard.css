@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  background: #101820;
+  color: #edf2f4;
+}
+main {
+  width: min(1100px, 92vw);
+  margin: 3rem auto;
+}
+header,
+.run-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+button,
+a.button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1rem;
+  background: #33a6a0;
+  color: #071a1a;
+  font: inherit;
+  cursor: pointer;
+}
+.run-list {
+  align-items: stretch;
+  flex-direction: column;
+}
+.run-list button {
+  text-align: left;
+}
+pre {
+  overflow: auto;
+  padding: 1rem;
+  background: #17232c;
+  white-space: pre-wrap;
+}
+#message {
+  color: #ffbf69;
+}

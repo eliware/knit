@@ -2,7 +2,7 @@
 
 ## @eliware/knit [![License](https://img.shields.io/github/license/eliware/knit)](https://github.com/eliware/knit/blob/main/LICENSE) [![CI](https://github.com/eliware/knit/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/knit/actions/workflows/ci.yaml)
 
-GitHub webhook handler and SSH deployment automation tool with Discord notifications, message status, and metadata-aware validation workflows.
+Validates GitHub webhooks, runs SSH deployments, stores redacted logs in SQL, and offers an authenticated API, a dashboard, CLI, and Discord visibility sync.
 
 ## Table of Contents
 
@@ -16,8 +16,14 @@ GitHub webhook handler and SSH deployment automation tool with Discord notificat
 - [Security](#security)
 - [Configuration](#configuration)
 - [Commands](#commands)
+- [Exit codes](#exit-codes)
 - [Events](#events)
 - [Intents and permissions](#intents-and-permissions)
+- [Routes](#routes)
+- [Assets](#assets)
+- [Development server](#development-server)
+- [Build](#build)
+- [Deployment](#deployment)
 - [Support](#support)
 - [Links](#links)
 - [License](#license)
@@ -28,7 +34,7 @@ Knit validates GitHub signatures and trusted targets. It runs repository command
 
 ## Requirements
 
-Use Node.js 26 or later and npm 12 or later. Provide a GitHub webhook secret and a target inventory. Configure Discord to enable notices.
+Use Node.js 26 or later, npm 12 or later, and MariaDB 12.3.4. Provide a GitHub webhook secret, a target inventory, an EliD client, and a database connection. Configure Discord to enable notices.
 
 ## Setup
 
@@ -66,13 +72,25 @@ Keep secrets, credentials, private data, and runtime state out of Git. Knit veri
 
 Set `GITHUB_WEBHOOK_SECRET` at runtime. Set `GITHUB_READ_TOKEN` to read private repository contents. Set both `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` to enable Discord notices.
 
-Set `KNIT_CONFIG_PATH` or `KNIT_TARGETS_PATH` to select the target inventory. Set `PORT` to change the default port, `4010`.
+Set `KNIT_CONFIG_PATH` or `KNIT_TARGETS_PATH` to select the target inventory. Set `PORT` to change the default port, `1100`.
+
+Set `MYSQL_URL` and `KNIT_SESSION_SECRET` for MariaDB run history and encrypted sessions. Apply [`schema.sql`](schema.sql) to the MariaDB 12.3.4 database before startup.
+
+Set `ELID_ISSUER_URL`, `ELID_CLIENT_ID`, `ELID_CLIENT_SECRET`, `ELID_ALLOWED_SUBJECT`, `ELID_REDIRECT_URI`, and `ELID_SCOPES` for EliD sign-in. Knit allows only the configured EliD subject. Set `https://knit.eliware.org/auth/callback` as the client callback URL. Store the client secret and allowed subject in the runtime secret manager.
 
 Read the [configuration guide](docs/knit-config-guide.md) for all settings and examples.
 
 ## Commands
 
-The `/help` command replies with a localized summary of Knit. Knit handles signed GitHub events and deployment notices.
+Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access. Set `KNIT_API_URL` when the API does not use `http://127.0.0.1:1100`. Read the [CLI guide](docs/usage.md#use-the-cli) for commands and exit codes. The Discord `/help` command explains webhook and deployment notices.
+
+## Exit codes
+
+| Code | Meaning                                                   |
+| ---- | --------------------------------------------------------- |
+| `0`  | The CLI completed a request or displayed help or version. |
+| `1`  | Knit could not contact or authenticate with the API.      |
+| `2`  | The CLI received an unsupported command or missing input. |
 
 ## Events
 
@@ -83,6 +101,26 @@ For GitHub push events, Knit runs configured branch deployments and sends a resu
 ## Intents and permissions
 
 Knit uses only the `Guilds` intent. Grant the bot the `Administrator` permission so it can access all channels. Do not add the bot to channel allowlists.
+
+## Routes
+
+Knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /` for GitHub webhooks. Authenticated API routes list runs, show run details, and read step logs. EliD sign-in protects dashboard data.
+
+## Assets
+
+Store dashboard source code in `src/frontend/`. Store shared code in `src/shared/`. Store server code in `src/backend/`, CLI code in `src/cli/`, and Discord code in `src/discord/`. Store generated bundles in `dist/`. Do not commit generated bundles.
+
+## Development server
+
+Run `npm start` to start Knit on port `1100`. Set `PORT` to select a different port.
+
+## Build
+
+Run `npm run build` to create the dashboard bundle in `dist/`.
+
+## Deployment
+
+The GHCR workflow publishes the image for version tags. Use the immutable version tag and recorded SHA-256 digest in GitOps. Image publication does not deploy Knit.
 
 ## Support
 

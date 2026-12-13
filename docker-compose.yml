@@ -2,7 +2,7 @@ services:
   knit:
     build: .
     ports:
-      - "${PORT:-4010}:4010"
+      - "${PORT:-1100}:1100"
     env_file:
       - path: .env
         format: raw
@@ -25,7 +25,7 @@ services:
         - "CMD"
         - "node"
         - "-e"
-        - "fetch('http://127.0.0.1:4010/health').then(r=>process.exit(+!r.ok),()=>process.exit(1))"
+        - "fetch('http://127.0.0.1:1100/health').then(r=>process.exit(+!r.ok),()=>process.exit(1))"
       interval: 30s
       timeout: 5s
       retries: 3

@@ -40,15 +40,24 @@ Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/pat
 Prevent repeated full-suite runs during development.
 Run the full `npm test` suite for final validation before a commit.
 
+## CLI
+
+Keep `--help` and `--version` read-only.
+Document each CLI command and its exit code.
+
 ## Discord
 
 Use only the `Guilds` intent. Document commands, events, intents, and permissions in README.md.
+
+## Web
+
+Keep routes, assets, build settings, and deployment guidance aligned with the application.
 
 ## GHCR publication
 
 Image: ghcr.io/eliware/knit
 
-Pull command: docker pull ghcr.io/eliware/knit:v17.0.0
+Pull command: docker pull ghcr.io/eliware/knit:v19.0.0
 
 Supported tags: vMAJOR.MINOR.PATCH
 

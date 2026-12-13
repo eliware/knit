@@ -5,7 +5,10 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 ## Requirements
 
 - Use Node.js 26 or later.
+- Use MariaDB 12.3.4 for run history and web sessions.
 - Provide a GitHub webhook secret.
+- Provide a MariaDB connection URL and a session secret.
+- Create a Knit client at `https://auth.eliware.org`.
 - Provide a valid target inventory.
 - Allow outbound network access to GitHub and each SSH target.
 - Configure Discord to receive Discord notices.
@@ -16,21 +19,29 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 1. Install Node.js 26 or later.
 2. Clone this repository.
 3. Run `npm ci` in the repository directory.
-4. Create the target inventory. Read the [configuration guide](knit-config-guide.md).
-5. Set `GITHUB_WEBHOOK_SECRET` in the runtime environment.
-6. Set both Discord variables or keep both unset.
-7. Run `npm start`.
+4. Create the `knit` MariaDB database and apply [`schema.sql`](../schema.sql).
+5. Create the target inventory. Read the [configuration guide](knit-config-guide.md).
+6. Set the required values in the runtime environment. Read the [configuration guide](knit-config-guide.md).
+7. Set both Discord variables or keep both unset.
+8. Run `npm start`.
 
-Knit listens on TCP port `4010` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
+Knit listens on TCP port `1100` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
 
 ## Start Knit from a container
 
 Use the GHCR image after release publication:
 
 ```sh
-docker pull ghcr.io/eliware/knit:v15.2.1
-docker run --rm -p 4010:4010 \
+docker pull ghcr.io/eliware/knit:${KNIT_VERSION}
+docker run --rm -p 1100:1100 \
   --env GITHUB_WEBHOOK_SECRET \
+  --env MYSQL_URL \
+  --env KNIT_SESSION_SECRET \
+  --env ELID_ISSUER_URL \
+  --env ELID_CLIENT_ID \
+  --env ELID_CLIENT_SECRET \
+  --env ELID_ALLOWED_SUBJECT \
+  --env ELID_REDIRECT_URI \
   --env GITHUB_READ_TOKEN \
   --env DISCORD_TOKEN \
   --env DISCORD_CLIENT_ID \
@@ -39,12 +50,13 @@ docker run --rm -p 4010:4010 \
   --mount type=bind,src=/path/to/ssh/id_rsa,dst=/run/secrets/eliware/ssh/id_rsa,readonly \
   --mount type=bind,src=/path/to/ssh/known_hosts,dst=/run/secrets/eliware/ssh/known_hosts,readonly \
   --mount type=bind,src=/path/to/ssh/eliware_host_ca_ed25519.pub,dst=/run/secrets/eliware/ssh/eliware_host_ca_ed25519.pub,readonly \
-  ghcr.io/eliware/knit:v15.2.1
+  ghcr.io/eliware/knit:${KNIT_VERSION}
 ```
 
-Replace each source path with a host file or directory. Put `targets.yaml` in `/path/to/config`. Use the container paths in that file. Set secrets in your container secret store. Do not put secret values in shell history.
+Replace each source path with a host file or directory. Put `targets.yaml` in `/path/to/config`. Use the container paths in that file. Apply `schema.sql` to MariaDB before startup. Set secrets in your container secret store. Do not put secret values in shell history.
 
-The image uses Node.js 26 and listens on TCP port `4010` by default. The image runs Knit. It does not deploy Knit. Use GitOps to deploy a published image by its version tag and recorded digest.
+The image uses Node.js 26 and listens on TCP port `1100` by default. Set `KNIT_VERSION` to a published version. The image runs Knit. It does not deploy Knit.
+Use GitOps to deploy the image by its immutable version tag and recorded digest.
 
 ## Configure the GitHub webhook
 
@@ -73,6 +85,22 @@ For a tag push, Knit sends a notice when the tag matches a configured `tags` ent
 Knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. Knit ignores events without a repository name or a resolved target.
 
 Knit does not retry a failed webhook request. Knit ignores a repeated webhook ID after it queues that request. A processing failure appears in the application logs and, when configured, in Discord.
+
+## Use the CLI
+
+Set `KNIT_API_TOKEN` before you use the CLI. Set `KNIT_API_URL` when Knit does not use `http://127.0.0.1:1100`. The CLI reads `/eliware/knit/.env` by default. Set `KNIT_ENV_PATH` to select a separate environment file.
+
+| Command                     | Result                                     | Exit code                          |
+| --------------------------- | ------------------------------------------ | ---------------------------------- |
+| `knit-cli --help`           | Prints command help.                       | `0`                                |
+| `knit-cli --version`        | Prints the package version.                | `0`                                |
+| `knit-cli runs`             | Lists recent runs.                         | `0` on success, `1` on API failure |
+| `knit-cli run ID`           | Shows one run and its steps.               | `0` on success, `1` on API failure |
+| `knit-cli logs ID`          | Prints stored steps as JSON lines.         | `0` on success, `1` on API failure |
+| `knit-cli logs ID --follow` | Polls until the run reaches a final state. | `0` on success, `1` on API failure |
+| Any unsupported command     | Prints an error and command help.          | `2`                                |
+
+The CLI uses `KNIT_API_TOKEN` as a bearer token. Keep that token in the runtime secret store.
 
 ## SSH environment values
 

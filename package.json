@@ -1,42 +1,45 @@
 {
   "name": "@eliware/knit",
-  "version": "17.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "GitHub webhook handler and SSH deployment automation tool with Discord notifications, message status, and metadata-aware validation workflows.",
+  "description": "Validates GitHub webhooks, runs SSH deployments, stores redacted logs in SQL, and offers an authenticated API, a dashboard, CLI, and Discord visibility sync.",
   "keywords": [
-    "knit",
-    "nodejs",
-    "webhook",
-    "github",
-    "deployment",
+    "api",
     "automation",
-    "ssh",
-    "kubernetes",
-    "argo-cd",
-    "validation",
+    "cli",
+    "dashboard",
+    "deployment",
     "discord",
-    "ci",
-    "cd",
+    "github",
     "github-webhooks",
-    "webhook-handler",
-    "self-hosted"
+    "logs",
+    "nodejs",
+    "observability",
+    "run-history",
+    "sql",
+    "ssh",
+    "web"
   ],
   "private": true,
   "main": "bin/knit.mjs",
   "bin": {
-    "knit": "./bin/knit.mjs"
+    "knit": "./bin/knit.mjs",
+    "knit-cli": "./bin/knit-cli.mjs"
   },
   "files": [
     "src/",
     "assets/",
+    "public/",
     "docs/",
+    "webpack.config.mjs",
     "README.md",
     "AGENTS.md",
     "LICENSE",
     "RELEASE_NOTES.md",
     "bin/",
     "specs/",
-    ".env.example"
+    ".env.example",
+    "schema.sql"
   ],
   "scripts": {
     "start": "node bin/knit.mjs",
@@ -45,23 +48,35 @@
     "audit": "eliware-test --audit",
     "format": "eliware-test --format",
     "format:check": "eliware-test --format-check",
-    "pack": "npm pack --dry-run"
+    "pack": "npm pack --dry-run",
+    "prebuild": "webpack-cli --version",
+    "build": "webpack --config webpack.config.mjs",
+    "lighthouse": "lighthouse http://127.0.0.1:1100 --only-categories=performance,best-practices,seo,accessibility --output=json --output-path=artifacts/lighthouse.json --chrome-flags=--headless && node bin/pwa-audit.mjs",
+    "screenshots": "node bin/screenshots.mjs",
+    "puppeteer": "puppeteer browsers install chrome"
   },
   "engines": {
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0",
-    "@eliware/discord": "^17.0.0",
-    "@eliware/ssh-client": "^17.0.0",
-    "body-parser": "^2.4.0",
+    "@eliware/common": "^19.0.0",
+    "@eliware/discord": "^19.0.0",
+    "@eliware/elid-client": "^19.0.0",
+    "@eliware/ssh-client": "^19.0.0",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/session": "^11.2.2",
     "dotenv": "^18.0.10",
-    "express": "^5.3.0",
+    "fastify": "^5.12.9",
     "inquirer": "^15.0.0",
-    "js-yaml": "^5.5.1"
+    "js-yaml": "^5.6.0",
+    "lighthouse": "^13.8.0",
+    "mysql2": "^3.26.6",
+    "puppeteer": "^26.1.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0"
+    "@eliware/test": "^19.0.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -110,10 +125,13 @@
     "url": "https://github.com/eliware/knit/issues"
   },
   "eliware": {
-    "id": "E-4010",
+    "id": "E-1100",
     "apply": [
       "general",
       "application",
+      "database",
+      "cli",
+      "web",
       "discord",
       "ghcr-published"
     ]

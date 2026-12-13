@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Knit is a GitHub webhook handler and SSH deployment automation tool."
+      content="Knit stores redacted deployment runs and serves an authenticated history dashboard."
     />
-    <title>Knit · GitHub deployment automation</title>
+    <title>Knit · Deployment history</title>
     <link rel="stylesheet" href="/assets/landing-page.css" />
+    <link rel="stylesheet" href="/public/dashboard.css" />
+    <script src="/dist/dashboard.js" defer></script>
   </head>
   <body>
     <main>
@@ -19,43 +21,25 @@
         <a class="nav-link" href="/health">System status ↗</a>
       </nav>
       <section class="hero">
-        <div class="eyebrow">GitHub → SSH → Discord</div>
-        <h1>Ship the signal.<br />Deploy the work.</h1>
-        <p class="lede">
-          Knit receives signed GitHub events, deploys configured repositories over verified SSH
-          targets, and keeps your team in the loop.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/eliware/knit">View the project ↗</a>
-          <a class="button" href="/health">Check health</a>
+        <div class="eyebrow">Run history</div>
+        <h1>Deployment runs</h1>
+        <p class="lede">Review recent deployments, ordered command steps, and redacted logs.</p>
+        <div id="login" hidden>
+          <a class="button primary" href="/auth/login">Sign in with EliD</a>
+        </div>
+        <div id="dashboard" hidden>
+          <header>
+            <h2>Recent runs</h2>
+            <button id="refresh">Refresh</button>
+          </header>
+          <p id="message" role="status"></p>
+          <div id="runs" class="run-list"></div>
+          <section id="details"></section>
         </div>
       </section>
-      <section class="grid" aria-label="Knit capabilities">
-        <article class="card">
-          <div class="icon">⌁</div>
-          <h2>Webhook native</h2>
-          <p>
-            Signed GitHub events arrive at <code>POST /</code> and are routed by repository or
-            organization.
-          </p>
-        </article>
-        <article class="card">
-          <div class="icon">↗</div>
-          <h2>SSH deployments</h2>
-          <p>
-            Sequential targets, strict host verification, and repository-specific deployment
-            workflows.
-          </p>
-        </article>
-        <article class="card">
-          <div class="icon">✦</div>
-          <h2>Discord updates</h2>
-          <p>
-            Deployment results are posted directly to configured Discord channels by the Knit bot.
-          </p>
-        </article>
-      </section>
-      <footer><span>Running Knit {{VERSION}}</span><span>Ready to weave</span></footer>
+      <footer>
+        <span>Running Knit {{VERSION}}</span><span><a href="/health">System status</a></span>
+      </footer>
     </main>
   </body>
 </html>
