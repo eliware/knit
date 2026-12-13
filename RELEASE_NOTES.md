@@ -2,12 +2,34 @@
 
 ## 19.0.0 — 2026-12-13
 
+### Added
+
+- Knit provides an authenticated dashboard for deployment run history, step results, and stored output.
+- Knit stores run history and encrypted EliD web sessions in MariaDB.
+- Knit provides a CLI to list runs, inspect a run, and read or follow its logs.
+- The container image builds and serves the dashboard bundle.
+
 ### Changed
 
-- Knit updates its runtime and development dependencies to current releases.
-- Knit changes its default HTTP port from 3456 to 1100.
-- Knit removes the former container entrypoint and example files.
-- Knit aligns its package, directive IDs, description, keywords, and profiles with repo-map record 1100.
+- Knit requires MariaDB 12.3.4 and Node.js 26 or later.
+- Knit listens on port 1100 by default.
+- Knit returns HTTP 503 from `/health` when MariaDB is unavailable.
+- Knit requires HTTPS for remote CLI API requests with a bearer token.
+
+### Breaking changes
+
+- Knit removes the `knit.service` systemd unit and the Docker entrypoint. Start Knit with the container command or run `npm start` under a process manager.
+- The default HTTP port changes from 3456 to 1100. Update host and container port mappings when upgrading.
+
+### Migration
+
+- Before startup, create the MariaDB database, apply `schema.sql`, and set the required database, session, EliD, and run ID settings from the configuration guide.
+- Set a unique `KNIT_SNOWFLAKE_WORKER_ID` and `KNIT_SNOWFLAKE_PROCESS_ID` pair for each active Knit process. Use values from 0 through 31.
+
+### Security
+
+- Knit restricts dashboard sign-in to the configured EliD subject and encrypts session data stored in MariaDB.
+- Knit rejects deployment working directories that resolve outside the target's `allowedCwdRoot`.
 
 ## 15.2.1 — 2026-11-26
 

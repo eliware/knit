@@ -17,8 +17,10 @@ Knit reads runtime settings from environment variables. It reads trusted SSH tar
 | `KNIT_SESSION_SECRET`       | Yes       | None                                             | Signs cookies and encrypts stored web sessions. Use 48 random bytes encoded as base64url.                 |
 | `KNIT_LOG_RETENTION_DAYS`   | No        | `30`                                             | Sets how many days Knit keeps run history.                                                                |
 | `KNIT_MAX_RUN_OUTPUT_BYTES` | No        | `67108864`                                       | Limits stored command output for each run.                                                                |
+| `KNIT_SNOWFLAKE_WORKER_ID`  | Yes       | None                                             | Sets the run ID worker value from 0 to 31.                                                                |
+| `KNIT_SNOWFLAKE_PROCESS_ID` | Yes       | None                                             | Sets the run ID process value from 0 to 31. Use a unique pair for each active Knit process.               |
 | `KNIT_API_TOKEN`            | No        | None                                             | Allows bearer token access for API and CLI clients.                                                       |
-| `KNIT_API_URL`              | No        | `http://127.0.0.1:1100`                          | Selects the API URL for the CLI.                                                                          |
+| `KNIT_API_URL`              | No        | `http://127.0.0.1:1100`                          | Selects the CLI API URL. Use HTTPS for remote URLs.                                                       |
 | `KNIT_ENV_PATH`             | No        | `/eliware/knit/.env`                             | Selects the environment file that the CLI reads.                                                          |
 | `ELID_ISSUER_URL`           | Yes       | None                                             | Sets the EliD issuer URL. Use `https://auth.eliware.org`.                                                 |
 | `ELID_CLIENT_ID`            | Yes       | None                                             | Identifies the registered Knit client.                                                                    |
@@ -38,6 +40,8 @@ Keep optional values unset when you do not use them.
 GITHUB_WEBHOOK_SECRET=replace-with-a-random-secret
 MYSQL_URL=mysql://knit:replace-with-database-password@127.0.0.1:3306/knit
 KNIT_SESSION_SECRET=replace-with-a-64-character-base64url-secret
+KNIT_SNOWFLAKE_WORKER_ID=1
+KNIT_SNOWFLAKE_PROCESS_ID=1
 ELID_ISSUER_URL=https://auth.eliware.org
 ELID_CLIENT_ID=knit
 ELID_CLIENT_SECRET=replace-with-the-client-secret

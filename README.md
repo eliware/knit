@@ -82,7 +82,7 @@ Read the [configuration guide](docs/knit-config-guide.md) for all settings and e
 
 ## Commands
 
-Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access. Set `KNIT_API_URL` when the API does not use `http://127.0.0.1:1100`. Read the [CLI guide](docs/usage.md#use-the-cli) for commands and exit codes. The Discord `/help` command explains webhook and deployment notices.
+Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access. Set `KNIT_API_URL` when the API does not use `http://127.0.0.1:1100`. Use HTTPS for remote API URLs. Read the [CLI guide](docs/usage.md#use-the-cli) for commands and exit codes. The Discord `/help` command explains webhook and deployment notices.
 
 ## Exit codes
 
@@ -104,7 +104,7 @@ Knit uses only the `Guilds` intent. Grant the bot the `Administrator` permission
 
 ## Routes
 
-Knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /` for GitHub webhooks. Authenticated API routes list runs, show run details, and read step logs. EliD sign-in protects dashboard data.
+Knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /` for GitHub webhooks. The health route returns HTTP 503 when MariaDB is unavailable. Authenticated API routes list runs, show run details, and read step logs. EliD sign-in protects dashboard data.
 
 ## Assets
 

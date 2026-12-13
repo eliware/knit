@@ -42,6 +42,8 @@ docker run --rm -p 1100:1100 \
   --env ELID_CLIENT_SECRET \
   --env ELID_ALLOWED_SUBJECT \
   --env ELID_REDIRECT_URI \
+  --env KNIT_SNOWFLAKE_WORKER_ID \
+  --env KNIT_SNOWFLAKE_PROCESS_ID \
   --env GITHUB_READ_TOKEN \
   --env DISCORD_TOKEN \
   --env DISCORD_CLIENT_ID \
