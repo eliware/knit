@@ -198,19 +198,16 @@ describe("backend main", () => {
     exit.mockRestore();
   });
 
-  test("starts automatically outside the test environment", async () => {
+  test("does not start automatically when imported", async () => {
     const previousEnvironment = process.env.NODE_ENV;
     process.env.NODE_ENV = "development";
-    validateAll.mockResolvedValueOnce(false);
-    const exit = jest.spyOn(process, "exit").mockImplementation(() => undefined);
     try {
       await import("../../src/backend/main.mjs?automatic-start-test");
       await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
-      expect(exit).toHaveBeenCalledWith(1);
+      expect(validateAll).not.toHaveBeenCalled();
     } finally {
-      exit.mockRestore();
       if (previousEnvironment === undefined) delete process.env.NODE_ENV;
       else process.env.NODE_ENV = previousEnvironment;
     }

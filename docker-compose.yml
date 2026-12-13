@@ -2,12 +2,13 @@ services:
   knit:
     build: .
     ports:
-      - "${PORT:-1100}:1100"
+      - "${PORT:-1100}:${PORT:-1100}"
     env_file:
       - path: .env
         format: raw
     environment:
       KNIT_CONFIG_PATH: /etc/knit/config
+      PORT: "${PORT:-1100}"
     volumes:
       - ${KNIT_CONFIG_PATH:-./repos}:/etc/knit/config:ro
       - ${HOME}/.ssh/id_rsa:/run/secrets/eliware/ssh/id_rsa:ro
@@ -25,7 +26,9 @@ services:
         - "CMD"
         - "node"
         - "-e"
-        - "fetch('http://127.0.0.1:1100/health').then(r=>process.exit(+!r.ok),()=>process.exit(1))"
+        - >-
+          fetch('http://127.0.0.1/'+process.env.PORT+'/health')
+          .then(r=>process.exit(!r.ok),()=>process.exit(1))
       interval: 30s
       timeout: 5s
       retries: 3

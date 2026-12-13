@@ -56,6 +56,7 @@ async function main({
     const app = await createApp({
       log,
       runStore,
+      database,
       sessionStore: sessionPersistence.store,
       sessionSecret: process.env.KNIT_SESSION_SECRET,
       authClient,
@@ -92,8 +93,6 @@ function start(runtime) {
     process.exit(1);
   });
 }
-
-if (process.env.NODE_ENV !== "test") start();
 
 export default main;
 Object.assign(main, { main, start });

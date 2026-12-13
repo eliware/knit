@@ -40,6 +40,7 @@ async function createApp({
   webhookProcessorFactory = createWebhookProcessor,
   publisher,
   runStore,
+  database,
   sessionStore,
   sessionSecret,
   authClient,
@@ -59,7 +60,14 @@ async function createApp({
   await registerKnitSession(app, { secret: sessionSecret, store: sessionStore });
   const processor = webhookProcessorFactory({ publisher, runStore, log });
   app.get("/", async (_request, reply) => reply.type("text/html").send(renderLandingPage(version)));
-  app.get("/health", async (_request, reply) => reply.send({ status: "ok", version }));
+  app.get("/health", async (_request, reply) => {
+    try {
+      await database.execute("SELECT 1");
+      return reply.send({ status: "ok", version });
+    } catch {
+      return reply.code(503).send({ status: "unavailable", version });
+    }
+  });
   app.post("/", async (request, reply) => processor.process(request, reply));
   configureStaticRoutes(app, readFile);
 

@@ -26,6 +26,7 @@ function createDependencies(overrides = {}) {
       getRun: jest.fn().mockResolvedValue({ id: "123", status: "succeeded" }),
       getSteps: jest.fn().mockResolvedValue([{ position: 1, stdout: "done" }]),
     },
+    database: { execute: jest.fn().mockResolvedValue([[{ 1: 1 }]]) },
     webhookProcessorFactory: () => ({
       process: (_request, reply) => reply.code(202).send("accepted"),
     }),
@@ -54,6 +55,15 @@ test("returns health status and version", async () => {
     const response = await app.inject({ method: "GET", url: "/health" });
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({ status: "ok", version: "9.9.9" });
+  });
+});
+
+test("reports the application as unavailable when MariaDB is unavailable", async () => {
+  const database = { execute: jest.fn().mockRejectedValue(new Error("database unavailable")) };
+  await withApp({ database }, async (app) => {
+    const response = await app.inject({ method: "GET", url: "/health" });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toEqual({ status: "unavailable", version: "19.0.0" });
   });
 });
 

@@ -71,7 +71,7 @@ Knit also has handlers for other GitHub event types. The current installation us
 
 ## Check Knit status
 
-Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. Open `GET /` to view the application page. GitHub sends events to `POST /`.
+Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. Knit returns HTTP 503 when MariaDB is unavailable. Open `GET /` to view the application page. GitHub sends events to `POST /`.
 
 Knit returns HTTP 200 after it verifies and queues a valid request. It does not wait for event processing to complete. Knit rejects a missing or invalid signature with HTTP 400. It rejects malformed JSON with HTTP 400.
 If the 1,000-task pending queue is full, Knit returns HTTP 503 immediately and does not queue the request.
@@ -88,7 +88,7 @@ Knit does not retry a failed webhook request. Knit ignores a repeated webhook ID
 
 ## Use the CLI
 
-Set `KNIT_API_TOKEN` before you use the CLI. Set `KNIT_API_URL` when Knit does not use `http://127.0.0.1:1100`. The CLI reads `/eliware/knit/.env` by default. Set `KNIT_ENV_PATH` to select a separate environment file.
+Set `KNIT_API_TOKEN` before you use the CLI. Set `KNIT_API_URL` when Knit does not use `http://127.0.0.1:1100`. Use HTTPS for remote API URLs. The CLI reads `/eliware/knit/.env` by default. Set `KNIT_ENV_PATH` to select a separate environment file.
 
 | Command                     | Result                                     | Exit code                          |
 | --------------------------- | ------------------------------------------ | ---------------------------------- |
