@@ -47,6 +47,7 @@ function createTargetLoader({ targetsPath = defaultPath, fsModule = fs, log = lo
 }
 const defaultTargetLoader = createTargetLoader();
 export default createTargetLoader;
+export { defaultTargetLoader };
 Object.assign(createTargetLoader, {
   createTargetLoader,
   defaultTargetLoader,

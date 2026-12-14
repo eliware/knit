@@ -1,6 +1,7 @@
 import "../../test-fixtures/silenceConsole.mjs";
 import { jest } from "@jest/globals";
 import { target } from "../../test-fixtures/repo.mjs";
+import { defaultTargetLoader } from "../../src/backend/targetLoader.mjs";
 import __knitModule0 from "../../src/backend/targetLoader.mjs";
 const { createTargetLoader } = __knitModule0;
 const inventoryYaml = [
@@ -9,6 +10,11 @@ const inventoryYaml = [
   "  dev:",
   ...Object.entries(target).map(([field, value]) => `    ${field}: ${value}`),
 ].join("\n");
+test("exports the default loader as a named ESM export", () => {
+  expect(typeof defaultTargetLoader.load).toBe("function");
+  expect(typeof defaultTargetLoader.validateAll).toBe("function");
+});
+
 test("loads and caches the trusted target inventory", () => {
   const fsModule = {
     readFileSync: jest.fn().mockReturnValue(inventoryYaml),
