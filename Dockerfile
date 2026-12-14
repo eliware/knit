@@ -14,7 +14,6 @@ COPY public ./public
 COPY src ./src
 COPY webpack.config.mjs ./webpack.config.mjs
 RUN npm run build
-COPY dist ./dist
 COPY bin ./bin
 COPY assets ./assets
 
