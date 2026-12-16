@@ -1,7 +1,7 @@
 import { createHmac, randomBytes } from "node:crypto";
 import { jest } from "@jest/globals";
 import createApp from "../../src/backend/app.mjs";
-import createWebhookProcessor from "../../src/backend/webhookProcessor.mjs";
+import createWebhookProcessor from "../../src/backend/webhook/processor.mjs";
 
 function createDependencies(overrides = {}) {
   const sessionStore = {

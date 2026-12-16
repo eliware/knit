@@ -1,8 +1,8 @@
 import "../../../test-fixtures/silenceConsole.mjs";
 import { jest } from "@jest/globals";
-import __knitModule0 from "../../../src/backend/publisherQueue.mjs";
+import __knitModule0 from "../../../src/backend/publisher/queue.mjs";
 import __knitModule1 from "../../../src/backend/publisher/task-drainer.mjs";
-import __knitModule2 from "../../../src/backend/publisherState.mjs";
+import __knitModule2 from "../../../src/backend/publisher/state.mjs";
 const { enqueuePublisherTask } = __knitModule0;
 const { processTasks } = __knitModule1;
 const { getPublisherMetrics, _resetPublisherState } = __knitModule2;

@@ -1,6 +1,6 @@
 import { log as logger } from "@eliware/common";
 import { sshExec as realSshExec } from "@eliware/ssh-client";
-import __knitModule0 from "../repo.mjs";
+import __knitModule0 from "./index.mjs";
 const { updateSshRepo } = __knitModule0;
 
 function createSshRepo({

@@ -1,8 +1,8 @@
 import { log as logger } from "@eliware/common";
-import Consumer from "../consumer.mjs";
-import __knitModule0 from "../publisherQueue.mjs";
-import __knitModule1 from "../publisherProcessor.mjs";
-import __knitModule2 from "../publisherState.mjs";
+import Consumer from "../consumer/index.mjs";
+import __knitModule0 from "./queue.mjs";
+import __knitModule1 from "./processor.mjs";
+import __knitModule2 from "./state.mjs";
 const {
   completePublisherDelivery,
   dequeuePublisherTask,

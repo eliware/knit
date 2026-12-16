@@ -1,4 +1,4 @@
-import __knitModule0 from "../consumerPush.mjs";
+import __knitModule0 from "./repository-push.mjs";
 const { processRepositoryPush } = __knitModule0;
 
 async function routePushEvent({

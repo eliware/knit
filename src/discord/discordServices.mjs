@@ -1,9 +1,9 @@
 import { log as logger } from "@eliware/common";
 import packageJson from "../../package.json" with { type: "json" };
 import Notifier from "./notifier/state.mjs";
-import __knitModule0 from "./discordChannels.mjs";
-import __knitModule1 from "../backend/targetLoader.mjs";
-import __knitModule2 from "./presenceManager.mjs";
+import __knitModule0 from "./channel/resolver.mjs";
+import __knitModule1 from "../backend/targets/loader.mjs";
+import __knitModule2 from "./presence/manager.mjs";
 const { createChannelResolver } = __knitModule0;
 const { defaultTargetLoader } = __knitModule1;
 const { createPresenceManager, getPresenceManager, setPresenceManager } = __knitModule2;

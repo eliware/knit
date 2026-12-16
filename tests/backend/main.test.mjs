@@ -46,7 +46,7 @@ describe("backend main", () => {
       default: Object.assign(startDiscordClient, { startDiscordClient, stopDiscordClient }),
       stopDiscordClient,
     }));
-    jest.unstable_mockModule("../../src/backend/targetLoader.mjs", () => ({
+    jest.unstable_mockModule("../../src/backend/targets/loader.mjs", () => ({
       defaultTargetLoader: targetLoader,
     }));
     jest.unstable_mockModule("../../src/backend/database/create-database.mjs", () => ({

@@ -1,4 +1,4 @@
-import __knitModule0 from "./releaseCrosspost.mjs";
+import __knitModule0 from "./release/crosspost.mjs";
 const { crosspostReleaseAnnouncement } = __knitModule0;
 async function deliverDiscordMessage({ discordClient, channelId, embed, post, event, log }) {
   log.info("[Notifier] Sending message to Discord channel", {

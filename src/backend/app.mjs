@@ -6,7 +6,7 @@ import { log as logger } from "@eliware/common";
 import packageJson from "../../package.json" with { type: "json" };
 import configureMiddleware from "./app/middleware.mjs";
 import configureErrorHandler from "./app/error-handler.mjs";
-import createWebhookProcessor from "./webhookProcessor.mjs";
+import createWebhookProcessor from "./webhook/processor.mjs";
 import renderLandingPage from "./landingPage.mjs";
 import configureRunRoutes from "./api/configure-run-routes.mjs";
 import createAuthMiddleware from "./api/create-auth-middleware.mjs";

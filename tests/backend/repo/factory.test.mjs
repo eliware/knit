@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import __knitModule0 from "../../../src/backend/repo/factory.mjs";
-import __knitModule1 from "../../../src/backend/repo.mjs";
+import __knitModule1 from "../../../src/backend/repo/index.mjs";
 const { createSshRepo } = __knitModule0;
 const { updateSshRepo } = __knitModule1;
 

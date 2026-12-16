@@ -1,4 +1,4 @@
-import SignatureValidator from "../signatureValidator.mjs";
+import SignatureValidator from "./hmac.mjs";
 
 function validateWebhookSignature({
   body,
