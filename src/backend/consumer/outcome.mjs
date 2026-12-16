@@ -6,7 +6,7 @@ async function finishConsumerOutcome({ presence, outcome, repository, deliveryId
   let failed = true;
   let neutral = false;
   if (outcome.type === "ignored-target") {
-    result = Boolean(post?.ref?.startsWith("refs/tags/"));
+    result = Boolean(outcome.neutral || post?.ref?.startsWith("refs/tags/"));
     text = result ? `${repository} ignored` : `${repository} failure`;
     failed = !result;
     neutral = result;

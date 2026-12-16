@@ -81,6 +81,7 @@ async function consume({
         presence,
         outcome: {
           type: "ignored-target",
+          neutral: target.kind === "organization",
         },
         repository,
         deliveryId,

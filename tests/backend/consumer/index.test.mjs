@@ -141,7 +141,7 @@ describe("consumer.mjs", () => {
         Router,
         Handlers,
       }),
-    ).resolves.toBe(false);
+    ).resolves.toBe(target.kind === "organization" ? "ignored" : false);
     if (target.kind === "repository") {
       expect(log.error).toHaveBeenCalledWith(
         "[Consumer] Repository target not found",
