@@ -74,7 +74,7 @@ test("marks an unmatched tag as neutral", async () => {
       Router,
       Handlers,
     }),
-  ).resolves.toBe(true);
+  ).resolves.toBe("ignored");
   expect(presence.neutral).toHaveBeenCalledWith("foo ignored", "delivery-1");
   expect(presence.terminal).not.toHaveBeenCalled();
 });

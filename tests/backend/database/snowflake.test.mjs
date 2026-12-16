@@ -1,16 +1,19 @@
 import createRunIdGenerator from "../../../src/backend/database/snowflake.mjs";
 test("requires a unique valid worker and process pair", () => {
   expect(() => createRunIdGenerator({ workerId: "invalid", processId: 1 })).toThrow(
-    "KNIT_SNOWFLAKE_WORKER_ID must be an integer from 0 to 1023",
+    "KNIT_SNOWFLAKE_WORKER_ID must be an integer from 0 to 31",
   );
-  expect(() => createRunIdGenerator({ workerId: 1, processId: 1024 })).toThrow(
-    "KNIT_SNOWFLAKE_PROCESS_ID must be an integer from 0 to 1023",
+  expect(() => createRunIdGenerator({ workerId: 32, processId: 1 })).toThrow(
+    "KNIT_SNOWFLAKE_WORKER_ID must be an integer from 0 to 31",
+  );
+  expect(() => createRunIdGenerator({ workerId: 1, processId: 32 })).toThrow(
+    "KNIT_SNOWFLAKE_PROCESS_ID must be an integer from 0 to 31",
   );
   expect(() => createRunIdGenerator({ workerId: -1, processId: 1 })).toThrow(
-    "KNIT_SNOWFLAKE_WORKER_ID must be an integer from 0 to 1023",
+    "KNIT_SNOWFLAKE_WORKER_ID must be an integer from 0 to 31",
   );
   expect(() => createRunIdGenerator({ workerId: 1, processId: -1 })).toThrow(
-    "KNIT_SNOWFLAKE_PROCESS_ID must be an integer from 0 to 1023",
+    "KNIT_SNOWFLAKE_PROCESS_ID must be an integer from 0 to 31",
   );
   const nextId = createRunIdGenerator({ workerId: 1, processId: 2 });
   expect(nextId()).toMatch(/^\d+$/u);

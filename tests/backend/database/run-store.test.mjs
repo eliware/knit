@@ -91,6 +91,11 @@ function createPool() {
       if (run) Object.assign(run, { target: values[0], updated_at: values[1] });
       return [{ affectedRows: run ? 1 : 0 }, []];
     }
+    if (sql.startsWith("DELETE FROM runs WHERE id")) {
+      const run = runs.get(values[0]);
+      const removed = run?.status === "queued" && runs.delete(values[0]);
+      return [{ affectedRows: removed ? 1 : 0 }, []];
+    }
     if (sql.startsWith("DELETE FROM runs")) {
       const oldRuns = [...runs.values()].filter((run) => run.created_at < values[0]);
       for (const run of oldRuns) runs.delete(run.id);
@@ -137,6 +142,19 @@ function createPool() {
   };
   return { runs, steps, execute, getConnection: async () => connection };
 }
+
+test("discards a rejected queued run so its delivery can be sent again", async () => {
+  const pool = createPool();
+  let nextId = 0;
+  const store = createRunStore(pool, { createId: () => String(++nextId) });
+  const first = await store.createRun({ deliveryId: "delivery-1", event: "push" });
+  await store.discardQueuedRun(first.id);
+  const second = await store.createRun({ deliveryId: "delivery-1", event: "push" });
+  expect(second).toEqual({ id: "2", duplicate: false });
+  await store.startRun(second.id);
+  await store.discardQueuedRun(second.id);
+  expect((await store.getRun(second.id)).status).toBe("running");
+});
 
 test("persists unique runs and asynchronous redacted steps", async () => {
   const pool = createPool();

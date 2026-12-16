@@ -9,9 +9,16 @@ async function provisionAnnouncementChannel({
   log = logger,
 }) {
   const channels = await guild.channels.fetch();
-  const existing = channels.find(
-    (channel) => channel?.name === name && channel?.type === GUILD_ANNOUNCEMENT,
-  );
+  const existing = channels.find((channel) => {
+    if (channel?.name !== name || channel?.type !== GUILD_ANNOUNCEMENT) return false;
+    const overwrites = channel.permissionOverwrites?.cache;
+    const everyoneId = guild.roles?.everyone?.id;
+    if (!overwrites || !everyoneId)
+      throw new Error("Repository channel visibility cannot be verified");
+    const everyone = overwrites.get(everyoneId);
+    const privateChannel = Boolean(everyone?.deny?.has("ViewChannel"));
+    return privateChannel === Boolean(privateRepository);
+  });
   if (existing) return existing;
   return createAnnouncementChannel({
     guild,

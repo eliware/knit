@@ -45,7 +45,7 @@ async function processRepositoryPush({
       } else {
         log.info("[Consumer] Event ignored: no configured target", target.name);
       }
-      return finishConsumerOutcome({
+      const isTag = await finishConsumerOutcome({
         presence,
         outcome: {
           type: "ignored-target",
@@ -54,6 +54,7 @@ async function processRepositoryPush({
         deliveryId,
         post,
       });
+      return isTag ? "ignored" : false;
     }
     stage = post?.ref?.startsWith("refs/tags/") ? "tag_notice" : "deployment";
     if (runId && runStore) {

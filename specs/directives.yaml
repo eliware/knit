@@ -18,7 +18,8 @@ directives:
       - Lowercase repository names for channel names.
       - Keep letters, numbers, and hyphens in channel names.
       - Drop unsupported characters from channel names without replacement text.
-      - Allow repositories with the same normalized channel name to share a channel.
+      - Allow repositories with the same normalized name and visibility to share a channel.
+      - Keep private and public repository channels separate.
       - Reject channel names longer than 100 characters. Keep their full length.
       - Check the guild channel list for that name for each event.
       - Use the matching announcement channel. Create one with that name if none exists.

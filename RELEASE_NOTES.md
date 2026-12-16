@@ -6,6 +6,10 @@
 
 - Update Fastify, Inquirer, MySQL, and Puppeteer dependencies.
 
+### Security
+
+- Keep public and private repository announcements in separate Discord channels.
+
 ### Breaking changes
 
 - GitHub events use `POST /webhooks/github`. Update the payload URL and routing rules using the migration guide in `docs/usage.md`.

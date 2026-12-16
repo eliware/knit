@@ -86,7 +86,7 @@ async function consume({
         deliveryId,
         post,
       });
-      return isTag;
+      return isTag ? "ignored" : false;
     }
     stage = "event_handler";
     return await processSpecializedEvent({

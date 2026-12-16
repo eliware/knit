@@ -74,6 +74,10 @@ function createRunStore(
 
     appendStep: (id, step) => appendStep(pool, id, step, { timestamp, maxOutputBytes }),
 
+    async discardQueuedRun(id) {
+      await pool.execute("DELETE FROM runs WHERE id = ? AND status = 'queued'", [id]);
+    },
+
     async finishRun(id, status) {
       await pool.execute("UPDATE runs SET status = ?, updated_at = ? WHERE id = ?", [
         status,

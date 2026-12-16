@@ -18,7 +18,8 @@ async function processPublisherTask({ task, ConsumerMod, recordMetric }) {
       log,
       runStore,
     });
-    if (runId && runStore) await runStore.finishRun(runId, succeeded ? "succeeded" : "failed");
+    const status = succeeded === "ignored" ? "ignored" : succeeded ? "succeeded" : "failed";
+    if (runId && runStore) await runStore.finishRun(runId, status);
     if (!succeeded) throw new Error("Consumer returned false");
     recordMetric("succeeded");
     return true;

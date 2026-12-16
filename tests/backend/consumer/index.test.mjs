@@ -154,6 +154,14 @@ describe("consumer.mjs", () => {
       expect(log.info).toHaveBeenCalledWith("[Consumer] Event ignored: no configured target", null);
     }
   });
+  it("returns a neutral result for an unmatched tag", async () => {
+    message.event = "create";
+    message.parsed.ref = "refs/tags/v1.0.0";
+    Router.resolveEventTarget.mockResolvedValue({ ignored: true, kind: "repository", name: "foo" });
+    await expect(consume({ message, log, Repo, GitHub, Router, Handlers })).resolves.toBe(
+      "ignored",
+    );
+  });
   it("uses default logger and GitHub modules when omitted", async () => {
     GitHub.validate.mockReturnValue(false);
     await expect(

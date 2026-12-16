@@ -14,6 +14,7 @@ function clientWith(channels = []) {
       edit: jest.fn(),
       topic: undefined,
       permissionOverwrites: {
+        cache: new Map(),
         edit: jest.fn(),
       },
     };
@@ -59,6 +60,7 @@ test("checks the guild channel list and reuses the repo channel on each event", 
     type: 5,
     edit: jest.fn(),
     permissionOverwrites: {
+      cache: new Map([["everyone", { deny: { has: () => true } }]]),
       edit: jest.fn(),
     },
   };
@@ -87,6 +89,7 @@ test("shares a channel when repository names normalize to the same name", async 
     type: GUILD_ANNOUNCEMENT,
     edit: jest.fn(),
     permissionOverwrites: {
+      cache: new Map(),
       edit: jest.fn(),
     },
   };
@@ -148,7 +151,7 @@ test("rejects a channel without overwrite support", async () => {
     })({
       repository: "eliware/plain",
     }),
-  ).rejects.toThrow("Repository channel permissions cannot be synchronized");
+  ).rejects.toThrow("Repository channel visibility cannot be verified");
 });
 test("requires a valid repository and Discord client", () => {
   expect(() => createChannelResolver()).toThrow();
@@ -169,6 +172,7 @@ test("uses default channel resolver options", async () => {
       name: channelName("eliware/app"),
       type: 5,
       permissionOverwrites: {
+        cache: new Map(),
         edit: jest.fn(),
       },
     },

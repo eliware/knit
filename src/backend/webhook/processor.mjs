@@ -68,7 +68,10 @@ function createWebhookProcessor({
         log.info("[WebhookProcessor] Published data to Publisher");
         reply.code(200).send();
       } catch (err) {
-        if (runId && runStore) await runStore.finishRun(runId, "failed");
+        if (runId && runStore) {
+          if (err?.code === "PUBLISHER_QUEUE_FULL") await runStore.discardQueuedRun(runId);
+          else await runStore.finishRun(runId, "failed");
+        }
         log.error("[WebhookProcessor] Error:", err.message || err);
         const status = ["PUBLISHER_QUEUE_FULL", "PERSISTENCE_FAILED"].includes(err?.code)
           ? 503

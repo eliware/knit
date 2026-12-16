@@ -154,6 +154,26 @@ test("marks a stored run failed when publisher submission fails", async () => {
   expect(runStore.finishRun).toHaveBeenCalledWith("run-1", "failed");
   expect(h.response.code).toHaveBeenCalledWith(400);
 });
+
+test("removes a queued record when the publisher rejects a full queue", async () => {
+  const runStore = {
+    createRun: jest.fn(async () => ({ id: "run-1", duplicate: false })),
+    discardQueuedRun: jest.fn(),
+    finishRun: jest.fn(),
+  };
+  const h = makeHarness({
+    runStore,
+    publisher: {
+      publish: () => {
+        throw Object.assign(new Error("full"), { code: "PUBLISHER_QUEUE_FULL" });
+      },
+    },
+  });
+  await send(h);
+  expect(runStore.discardQueuedRun).toHaveBeenCalledWith("run-1");
+  expect(runStore.finishRun).not.toHaveBeenCalled();
+  expect(h.response.code).toHaveBeenCalledWith(503);
+});
 test("uses default processor dependencies when configuration is absent", async () => {
   const processor = createWebhookProcessor();
   const response = { code: jest.fn(), send: jest.fn() };

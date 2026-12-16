@@ -131,6 +131,18 @@ test("marks persisted runs failed when processing throws", async () => {
   });
   expect(task.runStore.finishRun).toHaveBeenCalledWith("run-2", "failed");
 });
+
+test("records an ignored delivery without marking it successful", async () => {
+  const task = makeTask({
+    runId: "run-ignored",
+    runStore: { startRun: jest.fn(), finishRun: jest.fn() },
+  });
+  const { recordMetric } = makeRecorder();
+  await expect(
+    processPublisherTask({ task, ConsumerMod: { consume: async () => "ignored" }, recordMetric }),
+  ).resolves.toBe(true);
+  expect(task.runStore.finishRun).toHaveBeenCalledWith("run-ignored", "ignored");
+});
 test("records a failed consumer result for a persisted run", async () => {
   const task = makeTask({
     runId: "run-3",
