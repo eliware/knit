@@ -1,4 +1,4 @@
-import __knitModule0 from "../discordMarkdown.mjs";
+import __knitModule0 from "../markdown.mjs";
 const { escapeDiscordMarkdown } = __knitModule0;
 function createPushAuthor(post) {
   const author = {

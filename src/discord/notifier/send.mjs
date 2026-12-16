@@ -1,5 +1,5 @@
 import { log as logger } from "@eliware/common";
-import __knitModule0 from "./message.mjs";
+import __knitModule0 from "./message/prepare.mjs";
 import __knitModule1 from "./state.mjs";
 import __knitModule2 from "./delivery.mjs";
 const { prepareNotificationMessage } = __knitModule0;

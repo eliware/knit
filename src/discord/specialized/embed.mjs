@@ -1,4 +1,4 @@
-import __knitModule0 from "../notifier/discordMarkdown.mjs";
+import __knitModule0 from "../notifier/markdown.mjs";
 const { escapeDiscordMarkdown } = __knitModule0;
 const COLORS = {
   release: 0x9b59b6,

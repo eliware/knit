@@ -1,5 +1,5 @@
 import { redactText } from "@eliware/common";
-import __knitModule0 from "../../shared/command-output.mjs";
+import __knitModule0 from "../../../shared/command-output.mjs";
 const { formatCommandOutput } = __knitModule0;
 function createDeploymentOutput() {
   let output = "";

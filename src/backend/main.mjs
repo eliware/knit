@@ -2,7 +2,7 @@ import "dotenv/config";
 import { log, registerHandlers, registerSignals } from "@eliware/common";
 import createApp from "./app.mjs";
 import startApp from "./server.mjs";
-import discordClientModule from "../discord/discordClient.mjs";
+import discordClientModule from "../discord/client/index.mjs";
 import { defaultTargetLoader } from "./targets/loader.mjs";
 const { startDiscordClient, stopDiscordClient } = discordClientModule;
 import createDatabase from "./database/create-database.mjs";

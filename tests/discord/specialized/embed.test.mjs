@@ -1,5 +1,5 @@
 import __knitModule0 from "../../../src/discord/specialized/embed.mjs";
-import __knitModule1 from "../../../src/discord/notifier/discordMarkdown.mjs";
+import __knitModule1 from "../../../src/discord/notifier/markdown.mjs";
 const { COLORS, createEmbed } = __knitModule0;
 const { escapeDiscordMarkdown } = __knitModule1;
 test("uses the configured color for each specialized event", () => {

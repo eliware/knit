@@ -1,6 +1,6 @@
-import __knitModule0 from "./embedLimits.mjs";
-import escapeDiscordCode from "./code-escaping.mjs";
-import textLimit from "./text-limit.mjs";
+import __knitModule0 from "../embed/limits.mjs";
+import escapeDiscordCode from "../code-escaping.mjs";
+import textLimit from "../text-limit.mjs";
 const { DISCORD_EMBED_DESCRIPTION_LIMIT } = __knitModule0;
 const ERROR_LOG_WRAPPER_LENGTH = 12;
 function renderErrorLog(logOutput, available) {

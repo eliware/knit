@@ -1,6 +1,6 @@
-import "../../test-fixtures/silenceConsole.mjs";
+import "../../../test-fixtures/silenceConsole.mjs";
 import { jest } from "@jest/globals";
-import __knitModule0 from "../../src/discord/discordClient.mjs";
+import __knitModule0 from "../../../src/discord/client/index.mjs";
 const { startDiscordClient, stopDiscordClient } = __knitModule0;
 test("starts and registers the Discord client with minimal intents", async () => {
   const client = {

@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/discord/notifier/errorLog.mjs";
+import __knitModule0 from "../../../../src/discord/notifier/message/error-log.mjs";
 const { appendErrorLog, renderErrorLog } = __knitModule0;
 test("escapes code fences in the selected error log tail", () => {
   expect(renderErrorLog("failure ``` marker", 100)).toBe("```text\nfailure ˋˋˋ marker\n```");

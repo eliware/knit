@@ -1,5 +1,5 @@
-import limits from "../../../src/discord/notifier/embedLimits.mjs";
-import __knitModule0 from "../../../src/discord/notifier/message.mjs";
+import limits from "../../../../src/discord/notifier/embed/limits.mjs";
+import __knitModule0 from "../../../../src/discord/notifier/message/prepare.mjs";
 const { prepareNotificationMessage } = __knitModule0;
 describe("Discord embed size limits", () => {
   it("keeps the tail of oversized logs and stays within description limit", async () => {

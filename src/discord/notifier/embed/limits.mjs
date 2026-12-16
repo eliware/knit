@@ -1,4 +1,4 @@
-import textLimit from "./text-limit.mjs";
+import textLimit from "../text-limit.mjs";
 
 const DISCORD_EMBED_DESCRIPTION_LIMIT = 4096;
 const DISCORD_EMBED_TOTAL_LIMIT = 6000;

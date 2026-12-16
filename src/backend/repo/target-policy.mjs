@@ -1,5 +1,5 @@
 import path from "node:path";
-import __knitModule0 from "./deploymentLog.mjs";
+import __knitModule0 from "./deployment/log.mjs";
 const { logDeploymentFailure } = __knitModule0;
 
 function validateDeploymentTarget({ deployment, targets, context, log }) {

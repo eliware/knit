@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import createDiscordClientServices from "../../src/discord/client-services.mjs";
+import createDiscordClientServices from "../../../src/discord/client/services.mjs";
 
 test("delegates Discord service registration and removal", () => {
   const register = jest.fn();

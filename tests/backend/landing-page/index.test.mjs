@@ -1,4 +1,4 @@
-import __knitModule0 from "../../src/backend/landingPage.mjs";
+import __knitModule0 from "../../../src/backend/landing-page/index.mjs";
 const { renderLandingPage } = __knitModule0;
 test("renders the service landing page with its version", () => {
   const html = renderLandingPage("15.0.1");

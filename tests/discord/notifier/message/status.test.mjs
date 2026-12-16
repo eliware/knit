@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/discord/notifier/messageStatus.mjs";
+import __knitModule0 from "../../../../src/discord/notifier/message/status.mjs";
 const { applyMessageStatus } = __knitModule0;
 test("adds success status to a message title", () => {
   const message = {

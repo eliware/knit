@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/discord/notifier/embeds.mjs";
+import __knitModule0 from "../../../../src/discord/notifier/embed/select.mjs";
 const { createEmbed } = __knitModule0;
 test("routes tags, pushes, and generic events to the matching embed rules", () => {
   expect(

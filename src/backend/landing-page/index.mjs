@@ -1,4 +1,4 @@
-import __knitModule0 from "./landing-page/template-reader.mjs";
+import __knitModule0 from "./template-reader.mjs";
 const { readLandingPageTemplate } = __knitModule0;
 const htmlEscapes = {
   "&": "&amp;",

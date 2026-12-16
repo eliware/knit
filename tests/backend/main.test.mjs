@@ -42,7 +42,7 @@ describe("backend main", () => {
     jest.unstable_mockModule("../../src/backend/server.mjs", () => ({
       default: Object.assign(startApp, { startApp }),
     }));
-    jest.unstable_mockModule("../../src/discord/discordClient.mjs", () => ({
+    jest.unstable_mockModule("../../src/discord/client/index.mjs", () => ({
       default: Object.assign(startDiscordClient, { startDiscordClient, stopDiscordClient }),
       stopDiscordClient,
     }));

@@ -1,4 +1,4 @@
-import __knitModule0 from "./discordServices.mjs";
+import __knitModule0 from "../services.mjs";
 const { registerDiscordServices, unregisterDiscordServices } = __knitModule0;
 
 function createDiscordClientServices({

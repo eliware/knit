@@ -7,7 +7,7 @@ import packageJson from "../../package.json" with { type: "json" };
 import configureMiddleware from "./app/middleware.mjs";
 import configureErrorHandler from "./app/error-handler.mjs";
 import createWebhookProcessor from "./webhook/processor.mjs";
-import renderLandingPage from "./landingPage.mjs";
+import renderLandingPage from "./landing-page/index.mjs";
 import configureRunRoutes from "./api/configure-run-routes.mjs";
 import createAuthMiddleware from "./api/create-auth-middleware.mjs";
 import configureAuthRoutes from "./auth/configure-auth-routes.mjs";

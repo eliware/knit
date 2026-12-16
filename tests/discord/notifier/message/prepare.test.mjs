@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/discord/notifier/message.mjs";
+import __knitModule0 from "../../../../src/discord/notifier/message/prepare.mjs";
 const { prepareNotificationMessage } = __knitModule0;
 test("clones provided embeds and applies success or error status", async () => {
   const embed = {

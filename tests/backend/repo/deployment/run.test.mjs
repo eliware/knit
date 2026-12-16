@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
-import { body, deployment, target } from "../../../test-fixtures/repo.mjs";
-import __knitModule0 from "../../../src/backend/repo/deployments.mjs";
+import { body, deployment, target } from "../../../../test-fixtures/repo.mjs";
+import __knitModule0 from "../../../../src/backend/repo/deployment/run.mjs";
 const { runDeployments } = __knitModule0;
 test("redacts credential text from command output before returning it", async () => {
   const sshExec = jest.fn().mockResolvedValue([

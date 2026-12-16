@@ -1,7 +1,7 @@
-import __knitModule0 from "../../shared/webhook/environment.mjs";
-import __knitModule1 from "./deploymentLog.mjs";
-import __knitModule2 from "./deployment-output.mjs";
-import __knitModule3 from "./target-policy.mjs";
+import __knitModule0 from "../../../shared/webhook/environment.mjs";
+import __knitModule1 from "./log.mjs";
+import __knitModule2 from "./output.mjs";
+import __knitModule3 from "../target-policy.mjs";
 const { createWebhookEnvironment } = __knitModule0;
 const { logDeploymentCommand, logDeploymentFailure } = __knitModule1;
 const { createDeploymentOutput } = __knitModule2;

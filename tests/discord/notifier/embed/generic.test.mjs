@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/discord/notifier/genericEmbed.mjs";
+import __knitModule0 from "../../../../src/discord/notifier/embed/generic.mjs";
 const { createGenericEmbed } = __knitModule0;
 test("creates a generic embed with error output", () => {
   const embed = createGenericEmbed({

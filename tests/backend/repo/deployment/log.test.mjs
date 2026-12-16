@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import __knitModule0 from "../../../src/backend/repo/deploymentLog.mjs";
+import __knitModule0 from "../../../../src/backend/repo/deployment/log.mjs";
 const { logDeploymentCommand, logDeploymentFailure } = __knitModule0;
 const context = {
   repository: "eliware/knit",

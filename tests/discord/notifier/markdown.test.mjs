@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/discord/notifier/discordMarkdown.mjs";
+import __knitModule0 from "../../../src/discord/notifier/markdown.mjs";
 const { escapeDiscordMarkdown } = __knitModule0;
 test("escapes Discord markdown and special mentions", () => {
   expect(escapeDiscordMarkdown("[hello](https://example.test) @everyone")).toBe(

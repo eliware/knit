@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import __knitModule0 from "../../src/discord/discordServices.mjs";
+import __knitModule0 from "../../src/discord/services.mjs";
 const { registerDiscordServices, unregisterDiscordServices } = __knitModule0;
 test("registers presence and notification services", () => {
   const client = {};

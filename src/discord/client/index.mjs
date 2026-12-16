@@ -1,6 +1,6 @@
 import { createDiscord } from "@eliware/discord";
 import { log as logger, path } from "@eliware/common";
-import createDiscordClientServices from "./client-services.mjs";
+import createDiscordClientServices from "./services.mjs";
 const discordClientServices = createDiscordClientServices();
 async function startDiscordClient({
   createDiscordFn = createDiscord,
@@ -25,10 +25,10 @@ async function startDiscordClient({
   const client = await createDiscordFn({
     token,
     clientId,
-    rootDir: path(import.meta, "../.."),
-    commandsDir: path(import.meta, "../../commands"),
-    eventsDir: path(import.meta, "../../events"),
-    localesDir: path(import.meta, "../../locales"),
+    rootDir: path(import.meta, "../../.."),
+    commandsDir: path(import.meta, "../../../commands"),
+    eventsDir: path(import.meta, "../../../events"),
+    localesDir: path(import.meta, "../../../locales"),
     intents,
     log,
   });

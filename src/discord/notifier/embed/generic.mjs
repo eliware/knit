@@ -1,5 +1,5 @@
-import __knitModule0 from "./discordMarkdown.mjs";
-import escapeDiscordCode from "./code-escaping.mjs";
+import __knitModule0 from "../markdown.mjs";
+import escapeDiscordCode from "../code-escaping.mjs";
 const { escapeDiscordMarkdown } = __knitModule0;
 function createGenericEmbed({ post, event, logOutput, hasError }) {
   const repository = escapeDiscordMarkdown(post.repository?.full_name || "Unknown Repository");

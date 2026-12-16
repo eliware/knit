@@ -1,4 +1,4 @@
-import __knitModule0 from "./deployments.mjs";
+import __knitModule0 from "./deployment/run.mjs";
 import __knitModule1 from "./notifications.mjs";
 const { runDeployments } = __knitModule0;
 const { isTagUpdate, notifyUpdate } = __knitModule1;

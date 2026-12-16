@@ -1,5 +1,5 @@
-import __knitModule0 from "../discordMarkdown.mjs";
-import __knitModule1 from "../errorLog.mjs";
+import __knitModule0 from "../markdown.mjs";
+import __knitModule1 from "../message/error-log.mjs";
 import escapeDiscordLinkTarget from "../link-target-encoding.mjs";
 const { escapeDiscordMarkdown } = __knitModule0;
 const { appendErrorLog } = __knitModule1;

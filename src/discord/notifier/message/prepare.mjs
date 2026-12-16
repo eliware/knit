@@ -1,6 +1,6 @@
-import __knitModule0 from "./embedLimits.mjs";
-import __knitModule1 from "./embeds.mjs";
-import __knitModule2 from "./messageStatus.mjs";
+import __knitModule0 from "../embed/limits.mjs";
+import __knitModule1 from "../embed/select.mjs";
+import __knitModule2 from "./status.mjs";
 const { limitEmbed } = __knitModule0;
 const { createEmbed } = __knitModule1;
 const { applyMessageStatus } = __knitModule2;

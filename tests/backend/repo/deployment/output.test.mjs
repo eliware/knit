@@ -1,4 +1,4 @@
-import __knitModule0 from "../../../src/backend/repo/deployment-output.mjs";
+import __knitModule0 from "../../../../src/backend/repo/deployment/output.mjs";
 const { createDeploymentOutput } = __knitModule0;
 test("formats and redacts output from successful and failed commands", () => {
   const output = createDeploymentOutput();
