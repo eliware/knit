@@ -19,7 +19,7 @@ Do not share secrets or private keys in logs or support requests.
 2. Confirm that the webhook uses `application/json`.
 3. Confirm that GitHub and Knit use the same `GITHUB_WEBHOOK_SECRET`.
 4. Confirm that the request includes a valid `X-Hub-Signature-256` header.
-5. Confirm that the endpoint accepts `POST /` from GitHub.
+5. Confirm that the endpoint accepts `POST /webhooks/github` from GitHub.
 6. Confirm that `GET /health` returns status `ok`.
 7. Confirm that the GitHub webhook subscribes to the `push` event.
 

@@ -1,6 +1,7 @@
-import { randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import { jest } from "@jest/globals";
 import createApp from "../../src/backend/app.mjs";
+import createWebhookProcessor from "../../src/backend/webhookProcessor.mjs";
 
 function createDependencies(overrides = {}) {
   const sessionStore = {
@@ -114,7 +115,7 @@ test("preserves the raw JSON body for webhook processing", async () => {
   await withApp({ webhookProcessorFactory: () => ({ process: processWebhook }) }, async (app) => {
     const response = await app.inject({
       method: "POST",
-      url: "/",
+      url: "/webhooks/github",
       headers: { "content-type": "application/json" },
       body: '{"event":"push"}',
     });
@@ -132,13 +133,75 @@ test("rejects malformed webhook JSON before processing", async () => {
   await withApp({ webhookProcessorFactory: () => ({ process: processWebhook }) }, async (app) => {
     const response = await app.inject({
       method: "POST",
-      url: "/",
+      url: "/webhooks/github",
       headers: { "content-type": "application/json" },
       body: "{invalid",
     });
     expect(response.statusCode).toBe(400);
     expect(processWebhook).not.toHaveBeenCalled();
   });
+});
+
+test("accepts signed deliveries only at the GitHub webhook route", async () => {
+  const previousSecret = process.env.GITHUB_WEBHOOK_SECRET;
+  process.env.GITHUB_WEBHOOK_SECRET = "test-webhook-secret";
+  const publisher = { publish: jest.fn() };
+  const runStore = { createRun: jest.fn().mockResolvedValue({ id: "123", duplicate: false }) };
+  const payload = '{"repository":{"full_name":"example/project"}}';
+  const signature = `sha256=${createHmac("sha256", "test-webhook-secret").update(payload).digest("hex")}`;
+  const headers = {
+    "content-type": "application/json",
+    "x-hub-signature-256": signature,
+    "x-github-delivery": "delivery-1",
+    "x-github-event": "push",
+  };
+  try {
+    await withApp(
+      {
+        runStore,
+        webhookProcessorFactory: (options) => createWebhookProcessor({ ...options, publisher }),
+      },
+      async (app) => {
+        expect((await app.inject({ method: "GET", url: "/" })).statusCode).toBe(200);
+        expect((await app.inject({ method: "POST", url: "/", headers, payload })).statusCode).toBe(
+          404,
+        );
+        for (const method of ["GET", "HEAD", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
+          expect((await app.inject({ method, url: "/webhooks/github" })).statusCode).toBe(404);
+        }
+        const invalid = await app.inject({
+          method: "POST",
+          url: "/webhooks/github",
+          headers: { ...headers, "x-hub-signature-256": "sha256=invalid" },
+          payload,
+        });
+        expect(invalid.statusCode).toBe(400);
+        expect(runStore.createRun).not.toHaveBeenCalled();
+        expect(publisher.publish).not.toHaveBeenCalled();
+        const valid = await app.inject({
+          method: "POST",
+          url: "/webhooks/github",
+          headers,
+          payload,
+        });
+        expect(valid.statusCode).toBe(200);
+        expect(runStore.createRun).toHaveBeenCalledTimes(1);
+        expect(publisher.publish).toHaveBeenCalledTimes(1);
+        runStore.createRun.mockResolvedValue({ id: "123", duplicate: true });
+        const duplicate = await app.inject({
+          method: "POST",
+          url: "/webhooks/github",
+          headers,
+          payload,
+        });
+        expect(duplicate.statusCode).toBe(200);
+        expect(publisher.publish).toHaveBeenCalledTimes(1);
+      },
+    );
+  } finally {
+    if (previousSecret === undefined) delete process.env.GITHUB_WEBHOOK_SECRET;
+    else process.env.GITHUB_WEBHOOK_SECRET = previousSecret;
+  }
 });
 
 test("serves authenticated run routes and EliD sign-in", async () => {
@@ -178,7 +241,7 @@ test("routes application errors through the Fastify error handler", async () => 
       }),
     },
     async (app) => {
-      const response = await app.inject({ method: "POST", url: "/", payload: {} });
+      const response = await app.inject({ method: "POST", url: "/webhooks/github", payload: {} });
       expect(response.statusCode).toBe(500);
       expect(response.json()).toEqual({ error: "Request failed" });
       expect(log.error).toHaveBeenCalledWith("HTTP request failed", expect.anything());

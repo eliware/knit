@@ -68,7 +68,7 @@ async function createApp({
       return reply.code(503).send({ status: "unavailable", version });
     }
   });
-  app.post("/", async (request, reply) => processor.process(request, reply));
+  app.post("/webhooks/github", async (request, reply) => processor.process(request, reply));
   configureStaticRoutes(app, readFile);
 
   configureAuthRoutes(app, { client: authClient, allowedSubject, log });

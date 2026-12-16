@@ -104,7 +104,7 @@ Knit uses only the `Guilds` intent. Grant the bot the `Administrator` permission
 
 ## Routes
 
-Knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /` for GitHub webhooks. The health route returns HTTP 503 when MariaDB is unavailable. Authenticated API routes list runs, show run details, and read step logs. EliD sign-in protects dashboard data.
+Knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /webhooks/github` for GitHub webhooks. The health route returns HTTP 503 when MariaDB is unavailable. Authenticated API routes list runs, show run details, and read step logs. EliD sign-in protects dashboard data.
 
 ## Assets
 

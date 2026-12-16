@@ -6,6 +6,14 @@
 
 - Update Fastify, Inquirer, MySQL, and Puppeteer dependencies.
 
+### Breaking changes
+
+- GitHub events use `POST /webhooks/github`. Update the payload URL and routing rules using the migration guide in `docs/usage.md`.
+
+### Migration
+
+- Follow the migration guide in `docs/usage.md` to verify a ping and restore the previous route if necessary.
+
 ## 19.0.0 — 2026-12-13
 
 ### Added

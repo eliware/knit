@@ -63,17 +63,34 @@ Use GitOps to deploy the image by its immutable version tag and recorded digest.
 ## Configure the GitHub webhook
 
 1. Open the repository webhook settings in GitHub.
-2. Set the payload URL to `https://HOST/` with your public host name.
+2. Set the payload URL to `https://HOST/webhooks/github` with your public host name.
 3. Select `application/json` as the content type.
 4. Set the same secret as `GITHUB_WEBHOOK_SECRET`.
 5. Subscribe to the `push` event only.
-6. Save the webhook and send a test push.
+6. Save the webhook.
+7. Use GitHub to send a ping event.
+8. Confirm that GitHub reports HTTP 200 for the ping.
 
 Knit also has handlers for other GitHub event types. The current installation uses push events only. Subscribe to other event types only when you enable their notices.
 
 ## Check Knit status
 
-Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. Knit returns HTTP 503 when MariaDB is unavailable. Open `GET /` to view the application page. GitHub sends events to `POST /`.
+Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. Knit returns HTTP 503 when MariaDB is unavailable. Open `GET /` to view the application page. GitHub sends events to `POST /webhooks/github`.
+
+## Migrate the webhook URL
+
+The webhook path is a breaking change. Earlier versions accept GitHub events at `POST /`. The new version reserves `/` for the dashboard.
+
+1. Disable the GitHub webhook during the change.
+2. Deploy the new Knit version through the approved deployment process.
+3. Configure the `Ingress` resource to route `/webhooks/github` to Knit.
+4. Change the GitHub payload URL to `https://HOST/webhooks/github`.
+5. Enable the GitHub webhook.
+6. Send a ping from the GitHub webhook settings.
+7. Confirm that the ping returns HTTP 200.
+8. Examine missed events before you redeliver any push events.
+
+To restore the previous version, disable the webhook first. Restore the previous Knit version and its routing rules. Restore the payload URL to `https://HOST/`. Enable the webhook after the previous route becomes active. Send a ping to verify the restored route.
 
 Knit returns HTTP 200 after it verifies and queues a valid request. It does not wait for event processing to complete. Knit rejects a missing or invalid signature with HTTP 400. It rejects malformed JSON with HTTP 400.
 If the 1,000-task pending queue is full, Knit returns HTTP 503 immediately and does not queue the request.
