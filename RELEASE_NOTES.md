@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.0.1 — 2026-12-16
+
+### Changed
+
+- Update Fastify, Inquirer, MySQL, and Puppeteer dependencies.
+
 ## 19.0.0 — 2026-12-13
 
 ### Added

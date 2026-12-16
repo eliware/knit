@@ -60,10 +60,10 @@ test("returns health status and version", async () => {
 
 test("reports the application as unavailable when MariaDB is unavailable", async () => {
   const database = { execute: jest.fn().mockRejectedValue(new Error("database unavailable")) };
-  await withApp({ database }, async (app) => {
+  await withApp({ database, version: "9.9.9" }, async (app) => {
     const response = await app.inject({ method: "GET", url: "/health" });
     expect(response.statusCode).toBe(503);
-    expect(response.json()).toEqual({ status: "unavailable", version: "19.0.0" });
+    expect(response.json()).toEqual({ status: "unavailable", version: "9.9.9" });
   });
 });
 
