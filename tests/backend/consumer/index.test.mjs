@@ -162,6 +162,13 @@ describe("consumer.mjs", () => {
       "ignored",
     );
   });
+  it("reports a workflow lookup failure for a tag as failed", async () => {
+    message.event = "push";
+    message.parsed.ref = "refs/tags/v1.0.0";
+    Router.resolveEventTarget.mockRejectedValue(new Error("Workflow unavailable"));
+    await expect(consume({ message, log, Repo, GitHub, Router, Handlers })).resolves.toBe(false);
+    expect(log.error).toHaveBeenCalled();
+  });
   it("uses default logger and GitHub modules when omitted", async () => {
     GitHub.validate.mockReturnValue(false);
     await expect(

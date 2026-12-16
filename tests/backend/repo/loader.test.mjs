@@ -108,7 +108,7 @@ test("rejects malformed and unknown-target workflows", async () => {
         },
       }),
     }),
-  ).resolves.toBeNull();
+  ).rejects.toThrow("Invalid repository workflow");
   await expect(
     get({
       name: "eliware/app",
@@ -136,7 +136,7 @@ test("rejects malformed and unknown-target workflows", async () => {
         },
       }),
     }),
-  ).resolves.toBeNull();
+  ).rejects.toThrow("Unknown deployment target: missing");
 });
 test("supports the default notification path when no notifier is supplied", async () => {
   const repo = createSshRepo({
@@ -190,7 +190,7 @@ test("rejects unauthorized repository workflows", async () => {
       targetLoader,
       workflowLoader,
     }),
-  ).resolves.toBeNull();
+  ).rejects.toThrow("Repository is not approved for target: nas");
 });
 test("ignores unmatched tags", async () => {
   const workflow = {
@@ -251,7 +251,7 @@ test("rejects unmatched tags when another workflow action is unauthorized", asyn
         },
       }),
     }),
-  ).resolves.toBeNull();
+  ).rejects.toThrow("Repository is not approved for target: restricted");
   expect(log.error).toHaveBeenCalledWith(
     "[Repo] Workflow load failed",
     expect.objectContaining({
@@ -272,5 +272,5 @@ test("uses an empty target map for notification events without target configurat
   ).resolves.toBeDefined();
 });
 test("uses default repository loader inputs", async () => {
-  await expect(get()).resolves.toBeNull();
+  await expect(get()).rejects.toThrow();
 });

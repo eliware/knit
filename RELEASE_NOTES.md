@@ -10,6 +10,11 @@
 
 - Keep public and private repository announcements in separate Discord channels.
 
+### Fixed
+
+- Report workflow lookup failures as failed runs for tag events.
+- Preserve neutral results for unmatched tags and allow redelivery when the queue is full.
+
 ### Breaking changes
 
 - GitHub events use `POST /webhooks/github`. Update the payload URL and routing rules using the migration guide in `docs/usage.md`.

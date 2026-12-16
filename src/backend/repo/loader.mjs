@@ -66,7 +66,7 @@ async function get({
       name,
       error: error.message,
     });
-    return null;
+    throw error;
   }
 }
 export default get;

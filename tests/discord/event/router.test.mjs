@@ -5,6 +5,12 @@ import __knitModule1 from "../../../src/backend/repo/loader.mjs";
 const { repositoryName, resolveEventTarget } = __knitModule0;
 const { get } = __knitModule1;
 describe("eventRouter", () => {
+  test("ignores a repository without a matching workflow action", async () => {
+    const RepoMod = { get: jest.fn().mockResolvedValue(null) };
+    await expect(
+      resolveEventTarget({ post: { repository: { full_name: "eliware/knit" } }, RepoMod }),
+    ).resolves.toEqual({ kind: "repository", name: "eliware/knit", repo: null, ignored: true });
+  });
   test("extracts repository names", () => {
     expect(
       repositoryName({
