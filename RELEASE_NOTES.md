@@ -4,24 +4,27 @@
 
 ### Changed
 
-- Update Fastify, Inquirer, MySQL, and Puppeteer dependencies.
+- Knit updates Fastify, Inquirer, MySQL, and Puppeteer dependencies.
 
 ### Security
 
-- Keep public and private repository announcements in separate Discord channels.
+- Knit keeps public and private repository announcements in separate Discord channels.
 
 ### Fixed
 
-- Report workflow lookup failures as failed runs for tag events.
-- Preserve neutral results for unmatched tags and allow redelivery when the queue is full.
+- Knit reports workflow lookup failures as failed runs for tag events.
+- Knit records unmatched tags and events without repository names as ignored.
+- Knit allows webhook redelivery when the pending queue is full.
+- Knit rejects run ID worker and process values outside the range 0 to 31.
 
 ### Breaking changes
 
-- GitHub events use `POST /webhooks/github`. Update the payload URL and routing rules using the migration guide in `docs/usage.md`.
+- GitHub webhooks use `POST /webhooks/github`. Knit reserves `/` for the dashboard.
 
 ### Migration
 
-- Follow the migration guide in `docs/usage.md` to verify a ping and restore the previous route if necessary.
+- Update the GitHub payload URL and routing rules using the [webhook migration guide](docs/usage.md#migrate-the-webhook-url).
+- Confirm that the GitHub ping returns HTTP 200 after the change.
 
 ## 19.0.0 — 2026-12-13
 

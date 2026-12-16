@@ -28,6 +28,7 @@ Knit reads runtime settings from environment variables. It reads trusted SSH tar
 | `ELID_ALLOWED_SUBJECT`      | Yes       | None                                             | Restricts dashboard access to one EliD subject.                                                           |
 | `ELID_REDIRECT_URI`         | Yes       | None                                             | Sets the registered callback URL. Use `https://knit.eliware.org/auth/callback`.                           |
 | `ELID_SCOPES`               | No        | `openid profile`                                 | Sets the requested EliD scopes.                                                                           |
+| `ELID_RESOURCE`             | No        | None                                             | Selects the resource for the EliD client.                                                                 |
 
 Keep both Discord values unset to disable Discord notices. Set both values to enable Discord. Knit stops at startup if only one value exists.
 

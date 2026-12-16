@@ -38,7 +38,7 @@ Use Node.js 26 or later, npm 12 or later, and MariaDB 12.3.4. Provide a GitHub w
 
 ## Setup
 
-Run `npm ci` to install packages. Set runtime values and create the target inventory as shown in the [configuration guide](docs/knit-config-guide.md). Read the [docs index](docs/README.md) for user guides.
+Run `npm ci` to install packages. Run `npm run build` to create the dashboard bundle. Set runtime values and create the target inventory as shown in the [configuration guide](docs/knit-config-guide.md). Read the [docs index](docs/README.md) for user guides.
 
 ## Usage
 
@@ -89,7 +89,7 @@ Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access.
 | Code | Meaning                                                   |
 | ---- | --------------------------------------------------------- |
 | `0`  | The CLI completed a request or displayed help or version. |
-| `1`  | Knit could not contact or authenticate with the API.      |
+| `1`  | The CLI could not complete the API request.               |
 | `2`  | The CLI received an unsupported command or missing input. |
 
 ## Events

@@ -23,7 +23,8 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 5. Create the target inventory. Read the [configuration guide](knit-config-guide.md).
 6. Set the required values in the runtime environment. Read the [configuration guide](knit-config-guide.md).
 7. Set both Discord variables or keep both unset.
-8. Run `npm start`.
+8. Run `npm run build` to create the dashboard bundle.
+9. Run `npm start`.
 
 Knit listens on TCP port `1100` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
 
@@ -57,6 +58,8 @@ docker run --rm -p 1100:1100 \
 
 Replace each source path with a host file or directory. Put `targets.yaml` in `/path/to/config`. Use the container paths in that file. Apply `schema.sql` to MariaDB before startup. Set secrets in your container secret store. Do not put secret values in shell history.
 
+The image uses production settings. Include verified TLS options in `MYSQL_URL` as described in the [configuration guide](knit-config-guide.md#environment-variables). Set `KNIT_API_TOKEN` for CLI access.
+
 The image uses Node.js 26 and listens on TCP port `1100` by default. Set `KNIT_VERSION` to a published version. The image runs Knit. It does not deploy Knit.
 Use GitOps to deploy the image by its immutable version tag and recorded digest.
 
@@ -76,6 +79,16 @@ Knit also has handlers for other GitHub event types. The current installation us
 ## Check Knit status
 
 Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. Knit returns HTTP 503 when MariaDB is unavailable. Open `GET /` to view the application page. GitHub sends events to `POST /webhooks/github`.
+
+## Deployment history
+
+Open the dashboard at `/`. Select **Sign in with EliD** and use the configured subject. Select a run to view its command steps and redacted output. Select **Refresh** to load recent runs.
+
+Knit shows a warning when the storage limit prevents it from saving command output. A run with the `unknown` status did not complete before the Knit process stopped.
+
+The API accepts an authenticated browser session or a bearer token. Use `GET /api/runs` to list runs. Set `limit` from 1 to 100 and `offset` to a nonnegative integer for pagination.
+
+Use `GET /api/runs/:id` to read a run and its steps. Use `GET /api/runs/:id/logs` to read steps. Set `after` to the last step number to read newer steps.
 
 ## Migrate the webhook URL
 
