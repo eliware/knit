@@ -1,5 +1,12 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Changed
+
+- Update shared Eliware dependencies and the test harness.
+- Limit the test harness dependencies to the approved glob and minimatch versions.
+
 ## 19.0.1 — 2026-12-16
 
 ### Changed

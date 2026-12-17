@@ -1,6 +1,6 @@
 {
   "name": "@eliware/knit",
-  "version": "19.0.1",
+  "version": "19.2.0",
   "type": "module",
   "description": "Validates GitHub webhooks, runs SSH deployments, stores redacted logs in SQL, and offers an authenticated API, a dashboard, CLI, and Discord visibility sync.",
   "keywords": [
@@ -76,7 +76,7 @@
     "webpack-cli": "^7.3.3"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0"
+    "@eliware/test": "^19.2.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -140,5 +140,11 @@
     "unrs-resolver@1.12.2": true,
     "cpu-features@0.0.10": true,
     "ssh2@1.17.0": true
+  },
+  "overrides": {
+    "@eliware/test": {
+      "glob": "14.0.9",
+      "minimatch": "^11.0.13"
+    }
   }
 }
