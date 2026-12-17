@@ -76,6 +76,8 @@ Knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It ca
 Create `repos/targets.yaml`, or set `KNIT_TARGETS_PATH` to a different file. Knit requires a `guildId` and at least one target.
 Each target requires `host`, `user`, `identity`, `knownHosts`, and `hostCa` values. Use absolute paths for SSH files. `allowedCwdRoot` limits the working directory. `allowedRepositories` limits the repositories that can use the target.
 
+Use a YAML list of full repository names for `allowedRepositories`. Knit rejects invalid lists at startup. An empty list denies access to every repository.
+
 ```yaml
 guildId: "000000000000000000"
 targets:

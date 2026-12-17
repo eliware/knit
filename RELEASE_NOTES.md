@@ -1,11 +1,15 @@
 # Release Notes
 
-## 19.2.0 — 2026-12-16
+## 19.2.0 — 2026-12-17
 
 ### Changed
 
-- Update shared Eliware dependencies and the test harness.
-- Limit the test harness dependencies to the approved glob and minimatch versions.
+- Knit updates shared Eliware dependencies and the test harness.
+- Knit uses scoped glob and minimatch versions in the test harness.
+
+### Security
+
+- Knit rejects target inventories with invalid repository allowlists.
 
 ## 19.0.1 — 2026-12-16
 
