@@ -1,4 +1,4 @@
-import createSessionCrypto from "../../../src/backend/auth/session-crypto.mjs";
+import createSessionCrypto from "../../../../src/backend/auth/session/crypto.mjs";
 
 test("hashes session IDs and encrypts session data", () => {
   const crypto = createSessionCrypto("secret-value");
