@@ -6,7 +6,9 @@ function isValidTarget(target) {
     string(target.user) &&
     string(target.identity) &&
     string(target.knownHosts) &&
-    string(target.hostCa),
+    string(target.hostCa) &&
+    (target.allowedRepositories === undefined ||
+      (Array.isArray(target.allowedRepositories) && target.allowedRepositories.every(string))),
   );
 }
 export default isValidTarget;
