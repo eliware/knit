@@ -10,7 +10,7 @@ test("logs request details and sends a safe error response", async () => {
     throw new Error("internal details");
   });
   try {
-    const response = await app.inject({ method: "GET", url: "/failure" });
+    const response = await app.inject({ method: "GET", url: "/failure?code=private-value" });
     expect(response.statusCode).toBe(500);
     expect(response.json()).toEqual({ error: "Request failed" });
     expect(log.error).toHaveBeenCalledWith(

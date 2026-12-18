@@ -3,7 +3,7 @@ function configureErrorHandler(server, log) {
     log.error("HTTP request failed", {
       requestId: request.id,
       method: request.method,
-      url: request.url,
+      url: request.url.split("?")[0],
       statusCode: error.statusCode || 500,
       code: error.code,
     });
