@@ -1,48 +1,43 @@
 import parseMysqlOptions from "../../../src/backend/database/mysql-options.mjs";
-
-test("parses a MariaDB URL with encoded credentials", () => {
-  expect(parseMysqlOptions("mysql://knit:p%40ss@db.example:3307/knit")).toMatchObject({
+const env = {
+  MYSQL_HOST: "db.example",
+  MYSQL_PORT: "3307",
+  MYSQL_USER: "knit",
+  MYSQL_PASSWORD: "password",
+  MYSQL_DATABASE: "knit",
+};
+test("parses database settings", () => {
+  expect(parseMysqlOptions(env)).toMatchObject({
     host: "db.example",
     port: 3307,
     user: "knit",
-    password: "p@ss",
+    password: "password",
     database: "knit",
-    waitForConnections: true,
-    connectionLimit: 10,
-    timezone: "Z",
-    dateStrings: true,
   });
+  expect(parseMysqlOptions({ ...env, MYSQL_PORT: undefined }).port).toBe(3306);
 });
-
-test("requires verified TLS for production connections", () => {
-  expect(() =>
-    parseMysqlOptions("mysql://knit:password@db.example/knit", { production: true }),
-  ).toThrow("Set verified TLS options in MYSQL_URL");
-  const tls = encodeURIComponent(JSON.stringify({ minVersion: "TLSv1.2" }));
+test("requires verified TLS in production", () => {
+  expect(() => parseMysqlOptions(env, { production: true })).toThrow("Set MYSQL_SSL");
+  expect(parseMysqlOptions({ ...env, MYSQL_SSL: "true" }, { production: true }).ssl).toMatchObject({
+    rejectUnauthorized: true,
+    verifyIdentity: true,
+  });
+  expect(() => parseMysqlOptions({ ...env, MYSQL_SSL: "invalid" })).toThrow("Invalid MYSQL_SSL");
+});
+test("rejects missing settings and invalid ports", () => {
+  expect(() => parseMysqlOptions({})).toThrow("Set MYSQL_HOST");
+  expect(() => parseMysqlOptions({ ...env, MYSQL_PORT: "0" })).toThrow("Invalid MYSQL_PORT");
   expect(
-    parseMysqlOptions(`mysql://knit:password@db.example/knit?ssl=${tls}`, { production: true }).ssl,
-  ).toMatchObject({ rejectUnauthorized: true, verifyIdentity: true });
+    parseMysqlOptions({ ...env, MYSQL_SSL: "true", MYSQL_TLS_CA_FILE: "schema.sql" }).ssl.ca,
+  ).toContain("schema_migrations");
 });
 
-test("rejects duplicate TLS parameters and disabled certificate checks", () => {
-  expect(() =>
-    parseMysqlOptions("mysql://knit:password@db.example/knit?ssl=%7B%7D&ssl=%7B%7D"),
-  ).toThrow("ssl parameter must appear only once");
-  const disabled = encodeURIComponent(JSON.stringify({ rejectUnauthorized: false }));
-  expect(() => parseMysqlOptions(`mysql://knit:password@db.example/knit?ssl=${disabled}`)).toThrow(
-    "TLS certificate checks must remain enabled",
-  );
-});
-
-test("rejects invalid URLs and missing connection fields", () => {
-  expect(() => parseMysqlOptions("https://knit:password@db.example/knit")).toThrow(
-    "MYSQL_URL must use mysql:",
-  );
-  expect(() => parseMysqlOptions("mysql:///knit")).toThrow("must include a database host");
-  expect(() => parseMysqlOptions("mysql://db.example/knit")).toThrow(
-    "must include a username and password",
-  );
-  expect(() => parseMysqlOptions("mysql://knit:password@db.example/")).toThrow(
-    "must include a database name",
-  );
+test("reads the process environment by default", () => {
+  const original = process.env;
+  try {
+    process.env = { ...original, ...env, NODE_ENV: "test" };
+    expect(parseMysqlOptions().host).toBe(env.MYSQL_HOST);
+  } finally {
+    process.env = original;
+  }
 });

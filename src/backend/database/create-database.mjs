@@ -4,7 +4,7 @@ import verifySchema from "./migrate.mjs";
 
 async function createDatabase({ environment = process.env, createPoolFunction = createPool } = {}) {
   const pool = createPoolFunction(
-    parseMysqlOptions(environment.MYSQL_URL, { production: environment.NODE_ENV === "production" }),
+    parseMysqlOptions(environment, { production: environment.NODE_ENV === "production" }),
   );
   try {
     await pool.execute("SELECT 1");

@@ -2,10 +2,10 @@ import enforceTlsCertificatePolicy from "../../../../src/backend/database/mysql-
 
 test("requires certificate and host verification", () => {
   expect(() => enforceTlsCertificatePolicy({ rejectUnauthorized: false })).toThrow(
-    "MYSQL_URL TLS certificate checks must remain enabled",
+    "MYSQL_SSL TLS certificate checks must remain enabled",
   );
   expect(() => enforceTlsCertificatePolicy({ verifyIdentity: false })).toThrow(
-    "MYSQL_URL TLS certificate checks must remain enabled",
+    "MYSQL_SSL TLS certificate checks must remain enabled",
   );
   expect(() => enforceTlsCertificatePolicy({})).not.toThrow();
 });

@@ -12,7 +12,12 @@ test("connects and checks for the applied Knit schema", async () => {
   const createPoolFunction = jest.fn(() => pool);
   await expect(
     createDatabase({
-      environment: { MYSQL_URL: "mysql://knit:password@localhost/knit" },
+      environment: {
+        MYSQL_HOST: "localhost",
+        MYSQL_USER: "knit",
+        MYSQL_PASSWORD: "password",
+        MYSQL_DATABASE: "knit",
+      },
       createPoolFunction,
     }),
   ).resolves.toBe(pool);
@@ -26,22 +31,27 @@ test("closes the pool when the schema check fails", async () => {
   const pool = { execute: jest.fn().mockRejectedValue(error), end: jest.fn() };
   await expect(
     createDatabase({
-      environment: { MYSQL_URL: "mysql://knit:password@localhost/knit" },
+      environment: {
+        MYSQL_HOST: "localhost",
+        MYSQL_USER: "knit",
+        MYSQL_PASSWORD: "password",
+        MYSQL_DATABASE: "knit",
+      },
       createPoolFunction: () => pool,
     }),
   ).rejects.toBe(error);
   expect(pool.end).toHaveBeenCalledTimes(1);
 });
 
-test("requires MYSQL_URL", async () => {
+test("requires MYSQL_HOST", async () => {
   await expect(createDatabase({ environment: {}, createPoolFunction: jest.fn() })).rejects.toThrow(
-    "Set MYSQL_URL",
+    "Set MYSQL_HOST",
   );
-  const previous = process.env.MYSQL_URL;
-  delete process.env.MYSQL_URL;
+  const previous = process.env.MYSQL_HOST;
+  delete process.env.MYSQL_HOST;
   try {
-    await expect(createDatabase()).rejects.toThrow("Set MYSQL_URL");
+    await expect(createDatabase()).rejects.toThrow("Set MYSQL_HOST");
   } finally {
-    if (previous !== undefined) process.env.MYSQL_URL = previous;
+    if (previous !== undefined) process.env.MYSQL_HOST = previous;
   }
 });

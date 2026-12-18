@@ -5,5 +5,5 @@ test("parses TLS JSON", () => {
 });
 
 test("rejects invalid TLS JSON", () => {
-  expect(() => parseTlsJson("bad-json")).toThrow("MYSQL_URL ssl parameter must contain valid JSON");
+  expect(() => parseTlsJson("bad-json")).toThrow("MYSQL_SSL ssl parameter must contain valid JSON");
 });

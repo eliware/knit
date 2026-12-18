@@ -1,5 +1,14 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-17
+
+### Changed
+
+- Replace MYSQL_URL with MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, and MYSQL_DATABASE. Set MYSQL_SSL=true in production.
+
+- Update shared Eliware dependencies and the test harness to 20.1.0.
+- Update Inquirer, Lighthouse, Puppeteer, and Webpack.
+
 ## 19.2.0 — 2026-12-17
 
 ### Changed

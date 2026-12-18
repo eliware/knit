@@ -1,37 +1,31 @@
+import fs from "node:fs";
 import parseMysqlTlsOptions from "./mysql-tls/options.mjs";
-
-function parseMysqlOptions(
-  connectionUrl,
-  { production = process.env.NODE_ENV === "production" } = {},
-) {
-  if (!connectionUrl) throw new Error("Set MYSQL_URL to connect to MariaDB");
-  const url = new URL(connectionUrl);
-  if (!new Set(["mysql:", "mysql2:"]).has(url.protocol))
-    throw new Error("MYSQL_URL must use mysql: or mysql2:");
-  if (!url.hostname) throw new Error("MYSQL_URL must include a database host");
-  const user = decodeURIComponent(url.username);
-  const password = decodeURIComponent(url.password);
-  const database = decodeURIComponent(url.pathname.replace(/^\//u, ""));
-  if (!user || !password) throw new Error("MYSQL_URL must include a username and password");
-  if (!database) throw new Error("MYSQL_URL must include a database name");
+function parseMysqlOptions(env = process.env, { production = env.NODE_ENV === "production" } = {}) {
+  for (const name of ["MYSQL_HOST", "MYSQL_USER", "MYSQL_PASSWORD", "MYSQL_DATABASE"]) {
+    if (!env[name]) throw new Error("Set " + name + " to connect to MariaDB");
+  }
+  const port = Number(env.MYSQL_PORT || 3306);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Invalid MYSQL_PORT");
+  const sslEnabled = env.MYSQL_SSL === "true";
+  if (env.MYSQL_SSL && !["true", "false"].includes(env.MYSQL_SSL))
+    throw new Error("Invalid MYSQL_SSL");
+  if (production && !sslEnabled) throw new Error("Set MYSQL_SSL to true for production MariaDB");
   const options = {
-    host: url.hostname,
-    port: Number(url.port || 3306),
-    user,
-    password,
-    database,
+    host: env.MYSQL_HOST,
+    port,
+    user: env.MYSQL_USER,
+    password: env.MYSQL_PASSWORD,
+    database: env.MYSQL_DATABASE,
     waitForConnections: true,
     connectionLimit: 10,
     timezone: "Z",
     dateStrings: true,
   };
-  const sslValues = url.searchParams.getAll("ssl");
-  if (sslValues.length > 1) throw new Error("MYSQL_URL ssl parameter must appear only once");
-  if (sslValues.length === 1) options.ssl = parseMysqlTlsOptions(sslValues[0]);
-  else if (production)
-    throw new Error("Set verified TLS options in MYSQL_URL for production MariaDB");
+  if (sslEnabled) {
+    options.ssl = parseMysqlTlsOptions('{"minVersion":"TLSv1.2"}');
+    if (env.MYSQL_TLS_CA_FILE) options.ssl.ca = fs.readFileSync(env.MYSQL_TLS_CA_FILE, "utf8");
+  }
   return options;
 }
-
 export default parseMysqlOptions;
 Object.assign(parseMysqlOptions, { parseMysqlOptions });

@@ -36,7 +36,8 @@ Use the GHCR image after release publication:
 docker pull ghcr.io/eliware/knit:${KNIT_VERSION}
 docker run --rm -p 1100:1100 \
   --env GITHUB_WEBHOOK_SECRET \
-  --env MYSQL_URL \
+  --env MYSQL_HOST --env MYSQL_PORT --env MYSQL_USER --env MYSQL_PASSWORD --env MYSQL_DATABASE \
+  --env MYSQL_SSL --env MYSQL_TLS_CA_FILE \
   --env KNIT_SESSION_SECRET \
   --env ELID_ISSUER_URL \
   --env ELID_CLIENT_ID \
@@ -58,7 +59,7 @@ docker run --rm -p 1100:1100 \
 
 Replace each source path with a host file or directory. Put `targets.yaml` in `/path/to/config`. Use the container paths in that file. Apply `schema.sql` to MariaDB before startup. Set secrets in your container secret store. Do not put secret values in shell history.
 
-The image uses production settings. Include verified TLS options in `MYSQL_URL` as described in the [configuration guide](knit-config-guide.md#environment-variables). Set `KNIT_API_TOKEN` for CLI access.
+The image uses production settings. Set `MYSQL_SSL=true` as described in the [configuration guide](knit-config-guide.md#environment-variables). Set `KNIT_API_TOKEN` for CLI access.
 
 The image uses Node.js 26 and listens on TCP port `1100` by default. Set `KNIT_VERSION` to a published version. The image runs Knit. It does not deploy Knit.
 Use GitOps to deploy the image by its immutable version tag and recorded digest.
