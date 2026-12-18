@@ -74,7 +74,7 @@ Set `GITHUB_WEBHOOK_SECRET` at runtime. Set `GITHUB_READ_TOKEN` to read private 
 
 Set `KNIT_CONFIG_PATH` or `KNIT_TARGETS_PATH` to select the target inventory. Set `PORT` to change the default port, `1100`.
 
-Set the MySQL connection variables and `KNIT_SESSION_SECRET` for MariaDB run history and encrypted sessions. Apply [`schema.sql`](schema.sql) to the MariaDB 12.3.4 database before startup.
+Set the MySQL connection variables from the [configuration guide](docs/knit-config-guide.md#environment-variables). Set `KNIT_SESSION_SECRET` for encrypted sessions. Apply [`schema.sql`](schema.sql) to the MariaDB 12.3.4 database before startup.
 
 Set `ELID_ISSUER_URL`, `ELID_CLIENT_ID`, `ELID_CLIENT_SECRET`, `ELID_ALLOWED_SUBJECT`, `ELID_REDIRECT_URI`, and `ELID_SCOPES` for EliD sign-in. Knit allows only the configured EliD subject. Set `https://knit.eliware.org/auth/callback` as the client callback URL. Store the client secret and allowed subject in the runtime secret manager.
 

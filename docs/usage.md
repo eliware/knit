@@ -7,7 +7,7 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 - Use Node.js 26 or later.
 - Use MariaDB 12.3.4 for run history and web sessions.
 - Provide a GitHub webhook secret.
-- Provide a MariaDB connection URL and a session secret.
+- Provide the MariaDB connection variables and a session secret.
 - Create a Knit client at `https://auth.eliware.org`.
 - Provide a valid target inventory.
 - Allow outbound network access to GitHub and each SSH target.
@@ -38,6 +38,7 @@ docker run --rm -p 1100:1100 \
   --env GITHUB_WEBHOOK_SECRET \
   --env MYSQL_HOST --env MYSQL_PORT --env MYSQL_USER --env MYSQL_PASSWORD --env MYSQL_DATABASE \
   --env MYSQL_SSL --env MYSQL_TLS_CA_FILE \
+  --env KNIT_API_TOKEN \
   --env KNIT_SESSION_SECRET \
   --env ELID_ISSUER_URL \
   --env ELID_CLIENT_ID \

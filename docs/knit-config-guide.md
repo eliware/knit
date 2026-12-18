@@ -81,6 +81,12 @@ Knit stores run data, redacted command output, and encrypted EliD sessions in Ma
 
 Knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It caps stored command output for each run according to `KNIT_MAX_RUN_OUTPUT_BYTES`. When a run exceeds that cap, Knit stores an omission message and marks the run as failed.
 
+## Migrate database settings
+
+If you use `MYSQL_URL`, set `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` from the connection details.
+
+Set `MYSQL_SSL=true` for production. Use a trusted CA file and set `MYSQL_TLS_CA_FILE` if the server uses a private certificate authority.
+
 ## Target inventory
 
 Create `repos/targets.yaml`, or set `KNIT_TARGETS_PATH` to a different file. Knit requires a `guildId` and at least one target.
