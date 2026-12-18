@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import parseMysqlTlsOptions from "./mysql-tls/options.mjs";
+import createMysqlTlsOptions from "./mysql-tls/options.mjs";
 function parseMysqlOptions(env = process.env, { production = env.NODE_ENV === "production" } = {}) {
   for (const name of ["MYSQL_HOST", "MYSQL_USER", "MYSQL_PASSWORD", "MYSQL_DATABASE"]) {
     if (!env[name]) throw new Error("Set " + name + " to connect to MariaDB");
@@ -22,8 +21,7 @@ function parseMysqlOptions(env = process.env, { production = env.NODE_ENV === "p
     dateStrings: true,
   };
   if (sslEnabled) {
-    options.ssl = parseMysqlTlsOptions('{"minVersion":"TLSv1.2"}');
-    if (env.MYSQL_TLS_CA_FILE) options.ssl.ca = fs.readFileSync(env.MYSQL_TLS_CA_FILE, "utf8");
+    options.ssl = createMysqlTlsOptions(env.MYSQL_TLS_CA_FILE);
   }
   return options;
 }
