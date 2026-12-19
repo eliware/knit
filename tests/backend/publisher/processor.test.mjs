@@ -156,3 +156,24 @@ test("records a failed consumer result for a persisted run", async () => {
   });
   expect(task.runStore.finishRun).toHaveBeenCalledWith("run-3", "failed");
 });
+
+test("continues after failure to persist the failed status", async () => {
+  const persistenceError = new Error("database unavailable");
+  const task = makeTask({
+    runId: "run-4",
+    runStore: { startRun: jest.fn(), finishRun: jest.fn().mockRejectedValue(persistenceError) },
+  });
+  const { metrics, recordMetric } = makeRecorder();
+  await expect(
+    processPublisherTask({
+      task,
+      ConsumerMod: { consume: jest.fn().mockRejectedValue(new Error("failure")) },
+      recordMetric,
+    }),
+  ).resolves.toBe(false);
+  expect(metrics.failed).toBe(1);
+  expect(task.log.error).toHaveBeenCalledWith(
+    "[Publisher] Could not record run failure",
+    persistenceError,
+  );
+});

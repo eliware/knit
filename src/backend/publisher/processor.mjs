@@ -24,7 +24,13 @@ async function processPublisherTask({ task, ConsumerMod, recordMetric }) {
     recordMetric("succeeded");
     return true;
   } catch (error) {
-    if (runId && runStore) await runStore.finishRun(runId, "failed");
+    if (runId && runStore) {
+      try {
+        await runStore.finishRun(runId, "failed");
+      } catch (persistenceError) {
+        log.error("[Publisher] Could not record run failure", persistenceError);
+      }
+    }
     recordMetric("failed");
     log.error("[Publisher] Error sending to Consumer:", error);
     return false;

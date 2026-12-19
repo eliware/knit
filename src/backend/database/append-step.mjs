@@ -21,13 +21,16 @@ async function appendStep(pool, id, step, { timestamp, maxOutputBytes }) {
       [
         id,
         Number(usage[0].position) + 1,
-        command,
+        storageLimitReached ? "" : command,
         storageLimitReached ? "failed" : step.status,
         storageLimitReached ? (step.exitCode ?? 1) : (step.exitCode ?? null),
         step.durationMs || 0,
         storageLimitReached ? "" : stdout,
         storageLimitReached
-          ? `Output omitted because this run reached its ${maxOutputBytes}-byte limit.`
+          ? `${maxOutputBytes}-byte limit reached.`.slice(
+              0,
+              Math.max(0, maxOutputBytes - Number(usage[0].output_bytes)),
+            )
           : stderr,
       ],
     );

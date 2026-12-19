@@ -64,7 +64,9 @@ test("rolls back when the output limit is reached", async () => {
       { timestamp: () => "2026-12-13 00:00:00.000", maxOutputBytes: 1 },
     ),
   ).resolves.toBe(true);
+  expect(connection.execute.mock.calls[2][1][2]).toBe("");
   expect(connection.execute.mock.calls[2][1][3]).toBe("failed");
+  expect(connection.execute.mock.calls[2][1].slice(6)).toEqual(["", "1"]);
   expect(connection.execute.mock.calls[3][0]).toContain("storage_limit_reached = 1");
   expect(connection.commit).toHaveBeenCalled();
   expect(connection.release).toHaveBeenCalled();
