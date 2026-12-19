@@ -79,7 +79,7 @@ Set `MYSQL_TLS_CA_FILE` to the trusted CA file when your database uses a private
 
 Knit stores run data, redacted command output, and encrypted EliD sessions in MariaDB. It hashes session IDs before storage. Set `KNIT_SESSION_SECRET` to 48 random bytes encoded as base64url. Create a value with `node --input-type=module -e "import { randomBytes } from 'node:crypto'; console.log(randomBytes(48).toString('base64url'))"`. Keep a copy of the secret in the runtime secret store because Knit cannot read existing sessions after the secret changes.
 
-Knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It caps stored command output for each run according to `KNIT_MAX_RUN_OUTPUT_BYTES`. When a run exceeds that cap, Knit stores an omission message and marks the run as failed.
+Knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It caps stored command output for each run according to `KNIT_MAX_RUN_OUTPUT_BYTES`. When a run exceeds that cap, Knit marks the run as failed. It stores an omission message only when the remaining limit allows it.
 
 ## Migrate database settings
 

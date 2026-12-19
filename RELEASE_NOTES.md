@@ -4,8 +4,14 @@
 
 ### Changed
 
-- Update shared Eliware dependencies and the test harness to 21.0.0.
+- Update shared Eliware dependencies to 21.0.0.
 - Update Fastify Cookie, js-yaml, Lighthouse, and Webpack.
+
+### Fixed
+
+- Enforce the run output limit for command text and stored output.
+- Continue shutdown when a resource fails to close.
+- Record publisher errors when the database cannot save a failed status.
 
 ## 20.1.0 — 2026-12-17
 
