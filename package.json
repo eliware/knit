@@ -1,6 +1,6 @@
 {
   "name": "@eliware/knit",
-  "version": "20.1.0",
+  "version": "21.0.0",
   "type": "module",
   "description": "Validates GitHub webhooks, runs SSH deployments, stores redacted logs in SQL, and offers an authenticated API, a dashboard, CLI, and Discord visibility sync.",
   "keywords": [
@@ -59,24 +59,24 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^20.1.0",
-    "@eliware/discord": "^20.1.0",
-    "@eliware/elid-client": "^20.1.0",
-    "@eliware/ssh-client": "^20.1.0",
-    "@fastify/cookie": "^11.1.5",
+    "@eliware/common": "^21.0.0",
+    "@eliware/discord": "^21.0.0",
+    "@eliware/elid-client": "^21.0.0",
+    "@eliware/ssh-client": "^21.0.0",
+    "@fastify/cookie": "^11.1.6",
     "@fastify/session": "^11.2.2",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.10",
     "inquirer": "^16.0.1",
-    "js-yaml": "^5.6.0",
-    "lighthouse": "^13.9.0",
+    "js-yaml": "^5.6.1",
+    "lighthouse": "^13.9.1",
     "mysql2": "^3.27.0",
     "puppeteer": "^26.3.0",
-    "webpack": "^5.114.0",
+    "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3"
   },
   "devDependencies": {
-    "@eliware/test": "^20.1.0"
+    "@eliware/test": "^21.0.0"
   },
   "jest": {
     "testEnvironment": "node",

@@ -1,5 +1,12 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-19
+
+### Changed
+
+- Update shared Eliware dependencies and the test harness to 21.0.0.
+- Update Fastify Cookie, js-yaml, Lighthouse, and Webpack.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed
