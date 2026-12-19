@@ -104,6 +104,18 @@ describe("backend main", () => {
     expect(errorHandlers.removeHandlers).toHaveBeenCalled();
   });
 
+  test("continues shutdown when the HTTP server fails to close", async () => {
+    const server = { close: jest.fn().mockRejectedValue(new Error("close failed")) };
+    createApp.mockResolvedValue({});
+    startApp.mockResolvedValue(server);
+    await (await import("../../src/backend/main.mjs")).default.main(runtime);
+    await registerSignals.mock.calls.at(-1)[0].shutdownHook("SIGTERM");
+    expect(stopDiscordClient).toHaveBeenCalled();
+    expect(database.end).toHaveBeenCalled();
+    expect(errorHandlers.removeHandlers).toHaveBeenCalled();
+    expect(log.warn).toHaveBeenCalledWith("Knit could not close a resource", expect.any(Object));
+  });
+
   test("propagates startup errors and closes resources", async () => {
     const error = new Error("startup failed");
     const activeDiscordClient = {};

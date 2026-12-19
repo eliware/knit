@@ -69,9 +69,17 @@ async function main({
       log,
       shutdownHook: async (signal) => {
         clearInterval(sessionCleanupTimer);
-        await server.close();
-        await stopDiscordClient(discordClient);
-        await database.end();
+        for (const [name, close] of [
+          ["HTTP server", () => server.close()],
+          ["Discord client", () => stopDiscordClient(discordClient)],
+          ["MariaDB pool", () => database.end()],
+        ]) {
+          try {
+            await close();
+          } catch (error) {
+            log.warn("Knit could not close a resource", { resource: name, code: error?.code });
+          }
+        }
         removeErrorHandlers.removeHandlers?.();
         log.debug(`Shutdown complete after ${signal}`);
       },
