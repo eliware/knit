@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import validateTargetFiles from "./files.mjs";
 import path from "node:path";
 import * as yaml from "js-yaml";
 import { log as logger } from "@eliware/common";
@@ -24,19 +25,7 @@ function createTargetLoader({ targetsPath = defaultPath, fsModule = fs, log = lo
       })
     )
       return false;
-    const files = Object.values(config.targets).flatMap((target) => [
-      target.identity,
-      target.knownHosts,
-      target.hostCa,
-    ]);
-    const validFiles = files.every((file) => {
-      try {
-        fsModule.accessSync(file, fs.constants.R_OK);
-        return fsModule.statSync(file).isFile();
-      } catch {
-        return false;
-      }
-    });
+    const validFiles = validateTargetFiles(config, fsModule);
     if (!validFiles) log.error("ConfigValidator::validateTargets failed: invalid SSH file path");
     return validFiles;
   }

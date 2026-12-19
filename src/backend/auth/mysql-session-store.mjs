@@ -1,14 +1,6 @@
+import once from "./session/callback.mjs";
 import createSessionCompareAndSet from "./session/compare-and-set.mjs";
 import createSessionCrypto from "./session/crypto.mjs";
-
-function once(callback) {
-  let called = false;
-  return (...args) => {
-    if (called) return;
-    called = true;
-    callback(...args);
-  };
-}
 
 function createMysqlSessionStore({ pool, secret, log }) {
   if (typeof secret !== "string" || !/^[A-Za-z0-9_-]{64}$/u.test(secret))
