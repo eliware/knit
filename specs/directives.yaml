@@ -1,4 +1,4 @@
-version: "21.0"
+version: "24.0"
 description: Requirements for the Knit application.
 directives:
   - id: E-1100.0

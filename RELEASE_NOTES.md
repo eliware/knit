@@ -1,5 +1,11 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-21
+
+### Changed
+
+- Update shared Eliware dependencies and the test harness to 24.0.0.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
