@@ -149,25 +149,19 @@ Set `timeoutMs` to a value from `1` to `300000` milliseconds. The timeout applie
 
 Knit accepts `tags` entries with the keys `v` or `v*`. Both keys match tags in the `vMAJOR.MINOR.PATCH` format. A matching tag push sends a Discord notice. Knit does not run tag commands. Each tag entry must contain a valid `deployments` list because the workflow format requires one.
 
-For example, this workflow runs commands for branch pushes and sends a notice for matching version tags:
+Use empty lists for notification-only workflows. Knit sends a notice for each matching event without opening an SSH connection.
 
 ```yaml
 version: 1
 on:
   push:
-    deployments:
-      - target: production
-        cwd: /opt/services/example
-        commands: [.knit/deploy.sh]
+    deployments: []
   tags:
-    "v*":
-      deployments:
-        - target: production
-          cwd: /opt/services/example
-          commands: [.knit/deploy.sh]
+    v*:
+      deployments: []
 ```
 
-The tag entry does not run its listed command. Add valid target names, working directories, and commands because Knit validates the workflow before it handles the tag.
+Knit validates every deployment entry under `push` and `tags`. Knit does not run commands for tag pushes. Unmatched tags do not select an action.
 
 ## GitHub workflow access
 
