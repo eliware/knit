@@ -1,3 +1,6 @@
+import * as yaml from "js-yaml";
+import notifierState from "../../../src/discord/notifier/state.mjs";
+import get from "../../../src/backend/repo/loader.mjs";
 import "../../../test-fixtures/silenceConsole.mjs";
 import { jest } from "@jest/globals";
 import { body, deployment, target } from "../../../test-fixtures/repo.mjs";
@@ -210,5 +213,42 @@ test.each(["refs/heads/main", "refs/tags/v25.0.0"])(
       expect.objectContaining({ body: post, hasError: false }),
     );
     expect(sshExec).not.toHaveBeenCalled();
+  },
+);
+
+test.each(["refs/heads/main", "refs/tags/v25.0.0"])(
+  "delivers the configured notification without deployment for %s",
+  async (ref) => {
+    const workflow = yaml.load(
+      "version: 1\non:\n  push:\n    deployments: []\n  tags:\n    v*:\n      deployments: []",
+    );
+    const send = jest.fn().mockResolvedValue({});
+    const client = { channels: { fetch: jest.fn().mockResolvedValue({ send }) } };
+    notifierState.setDiscordClient(client);
+    notifierState.setChannelResolver(async () => "123456789012345678");
+    const body = {
+      ref,
+      after: "a".repeat(40),
+      commits: [],
+      repository: { full_name: "eliware/knit", html_url: "https://github.com/eliware/knit" },
+      pusher: { name: "smoke" },
+    };
+    try {
+      const repo = await get({
+        name: "eliware/knit",
+        body,
+        targetLoader: { load: () => ({ targets: {} }) },
+        workflowLoader: async () => ({ workflow }),
+      });
+      expect(repo.targets).toEqual([]);
+      await expect(repo.update({ body })).resolves.toBe(true);
+      expect(client.channels.fetch).toHaveBeenCalledWith("123456789012345678");
+      expect(send).toHaveBeenCalledTimes(1);
+      expect(send).toHaveBeenCalledWith({
+        embeds: [expect.objectContaining({ title: expect.any(String) })],
+      });
+    } finally {
+      notifierState.clearDiscordClient();
+    }
   },
 );
