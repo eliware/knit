@@ -6,7 +6,7 @@ import discordClientModule from "../discord/client/index.mjs";
 import { defaultTargetLoader } from "./targets/loader.mjs";
 const { startDiscordClient, stopDiscordClient } = discordClientModule;
 import createDatabase from "./database/create-database.mjs";
-import createRunStore from "./database/run-store.mjs";
+import createRunStore from "./database/run/store.mjs";
 import createRunIdGenerator from "./database/snowflake.mjs";
 import createMysqlSessionStore from "./auth/mysql-session-store.mjs";
 import createKnitEliDClient from "./auth/eli-d-client.mjs";

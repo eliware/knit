@@ -52,7 +52,7 @@ describe("backend main", () => {
     jest.unstable_mockModule("../../src/backend/database/create-database.mjs", () => ({
       default: databaseFactory,
     }));
-    jest.unstable_mockModule("../../src/backend/database/run-store.mjs", () => ({
+    jest.unstable_mockModule("../../src/backend/database/run/store.mjs", () => ({
       default: runStoreFactory,
     }));
     jest.unstable_mockModule("../../src/backend/database/snowflake.mjs", () => ({

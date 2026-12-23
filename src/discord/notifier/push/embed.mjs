@@ -1,8 +1,7 @@
-import __knitModule0 from "./changes.mjs";
+import pushChangeFields from "./change-fields.mjs";
 import __knitModule1 from "./description.mjs";
 import __knitModule2 from "../markdown.mjs";
 import __knitModule3 from "./author.mjs";
-const { pushChangeFields } = __knitModule0;
 const { createPushDescription } = __knitModule1;
 const { escapeDiscordMarkdown } = __knitModule2;
 const { createPushAuthor } = __knitModule3;

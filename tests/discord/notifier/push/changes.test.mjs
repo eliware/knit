@@ -1,5 +1,5 @@
 import __knitModule0 from "../../../../src/discord/notifier/push/changes.mjs";
-const { collectPushChanges, pushChangeFields } = __knitModule0;
+const { collectPushChanges } = __knitModule0;
 test("deduplicates changed paths and gives modified paths precedence", () => {
   const changes = collectPushChanges({
     commits: [
@@ -41,36 +41,4 @@ test("ignores malformed change lists", () => {
   expect([...changes.added]).toEqual([]);
   expect([...changes.removed]).toEqual([]);
   expect([...changes.modified]).toEqual(["valid"]);
-});
-test("formats collected changes as Discord embed fields", () => {
-  expect(
-    pushChangeFields({
-      commits: [
-        {
-          added: ["new"],
-          removed: ["gone"],
-          modified: ["same", "edited"],
-        },
-      ],
-      head_commit: {
-        added: ["same"],
-      },
-    }),
-  ).toEqual([
-    {
-      name: "New (1)",
-      value: "new",
-      inline: false,
-    },
-    {
-      name: "Deleted (1)",
-      value: "gone",
-      inline: false,
-    },
-    {
-      name: "Modified (2)",
-      value: "same\nedited",
-      inline: false,
-    },
-  ]);
 });

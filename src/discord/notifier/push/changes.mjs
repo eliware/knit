@@ -1,5 +1,3 @@
-import __knitModule0 from "../markdown.mjs";
-const { escapeDiscordMarkdown } = __knitModule0;
 function collectPushChanges(post) {
   const files = {
     added: new Set(),
@@ -22,22 +20,5 @@ function collectPushChanges(post) {
   });
   return files;
 }
-function pushChangeFields(post) {
-  const files = collectPushChanges(post);
-  return [
-    ["added", "New"],
-    ["removed", "Deleted"],
-    ["modified", "Modified"],
-  ]
-    .filter(([key]) => files[key].size)
-    .map(([key, label]) => ({
-      name: `${label} (${files[key].size})`,
-      value: [...files[key]].map(escapeDiscordMarkdown).join("\n"),
-      inline: false,
-    }));
-}
 export default collectPushChanges;
-Object.assign(collectPushChanges, {
-  collectPushChanges,
-  pushChangeFields,
-});
+Object.assign(collectPushChanges, { collectPushChanges });

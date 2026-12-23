@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import createRunStore from "../../../src/backend/database/run-store.mjs";
+import createRunStore from "../../../../src/backend/database/run/store.mjs";
 
 function createPool() {
   const runs = new Map();
