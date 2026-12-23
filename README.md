@@ -96,7 +96,21 @@ Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access.
 
 The `clientReady` event logs that the Discord client started. The `interactionCreate` event routes chat input commands and ignores other interaction types.
 
-For GitHub push events, Knit runs configured branch deployments and sends a result notice. Matching tag pushes send a notice without running commands. Knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
+For GitHub push events, Knit runs configured branch deployments and sends a result notice. Matching tag pushes run their configured deployments and send a notice. Knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
+
+### Notification-only workflows
+
+Use empty deployment lists to send Discord notices without SSH commands.
+
+```yaml
+version: 1
+on:
+  push:
+    deployments: []
+  tags:
+    v*:
+      deployments: []
+```
 
 ## Intents and permissions
 

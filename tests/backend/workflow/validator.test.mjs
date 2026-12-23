@@ -32,7 +32,7 @@ test("accepts separate push and tag actions", () =>
       },
     }),
   ).toBe(true));
-test("rejects a tag action without deployments", () =>
+test("accepts a tag action without deployments", () =>
   expect(
     validateWorkflow({
       config: {
@@ -58,7 +58,7 @@ test("rejects a tag action without deployments", () =>
         error: jest.fn(),
       },
     }),
-  ).toBe(false));
+  ).toBe(true));
 test("accepts bounded deployment timeouts and rejects unsafe values", () => {
   const base = {
     version: 1,
@@ -115,4 +115,14 @@ test("rejects legacy workflow shapes", () =>
   ).toBe(false));
 test("uses default inputs for workflow validation", () => {
   expect(validateWorkflow({})).toBe(false);
+});
+
+test("accepts empty push and tag lists and rejects invalid entries", () => {
+  const config = {
+    version: 1,
+    on: { push: { deployments: [] }, tags: { "v*": { deployments: [] } } },
+  };
+  expect(validateWorkflow({ config })).toBe(true);
+  config.on.push.deployments.push(null);
+  expect(validateWorkflow({ config, log: { error: jest.fn() } })).toBe(false);
 });

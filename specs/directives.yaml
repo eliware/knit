@@ -1,4 +1,4 @@
-version: "24.0"
+version: "25.0"
 description: Requirements for the Knit application.
 directives:
   - id: E-1100.0
@@ -11,7 +11,7 @@ directives:
       - Check trusted target profiles before the application opens external connections.
       - Read repository workflows at the webhook commit.
       - Run approved commands through verified SSH targets.
-      - Require one or more deployments in every configured action.
+      - Allow empty deployment lists for notification-only actions.
       - Send supported event and deployment updates to Discord.
       - Use the repository name after its owner slash as the Discord announcement channel name.
       - Do not add a hash or owner name to the channel name.

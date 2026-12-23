@@ -5,6 +5,7 @@ const timeout = (value) =>
   value === undefined || (Number.isInteger(value) && value > 0 && value <= 300000);
 function validateWorkflow({ config, log = logger }) {
   const validDeployment = (deployment) =>
+    deployment !== null &&
     typeof deployment === "object" &&
     string(deployment.target) &&
     string(deployment.cwd) &&
@@ -12,10 +13,7 @@ function validateWorkflow({ config, log = logger }) {
     commands(deployment.commands) &&
     timeout(deployment.timeoutMs);
   const validAction = (action) =>
-    action &&
-    Array.isArray(action.deployments) &&
-    action.deployments.length > 0 &&
-    action.deployments.every(validDeployment);
+    action && Array.isArray(action.deployments) && action.deployments.every(validDeployment);
   const tags = config?.on?.tags;
   const validTags =
     tags === undefined ||

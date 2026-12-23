@@ -1,5 +1,13 @@
 # Release Notes
 
+## 25.0.0 — 2026-12-23
+
+### Changed
+
+- Update Eliware runtime dependencies to 25.0.1 and the test harness to 25.0.0.
+- Allow notification-only workflows with empty deployment lists.
+- Configure Knit to send notices for pushes and version tags.
+
 ## 24.0.0 — 2026-12-21
 
 ### Changed

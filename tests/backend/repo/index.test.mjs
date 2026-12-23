@@ -193,3 +193,22 @@ test("uses the shared notifier for tag notifications", async () => {
   ).resolves.toBe(true);
   expect(createSshRepo().targets).toEqual([]);
 });
+
+test.each(["refs/heads/main", "refs/tags/v25.0.0"])(
+  "sends a notification without SSH for %s",
+  async (ref) => {
+    const sshExec = jest.fn();
+    const sendNotification = jest.fn();
+    const repo = createSshRepo({
+      config: { deployments: [] },
+      sshExec,
+      sendNotification,
+    });
+    const post = { ...body, ref };
+    await expect(repo.update({ body: post })).resolves.toBe(true);
+    expect(sendNotification).toHaveBeenCalledWith(
+      expect.objectContaining({ body: post, hasError: false }),
+    );
+    expect(sshExec).not.toHaveBeenCalled();
+  },
+);

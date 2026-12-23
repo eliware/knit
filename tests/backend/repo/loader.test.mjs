@@ -96,9 +96,7 @@ test("rejects malformed and unknown-target workflows", async () => {
         workflow: {
           version: 1,
           on: {
-            push: {
-              deployments: [],
-            },
+            push: {},
             tags: {
               "v*": {
                 deployments: [deployment()],
