@@ -147,7 +147,7 @@ Set `stopOnError: false` on the push action to continue to later deployments aft
 
 Set `timeoutMs` to a value from `1` to `300000` milliseconds. The timeout applies to each remote command. Use a script with its own overall deadline for longer work.
 
-@eliware/knit accepts `tags` entries with the keys `v` or `v*`. Both keys match tags in the `vMAJOR.MINOR.PATCH` format. A matching tag push sends a Discord notice. @eliware/knit does not run tag commands. Each tag entry must contain a valid `deployments` list because the workflow format requires one.
+@eliware/knit accepts `tags` entries with the keys `v` or `v*`. Both keys match tags in the `vMAJOR.MINOR.PATCH` format. A matching tag push runs its configured deployments in order and sends a notice with the results. Use an empty deployment list to send a notice without opening an SSH connection. Each tag entry must contain a valid `deployments` list because the workflow format requires one.
 
 Use empty lists for notification-only workflows. @eliware/knit sends a notice for each matching event without opening an SSH connection.
 
@@ -161,7 +161,7 @@ on:
       deployments: []
 ```
 
-@eliware/knit validates every deployment entry under `push` and `tags`. @eliware/knit does not run commands for tag pushes. Unmatched tags do not select an action.
+@eliware/knit validates every deployment entry under `push` and `tags`. Unmatched tags do not select an action.
 
 ## GitHub workflow access
 

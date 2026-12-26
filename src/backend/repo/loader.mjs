@@ -15,6 +15,8 @@ async function get({
   log = logger,
   targetLoader = defaultTargetLoader,
   workflowLoader = loadWorkflow,
+  sshExec,
+  sendNotification,
 } = {}) {
   try {
     const targets = targetLoader.load();
@@ -60,6 +62,8 @@ async function get({
       targets: targets.targets,
       packageJson,
       log,
+      sshExec,
+      sendNotification,
     });
   } catch (error) {
     log.error?.("[Repo] Workflow load failed", {

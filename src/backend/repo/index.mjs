@@ -22,7 +22,8 @@ async function updateSshRepo({
     requestLog.error("[Repo] body validation failed");
     return false;
   }
-  if (isTagUpdate(body)) {
+  const isTag = isTagUpdate(body);
+  if (isTag && !config.deployments.length) {
     await notifyUpdate({ notifyFn, repo, body, event, packageJson, log: requestLog });
     return true;
   }

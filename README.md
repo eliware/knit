@@ -96,7 +96,7 @@ Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access.
 
 The `clientReady` event logs that the Discord client started. The `interactionCreate` event routes chat input commands and ignores other interaction types.
 
-For GitHub push events, @eliware/knit runs configured branch deployments and sends a result notice. Matching version tags send a notice without running commands. @eliware/knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
+For GitHub push events, @eliware/knit runs configured branch deployments and sends a result notice. Matching version tags run configured deployments and send a result notice. Empty tag deployment lists send a notice without opening an SSH connection. @eliware/knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
 
 ### Notification-only workflows
 

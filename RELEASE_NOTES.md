@@ -10,6 +10,7 @@
 - Update inquirer, webpack, and webpack-cli to their latest versions.
 - Make @eliware/knit command entry points executable.
 - Use lowercase names for eliware projects in reader-facing text.
+- Run configured deployments for matching version tags and include their results in notices.
 
 ## 25.0.0 — 2026-12-23
 

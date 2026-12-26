@@ -152,14 +152,6 @@ test("handles invalid bodies, tags, connection errors, and continue-on-error", a
   ).resolves.toBe(false);
   await expect(
     repo.update({
-      body: {
-        ref: "refs/tags/v1",
-        commits: [],
-      },
-    }),
-  ).resolves.toBe(true);
-  await expect(
-    repo.update({
       body,
     }),
   ).resolves.toBe(false);

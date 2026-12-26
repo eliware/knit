@@ -11,6 +11,8 @@ async function notifyTag({
   body,
   event,
   packageJson,
+  output = "",
+  failed = false,
   log,
   NotifierMod = Notifier,
 }) {
@@ -19,8 +21,8 @@ async function notifyTag({
       repo,
       body,
       event,
-      logOutput: "",
-      hasError: false,
+      logOutput: output,
+      hasError: failed,
       log,
     });
   }
@@ -28,8 +30,8 @@ async function notifyTag({
     post: body,
     packageJson,
     event,
-    logOutput: "",
-    hasError: false,
+    logOutput: output,
+    hasError: failed,
     log,
   });
 }
