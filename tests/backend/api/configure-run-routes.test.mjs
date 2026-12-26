@@ -23,6 +23,13 @@ test("registers authenticated run list, detail, and log routes", async () => {
       headers: { authorization: "Bearer token" },
     });
     expect(list.json()).toEqual({ runs: [{ id: "1" }], limit: 50, offset: 0 });
+    const invalidLimit = await app.inject({
+      method: "GET",
+      url: "/api/runs?limit=0",
+      headers: { authorization: "Bearer token" },
+    });
+    expect(invalidLimit.statusCode).toBe(400);
+    expect(store.listRuns).toHaveBeenCalledTimes(1);
     const detail = await app.inject({
       method: "GET",
       url: "/api/runs/1",

@@ -26,6 +26,7 @@ function configureAuthRoutes(server, { client, allowedSubject, log } = {}) {
             error: { type: "string" },
             error_description: { type: "string" },
           },
+          required: ["code", "state"],
           additionalProperties: false,
         },
       },

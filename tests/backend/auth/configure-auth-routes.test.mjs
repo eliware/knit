@@ -88,6 +88,26 @@ test("rejects invalid OAuth state and disallowed identities", async () => {
   }
 });
 
+test("rejects callbacks without an authorization code", async () => {
+  const client = {
+    createAuthorizationRequest: jest.fn(),
+    exchangeAuthorizationCode: jest.fn(),
+  };
+  const { app, sessions } = setup({ client });
+  try {
+    sessions.set("test-session", { oauthTransaction: { state: "state-1" } });
+    const callback = await app.inject({
+      method: "GET",
+      url: "/auth/callback?state=state-1",
+      headers: { cookie: "knit_session=test-session" },
+    });
+    expect(callback.statusCode).toBe(400);
+    expect(client.exchangeAuthorizationCode).not.toHaveBeenCalled();
+  } finally {
+    await app.close();
+  }
+});
+
 test("reports session state and destroys sessions on logout", async () => {
   const client = { createAuthorizationRequest: jest.fn(), exchangeAuthorizationCode: jest.fn() };
   const { app, sessions } = setup({ client });

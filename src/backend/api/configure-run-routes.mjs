@@ -17,8 +17,8 @@ function configureRunRoutes(server, store, auth) {
           },
         },
         async (request, reply) => {
-          const limit = Number(request.query.limit) || 50;
-          const offset = Number(request.query.offset) || 0;
+          const limit = Number(request.query.limit ?? 50);
+          const offset = Number(request.query.offset ?? 0);
           return reply.send({
             runs: await store.listRuns(limit, offset),
             limit,
