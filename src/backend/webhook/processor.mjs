@@ -19,6 +19,7 @@ function createWebhookProcessor({
      */
     async process(req, reply) {
       let runId;
+      let signatureValidated = false;
       try {
         const rawData = req.rawBody;
         const data = req.body;
@@ -29,6 +30,7 @@ function createWebhookProcessor({
           log,
           SignatureValidatorMod,
         });
+        signatureValidated = true;
         log.info("[WebhookProcessor] Signature validated");
         const event = req.headers["x-github-event"] || "push";
         const deliveryId = req.headers["x-github-delivery"] || null;
@@ -75,7 +77,9 @@ function createWebhookProcessor({
         log.error("[WebhookProcessor] Error:", err.message || err);
         const status = ["PUBLISHER_QUEUE_FULL", "PERSISTENCE_FAILED"].includes(err?.code)
           ? 503
-          : 400;
+          : signatureValidated
+            ? 500
+            : 400;
         reply.code(status).send("Webhook processing failed.");
       }
     },

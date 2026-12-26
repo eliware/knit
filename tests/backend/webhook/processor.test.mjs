@@ -75,9 +75,9 @@ test("rejects missing secrets, signatures, and invalid requests", async () => {
 });
 test("handles publisher errors and queue limits", async () => {
   for (const [error, status] of [
-    [new Error("publish failed"), 400],
+    [Object.assign(new Error("publish failed"), { code: "PUBLISH_FAILED" }), 500],
     [Object.assign(new Error("full"), { code: "PUBLISHER_QUEUE_FULL" }), 503],
-    ["failed", 400],
+    ["failed", 500],
   ]) {
     const h = makeHarness({
       publisher: {
@@ -152,7 +152,7 @@ test("marks a stored run failed when publisher submission fails", async () => {
   });
   await send(h);
   expect(runStore.finishRun).toHaveBeenCalledWith("run-1", "failed");
-  expect(h.response.code).toHaveBeenCalledWith(400);
+  expect(h.response.code).toHaveBeenCalledWith(500);
 });
 
 test("removes a queued record when the publisher rejects a full queue", async () => {
