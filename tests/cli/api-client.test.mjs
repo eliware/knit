@@ -20,12 +20,12 @@ test("rejects missing tokens and failed API responses", async () => {
     token: "secret",
     fetchFn: async () => ({ ok: false, status: 403 }),
   });
-  await expect(request("/api/runs")).rejects.toThrow("Knit API returned HTTP 403");
+  await expect(request("/api/runs")).rejects.toThrow("@eliware/knit API returned HTTP 403");
 });
 
 test("requires HTTPS for remote API URLs", () => {
   expect(() => createApiClient({ apiUrl: "http://knit.example.test", token: "secret" })).toThrow(
-    "Use HTTPS for remote Knit API URLs.",
+    "Use HTTPS for remote @eliware/knit API URLs.",
   );
   expect(() => createApiClient({ apiUrl: "http://127.0.0.1:1100", token: "secret" })).not.toThrow();
 });

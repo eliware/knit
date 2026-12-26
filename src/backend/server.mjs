@@ -6,7 +6,7 @@ async function startApp({ appInstance, PORT = process.env.PORT || 1100, log = lo
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error("PORT must be an integer from 1 through 65535");
   await appInstance.listen({ port, host: "0.0.0.0" });
-  log.info(`Knit accepts connections on TCP endpoint ${port}`);
+  log.info(`@eliware/knit accepts connections on TCP endpoint ${port}`);
   return appInstance;
 }
 

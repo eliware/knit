@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Knit stores redacted deployment runs and serves an authenticated history dashboard."
+      content="@eliware/knit stores redacted deployment runs and serves an authenticated history dashboard."
     />
-    <title>Knit · Deployment history</title>
+    <title>@eliware/knit · Deployment history</title>
     <link rel="stylesheet" href="/assets/landing-page.css" />
     <link rel="stylesheet" href="/public/dashboard.css" />
     <script src="/dist/dashboard.js" defer></script>
@@ -16,7 +16,7 @@
     <main>
       <nav>
         <a class="brand" href="https://github.com/eliware/knit"
-          ><img src="/assets/knit.png" alt="" /> Knit</a
+          ><img src="/assets/knit.png" alt="" /> @eliware/knit</a
         >
         <a class="nav-link" href="/health">System status ↗</a>
       </nav>
@@ -25,7 +25,7 @@
         <h1>Deployment runs</h1>
         <p class="lede">Review recent deployments, ordered command steps, and redacted logs.</p>
         <div id="login" hidden>
-          <a class="button primary" href="/auth/login">Sign in with EliD</a>
+          <a class="button primary" href="/auth/login">Sign in with elid</a>
         </div>
         <div id="dashboard" hidden>
           <header>
@@ -38,7 +38,8 @@
         </div>
       </section>
       <footer>
-        <span>Running Knit {{VERSION}}</span><span><a href="/health">System status</a></span>
+        <span>Running @eliware/knit {{VERSION}}</span
+        ><span><a href="/health">System status</a></span>
       </footer>
     </main>
   </body>

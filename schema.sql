@@ -1,4 +1,4 @@
--- Run this schema while connected to the Knit MariaDB database.
+-- Run this schema while connected to the @eliware/knit MariaDB database.
 
 CREATE TABLE IF NOT EXISTS schema_migrations (
   version INT UNSIGNED NOT NULL,

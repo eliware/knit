@@ -1,11 +1,11 @@
-version: "25.0"
-description: Requirements for the Knit application.
+version: "26.0"
+description: Requirements for @eliware/knit.
 directives:
   - id: E-1100.0
     dos:
       - Accept signed GitHub webhook events at POST /webhooks/github only.
       - Reserve GET / for the dashboard.
-      - Return HTTP 200 after Knit adds each valid signed webhook to its queue.
+      - Return HTTP 200 after @eliware/knit adds each valid signed webhook to its queue.
       - Return HTTP 503 immediately when the pending task queue is full.
       - Do not wait for event processing before the HTTP acknowledgement.
       - Check trusted target profiles before the application opens external connections.
@@ -24,8 +24,8 @@ directives:
       - Check the guild channel list for that name for each event.
       - Use the matching announcement channel. Create one with that name if none exists.
       - If a different channel type has that name, create an announcement channel.
-      - Set channel access from repository visibility before Knit posts an event.
-      - Set the channel topic from package metadata before Knit posts an event.
+      - Set channel access from repository visibility before @eliware/knit posts an event.
+      - Set the channel topic from package metadata before @eliware/knit posts an event.
       - Preserve keyword data when the channel topic reaches its length limit.
       - Reject keyword data above the channel topic limit.
       - Preserve the current channel topic when an event has no package metadata.

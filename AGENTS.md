@@ -57,7 +57,7 @@ Keep routes, assets, build settings, and deployment guidance aligned with the ap
 
 Image: ghcr.io/eliware/knit
 
-Pull command: docker pull ghcr.io/eliware/knit:v25.0.0
+Pull command: docker pull ghcr.io/eliware/knit:v26.0.0
 
 Supported tags: vMAJOR.MINOR.PATCH
 

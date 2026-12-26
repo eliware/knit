@@ -1,6 +1,6 @@
-# Knit documentation
+# @eliware/knit documentation
 
-Use these guides to install Knit, configure GitHub and Discord, and resolve common faults.
+Use these guides to install @eliware/knit, configure GitHub and Discord, and resolve common faults.
 
 - [Usage](usage.md)
 - [Configuration guide](knit-config-guide.md)

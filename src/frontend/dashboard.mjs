@@ -14,7 +14,7 @@ async function loadRuns() {
     root.hidden = true;
     return;
   }
-  if (!response.ok) throw new Error("Knit could not load run history.");
+  if (!response.ok) throw new Error("@eliware/knit could not load run history.");
   login.hidden = true;
   root.hidden = false;
   const data = await response.json();
@@ -29,12 +29,15 @@ async function loadRun(id) {
   const response = await fetch(`/api/runs/${encodeURIComponent(id)}`, {
     credentials: "same-origin",
   });
-  if (!response.ok) throw new Error("Knit could not load this run.");
+  if (!response.ok) throw new Error("@eliware/knit could not load this run.");
   const data = await response.json();
   details.replaceChildren(element("h2", `Run ${data.run.id}`));
   if (data.run.storage_limit_reached)
     details.append(
-      element("p", "The database size limit prevented Knit from storing some command output."),
+      element(
+        "p",
+        "The database size limit prevented @eliware/knit from storing some command output.",
+      ),
     );
   for (const step of data.steps) {
     details.append(element("h3", `${step.position}. ${step.status}: ${step.command}`));

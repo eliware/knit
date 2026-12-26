@@ -17,7 +17,7 @@ async function startDiscordClient({
     return null;
   }
   if (!token || !clientId) throw new Error("Both DISCORD_TOKEN and DISCORD_CLIENT_ID are required");
-  // Knit fetches channels and sends messages. It does not consume gateway
+  // @eliware/knit fetches channels and sends messages. It does not consume gateway
   // message, member, status, reaction, typing, or scheduled-event events.
   const intents = {
     Guilds: true,

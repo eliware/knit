@@ -19,7 +19,7 @@ function createSessionCrypto(secret) {
     },
     decrypt(value) {
       const envelope = typeof value === "string" ? JSON.parse(value) : value;
-      if (envelope.version !== 1) throw new Error("Unsupported Knit session data version");
+      if (envelope.version !== 1) throw new Error("Unsupported @eliware/knit session data version");
       const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(envelope.iv, "base64url"));
       decipher.setAuthTag(Buffer.from(envelope.tag, "base64url"));
       const data = Buffer.concat([

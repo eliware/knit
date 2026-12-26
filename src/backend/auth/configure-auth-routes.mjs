@@ -1,15 +1,15 @@
 function configureAuthRoutes(server, { client, allowedSubject, log } = {}) {
-  if (!client) throw new Error("An EliD client is required");
+  if (!client) throw new Error("An elid client is required");
   if (!allowedSubject) throw new Error("ELID_ALLOWED_SUBJECT is required");
 
   server.get("/auth/login", async (request, reply) => {
     try {
       const { authorizationUrl, transaction } = await client.createAuthorizationRequest();
       request.session.set("oauthTransaction", transaction);
-      log?.info("EliD sign-in started", { requestId: request.id });
+      log?.info("elid sign-in started", { requestId: request.id });
       return reply.redirect(authorizationUrl);
     } catch (error) {
-      log?.warn("EliD sign-in could not start", { requestId: request.id, code: error?.code });
+      log?.warn("elid sign-in could not start", { requestId: request.id, code: error?.code });
       return reply.code(503).send("Sign-in is unavailable.");
     }
   });
@@ -48,11 +48,11 @@ function configureAuthRoutes(server, { client, allowedSubject, log } = {}) {
           throw new Error("Identity is not allowed");
         await request.session.regenerate();
         request.session.set("identity", tokens.identity);
-        log?.info("EliD sign-in completed", { requestId: request.id });
+        log?.info("elid sign-in completed", { requestId: request.id });
         return reply.redirect("/");
       } catch (error) {
         await request.session.destroy();
-        log?.warn("EliD sign-in failed", { requestId: request.id, code: error?.code });
+        log?.warn("elid sign-in failed", { requestId: request.id, code: error?.code });
         return reply.code(401).send("Sign-in failed.");
       }
     },

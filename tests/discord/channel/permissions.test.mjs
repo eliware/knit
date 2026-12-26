@@ -48,7 +48,7 @@ test("synchronizes private and public channel access rules", async () => {
     CreatePrivateThreads: false,
   });
 });
-test("fails when Knit cannot change the channel permissions", async () => {
+test("fails when @eliware/knit cannot change the channel permissions", async () => {
   await expect(
     syncChannelPermissions(
       {},

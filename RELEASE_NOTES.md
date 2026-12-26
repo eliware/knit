@@ -1,24 +1,35 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-26
+
+### Changed
+
+- Update @eliware/common and @eliware/discord to 26.0.0.
+- Update @eliware/elid-client and @eliware/ssh-client to 26.0.0.
+- Update @eliware/test to 26.0.0.
+- Update inquirer, webpack, and webpack-cli to their latest versions.
+- Make @eliware/knit command entry points executable.
+- Use lowercase names for eliware projects in reader-facing text.
+
 ## 25.0.0 — 2026-12-23
 
 ### Changed
 
-- Update Eliware runtime dependencies to 25.0.1 and the test harness to 25.0.0.
+- Update eliware runtime dependencies to 25.0.1 and the test harness to 25.0.0.
 - Allow notification-only workflows with empty deployment lists.
-- Configure Knit to send notices for pushes and version tags.
+- Configure @eliware/knit to send notices for pushes and version tags.
 
 ## 24.0.0 — 2026-12-21
 
 ### Changed
 
-- Update shared Eliware dependencies and the test harness to 24.0.0.
+- Update shared eliware dependencies and the test harness to 24.0.0.
 
 ## 21.0.0 — 2026-12-19
 
 ### Changed
 
-- Update shared Eliware dependencies to 21.0.0.
+- Update shared eliware dependencies to 21.0.0.
 - Update Fastify Cookie, js-yaml, Lighthouse, and Webpack.
 
 ### Fixed
@@ -33,44 +44,44 @@
 
 - Replace `MYSQL_URL` with `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE`. Set `MYSQL_SSL=true` in production.
 
-- Update shared Eliware dependencies and the test harness to 20.1.0.
+- Update shared eliware dependencies and the test harness to 20.1.0.
 - Update Inquirer, Lighthouse, Puppeteer, and Webpack.
 
 ### Security
 
-- Knit excludes query parameters from HTTP error logs.
+- @eliware/knit excludes query parameters from HTTP error logs.
 
 ## 19.2.0 — 2026-12-17
 
 ### Changed
 
-- Knit updates shared Eliware dependencies and the test harness.
-- Knit uses scoped glob and minimatch versions in the test harness.
+- @eliware/knit updates shared eliware dependencies and the test harness.
+- @eliware/knit uses scoped glob and minimatch versions in the test harness.
 
 ### Security
 
-- Knit rejects target inventories with invalid repository allowlists.
+- @eliware/knit rejects target inventories with invalid repository allowlists.
 
 ## 19.0.1 — 2026-12-16
 
 ### Changed
 
-- Knit updates Fastify, Inquirer, MySQL, and Puppeteer dependencies.
+- @eliware/knit updates Fastify, Inquirer, MySQL, and Puppeteer dependencies.
 
 ### Security
 
-- Knit keeps public and private repository announcements in separate Discord channels.
+- @eliware/knit keeps public and private repository announcements in separate Discord channels.
 
 ### Fixed
 
-- Knit reports workflow lookup failures as failed runs for tag events.
-- Knit records unmatched tags and events without repository names as ignored.
-- Knit allows webhook redelivery when the pending queue is full.
-- Knit rejects run ID worker and process values outside the range 0 to 31.
+- @eliware/knit reports workflow lookup failures as failed runs for tag events.
+- @eliware/knit records unmatched tags and events without repository names as ignored.
+- @eliware/knit allows webhook redelivery when the pending queue is full.
+- @eliware/knit rejects run ID worker and process values outside the range 0 to 31.
 
 ### Breaking changes
 
-- GitHub webhooks use `POST /webhooks/github`. Knit reserves `/` for the dashboard.
+- GitHub webhooks use `POST /webhooks/github`. @eliware/knit reserves `/` for the dashboard.
 
 ### Migration
 
@@ -81,65 +92,65 @@
 
 ### Added
 
-- Knit provides an authenticated dashboard for deployment run history, step results, and stored output.
-- Knit stores run history and encrypted EliD web sessions in MariaDB.
-- Knit provides a CLI to list runs, inspect a run, and read or follow its logs.
+- @eliware/knit provides an authenticated dashboard for deployment run history, step results, and stored output.
+- @eliware/knit stores run history and encrypted elid web sessions in MariaDB.
+- @eliware/knit provides a CLI to list runs, inspect a run, and read or follow its logs.
 - The container image builds and serves the dashboard bundle.
 
 ### Changed
 
-- Knit requires MariaDB 12.3.4 and Node.js 26 or later.
-- Knit listens on port 1100 by default.
-- Knit returns HTTP 503 from `/health` when MariaDB is unavailable.
-- Knit requires HTTPS for remote CLI API requests with a bearer token.
+- @eliware/knit requires MariaDB 12.3.4 and Node.js 26 or later.
+- @eliware/knit listens on port 1100 by default.
+- @eliware/knit returns HTTP 503 from `/health` when MariaDB is unavailable.
+- @eliware/knit requires HTTPS for remote CLI API requests with a bearer token.
 
 ### Breaking changes
 
-- Knit removes the `knit.service` systemd unit and the Docker entrypoint. Start Knit with the container command or run `npm start` under a process manager.
+- @eliware/knit removes the `knit.service` systemd unit and the Docker entrypoint. Start @eliware/knit with the container command or run `npm start` under a process manager.
 - The default HTTP port changes from 3456 to 1100. Update host and container port mappings when upgrading.
 
 ### Migration
 
-- Before startup, create the MariaDB database, apply `schema.sql`, and set the required database, session, EliD, and run ID settings from the configuration guide.
-- Set a unique `KNIT_SNOWFLAKE_WORKER_ID` and `KNIT_SNOWFLAKE_PROCESS_ID` pair for each active Knit process. Use values from 0 through 31.
+- Before startup, create the MariaDB database, apply `schema.sql`, and set the required database, session, elid, and run ID settings from the configuration guide.
+- Set a unique `KNIT_SNOWFLAKE_WORKER_ID` and `KNIT_SNOWFLAKE_PROCESS_ID` pair for each active @eliware/knit process. Use values from 0 through 31.
 
 ### Security
 
-- Knit restricts dashboard sign-in to the configured EliD subject and encrypts session data stored in MariaDB.
-- Knit rejects deployment working directories that resolve outside the target's `allowedCwdRoot`.
+- @eliware/knit restricts dashboard sign-in to the configured elid subject and encrypts session data stored in MariaDB.
+- @eliware/knit rejects deployment working directories that resolve outside the target's `allowedCwdRoot`.
 
 ## 15.2.1 — 2026-11-26
 
 ### Changed
 
-- Knit updates its package version and lockfile to 15.2.1.
-- Knit documents the v15.2.1 container image in its usage guide.
-- Knit separates application middleware, push routing, Discord setup, and notification escaping into focused modules.
+- @eliware/knit updates its package version and lockfile to 15.2.1.
+- @eliware/knit documents the v15.2.1 container image in its usage guide.
+- @eliware/knit separates application middleware, push routing, Discord setup, and notification escaping into focused modules.
 
 ### Fixed
 
-- Knit preserves ordinary punctuation in Discord embeds and converts encoded spaces.
-- Knit validates and authorizes all workflow deployments before it handles an unmatched tag.
-- Knit stops its idle-status timer during Discord shutdown.
-- Knit limits Discord channel topics to 1,024 characters when keywords use the full limit.
+- @eliware/knit preserves ordinary punctuation in Discord embeds and converts encoded spaces.
+- @eliware/knit validates and authorizes all workflow deployments before it handles an unmatched tag.
+- @eliware/knit stops its idle-status timer during Discord shutdown.
+- @eliware/knit limits Discord channel topics to 1,024 characters when keywords use the full limit.
 
 ## 15.2.0 — 2026-11-26
 
 ### Added
 
-- Knit provides complete localized `/help` text and useful fallback messages for all 32 supported locales.
+- @eliware/knit provides complete localized `/help` text and useful fallback messages for all 32 supported locales.
 
 ### Changed
 
-- Knit updates its development and command-line dependencies.
-- Knit builds its container image from the Eliware CentOS 10 Node.js 26 base image.
-- Knit links the configuration guide to container startup instructions.
-- Knit organizes deployment, channel, event, publisher, and webhook processing into focused native ESM modules with matching tests.
+- @eliware/knit updates its development and command-line dependencies.
+- @eliware/knit builds its container image from the eliware CentOS 10 Node.js 26 base image.
+- @eliware/knit links the configuration guide to container startup instructions.
+- @eliware/knit organizes deployment, channel, event, publisher, and webhook processing into focused native ESM modules with matching tests.
 
 ### Fixed
 
-- Knit preserves hyphens and converts encoded spaces in Discord embed text.
-- Knit escapes repository-controlled names and commit messages in Discord embeds.
+- @eliware/knit preserves hyphens and converts encoded spaces in Discord embed text.
+- @eliware/knit escapes repository-controlled names and commit messages in Discord embeds.
 
 ## 15.1.0 — 2026-11-11
 
@@ -151,69 +162,69 @@
 
 ### Added
 
-- Knit returns HTTP 200 after it queues a valid signed webhook. Event work starts after the response.
-- When its 1,000-task queue is full, Knit returns HTTP 503 immediately.
-- Knit sends commit, repository, ref, event, and request ID values through SSH environment requests.
-- Knit posts release notices in Discord announcement channels.
-- Knit uses the lowercased repository name after the owner slash for its announcement channel. It keeps letters, numbers, and hyphens, and drops other characters.
-- Repositories that resolve to the same channel name share a channel. Knit does not add a hash or owner name.
-- Knit checks the channel list for each event. It reuses a matching announcement channel or creates one with the resolved name.
-- Knit sets channel access from repository visibility and updates the topic before it posts.
-- Knit adds focused source modules and matching test suites for webhook, channel, publisher, and notice rules.
+- @eliware/knit returns HTTP 200 after it queues a valid signed webhook. Event work starts after the response.
+- When its 1,000-task queue is full, @eliware/knit returns HTTP 503 immediately.
+- @eliware/knit sends commit, repository, ref, event, and request ID values through SSH environment requests.
+- @eliware/knit posts release notices in Discord announcement channels.
+- @eliware/knit uses the lowercased repository name after the owner slash for its announcement channel. It keeps letters, numbers, and hyphens, and drops other characters.
+- Repositories that resolve to the same channel name share a channel. @eliware/knit does not add a hash or owner name.
+- @eliware/knit checks the channel list for each event. It reuses a matching announcement channel or creates one with the resolved name.
+- @eliware/knit sets channel access from repository visibility and updates the topic before it posts.
+- @eliware/knit adds focused source modules and matching test suites for webhook, channel, publisher, and notice rules.
 
 ### Changed
 
-- Knit uses Eliware Test v15 and current package dependencies.
-- Knit uses version 15.0.1 in package metadata, the lockfile, image examples, and repository instructions.
-- Knit updates CI and GHCR publication workflows to the canonical workflow files.
+- @eliware/knit uses @eliware/test v15 and current package dependencies.
+- @eliware/knit uses version 15.0.1 in package metadata, the lockfile, image examples, and repository instructions.
+- @eliware/knit updates CI and GHCR publication workflows to the canonical workflow files.
 - The GHCR workflow checks the version tag, pushes the image, verifies its registry digest, inspects the immutable image, and records the digest.
-- Knit updates its guides, requirements, and development instructions for current application behavior.
-- Knit matches release actions only for tags in the `vMAJOR.MINOR.PATCH` format. It gives unmatched tags a neutral ignored result.
-- Knit requires at least one deployment in each configured action.
-- Knit processes each webhook request once. It ignores duplicate request IDs and does not retry failed requests.
-- Knit checks that SSH identity, known-hosts, and host CA paths point to readable files before it opens a connection.
-- Knit checks repository access rules before it starts a deployment.
+- @eliware/knit updates its guides, requirements, and development instructions for current application behavior.
+- @eliware/knit matches release actions only for tags in the `vMAJOR.MINOR.PATCH` format. It gives unmatched tags a neutral ignored result.
+- @eliware/knit requires at least one deployment in each configured action.
+- @eliware/knit processes each webhook request once. It ignores duplicate request IDs and does not retry failed requests.
+- @eliware/knit checks that SSH identity, known-hosts, and host CA paths point to readable files before it opens a connection.
+- @eliware/knit checks repository access rules before it starts a deployment.
 
 ### Fixed
 
-- Knit reports the same success and failure results in Discord notices and status updates.
-- Knit preserves active status when webhook requests overlap or an end event has an invalid request ID.
-- Knit applies Discord field and total text limits to embeds.
-- Knit encodes GitHub actor names in profile links and file paths in GitHub Contents requests.
-- Knit escapes repository text in Discord notices and escapes the version on the landing page.
-- Knit keeps the channel topic when an event has no package metadata and preserves keywords under Discord limits.
-- Knit uses the repository URL when a release notice has no repository name.
-- Knit retains no more than 1,000 completed request IDs and logs idle status update errors.
-- Knit passes Git paths and commit messages as separate command arguments to prevent shell interpretation.
+- @eliware/knit reports the same success and failure results in Discord notices and status updates.
+- @eliware/knit preserves active status when webhook requests overlap or an end event has an invalid request ID.
+- @eliware/knit applies Discord field and total text limits to embeds.
+- @eliware/knit encodes GitHub actor names in profile links and file paths in GitHub Contents requests.
+- @eliware/knit escapes repository text in Discord notices and escapes the version on the landing page.
+- @eliware/knit keeps the channel topic when an event has no package metadata and preserves keywords under Discord limits.
+- @eliware/knit uses the repository URL when a release notice has no repository name.
+- @eliware/knit retains no more than 1,000 completed request IDs and logs idle status update errors.
+- @eliware/knit passes Git paths and commit messages as separate command arguments to prevent shell interpretation.
 
 ## 12.0.1 — 2026-10-14
 
 ### Added
 
-- Knit returns HTTP 200 after it queues a valid signed webhook. Event processing runs after the response.
-- Knit sends commit, repository, ref, event, and request ID values through SSH environment requests.
-- Knit cross-posts version-tagged release notices in Discord announcement channels.
-- Knit adds focused source modules and matching test suites for webhook, channel, publisher, and notice rules.
+- @eliware/knit returns HTTP 200 after it queues a valid signed webhook. Event processing runs after the response.
+- @eliware/knit sends commit, repository, ref, event, and request ID values through SSH environment requests.
+- @eliware/knit cross-posts version-tagged release notices in Discord announcement channels.
+- @eliware/knit adds focused source modules and matching test suites for webhook, channel, publisher, and notice rules.
 
 ### Changed
 
-- Knit uses the repository name after the owner slash for its Discord announcement channel. It encodes punctuation and rejects names above 100 characters.
-- Knit checks for an existing announcement channel on each event. It reuses a match or creates the repository name without a suffix.
-- Knit sets channel access from repository visibility and sets the topic from package description and keywords before it posts.
-- Knit keeps the current channel topic when an event has no package metadata. It rejects keyword text above Discord's topic limit.
-- Knit runs tag deployments only when a configured tag pattern matches. It treats unmatched tags as ignored events with a neutral result.
-- Knit requires at least one deployment in each configured action.
-- Knit tracks pending and completed webhook requests. It ignores duplicate request IDs and does not retry failed requests.
-- Knit updates the GHCR image tag to `v12.0.1` and verifies its attestation with the GitHub token.
-- Knit updates `dotenv` to `18.0.8` and the package version to `12.0.1`.
+- @eliware/knit uses the repository name after the owner slash for its Discord announcement channel. It encodes punctuation and rejects names above 100 characters.
+- @eliware/knit checks for an existing announcement channel on each event. It reuses a match or creates the repository name without a suffix.
+- @eliware/knit sets channel access from repository visibility and sets the topic from package description and keywords before it posts.
+- @eliware/knit keeps the current channel topic when an event has no package metadata. It rejects keyword text above Discord's topic limit.
+- @eliware/knit runs tag deployments only when a configured tag pattern matches. It treats unmatched tags as ignored events with a neutral result.
+- @eliware/knit requires at least one deployment in each configured action.
+- @eliware/knit tracks pending and completed webhook requests. It ignores duplicate request IDs and does not retry failed requests.
+- @eliware/knit updates the GHCR image tag to `v12.0.1` and verifies its attestation with the GitHub token.
+- @eliware/knit updates `dotenv` to `18.0.8` and the package version to `12.0.1`.
 
 ### Fixed
 
-- Knit reports the same success and failure results in webhook processing and Discord status updates.
-- Knit preserves active status when requests overlap or an end event has an invalid request ID.
-- Knit applies field and total text limits to Discord embeds. It limits each field to the total text limit.
-- Knit encodes GitHub actor names in profile links and GitHub file paths in Contents requests.
-- Knit escapes repository text in Discord notices and escapes the version on the application page.
+- @eliware/knit reports the same success and failure results in webhook processing and Discord status updates.
+- @eliware/knit preserves active status when requests overlap or an end event has an invalid request ID.
+- @eliware/knit applies field and total text limits to Discord embeds. It limits each field to the total text limit.
+- @eliware/knit encodes GitHub actor names in profile links and GitHub file paths in Contents requests.
+- @eliware/knit escapes repository text in Discord notices and escapes the version on the application page.
 
 ## 12.0.0 — 2026-10-14
 
@@ -227,12 +238,12 @@
 
 ### Changed
 
-- Updated Knit to the Eliware v12 conventions and release checks.
+- Updated @eliware/knit to the eliware v12 conventions and release checks.
 - Organized source code and tests into focused modules and suites.
 - Set the package entry point to `bin/knit.mjs` and kept launcher logic small.
 - Kept release publication on GHCR. Removed npm package publication.
 - Updated the deployment example to pull `main` from `/eliware/knit`.
-- Clarified that Knit checks SSH files when it opens an SSH connection.
+- Clarified that @eliware/knit checks SSH files when it opens an SSH connection.
 - Removed the tracked `repos/.gitkeep` placeholder. Local checkouts do not require this file.
 
 ### Fixed
@@ -246,5 +257,5 @@
 
 ### Security
 
-- Escaped repository-controlled text before Knit adds it to Discord embeds.
-- Encoded repository path components before Knit requests GitHub Contents files.
+- Escaped repository-controlled text before @eliware/knit adds it to Discord embeds.
+- Encoded repository path components before @eliware/knit requests GitHub Contents files.

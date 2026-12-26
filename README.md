@@ -30,11 +30,11 @@ Validates GitHub webhooks, runs SSH deployments, stores redacted logs in SQL, an
 
 ## Features
 
-Knit validates GitHub signatures and trusted targets. It runs repository commands through SSH and sends event results to Discord.
+@eliware/knit validates GitHub signatures and trusted targets. It runs repository commands through SSH and sends event results to Discord.
 
 ## Requirements
 
-Use Node.js 26 or later, npm 12 or later, and MariaDB 12.3.4. Provide a GitHub webhook secret, a target inventory, an EliD client, and a database connection. Configure Discord to enable notices.
+Use Node.js 26 or later, npm 12 or later, and MariaDB 12.3.4. Provide a GitHub webhook secret, a target inventory, an elid client, and a database connection. Configure Discord to enable notices.
 
 ## Setup
 
@@ -42,13 +42,13 @@ Run `npm ci` to install packages. Run `npm run build` to create the dashboard bu
 
 ## Usage
 
-Run `npm start` to start Knit. Configure the GitHub webhook as described in the [usage guide](docs/usage.md). Read [release notes](RELEASE_NOTES.md) for version changes.
+Run `npm start` to start @eliware/knit. Configure the GitHub webhook as described in the [usage guide](docs/usage.md). Read [release notes](RELEASE_NOTES.md) for version changes.
 
-Knit validates targets before it connects. For a branch push, it reads `.knit/deploy.yaml` at the webhook commit and runs the configured commands. It returns HTTP 200 after it verifies and queues a valid request.
+@eliware/knit validates targets before it connects. For a branch push, it reads `.knit/deploy.yaml` at the webhook commit and runs the configured commands. It returns HTTP 200 after it verifies and queues a valid request.
 
-The GHCR image runs Knit. The publish workflow runs on version tags and does not set a target platform. GHCR package settings define image visibility and pull access. The publish job uses `GITHUB_TOKEN` with `packages: write`. This permission does not set pull access.
+The GHCR image runs @eliware/knit. The publish workflow runs on version tags and does not set a target platform. GHCR package settings define image visibility and pull access. The publish job uses `GITHUB_TOKEN` with `packages: write`. This permission does not set pull access.
 
-GitOps deploys the published image by immutable version tag and recorded SHA-256 digest. Image publication does not deploy Knit.
+GitOps deploys the published image by immutable version tag and recorded SHA-256 digest. Image publication does not deploy @eliware/knit.
 
 Read the [usage guide](docs/usage.md) for startup, webhook behavior, health checks, and shutdown.
 
@@ -66,7 +66,7 @@ Read the [troubleshooting guide](docs/troubleshooting.md) to check startup, webh
 
 ## Security
 
-Keep secrets, credentials, private data, and runtime state out of Git. Knit verifies webhook signatures and SSH host keys before it runs commands.
+Keep secrets, credentials, private data, and runtime state out of Git. @eliware/knit verifies webhook signatures and SSH host keys before it runs commands.
 
 ## Configuration
 
@@ -76,7 +76,7 @@ Set `KNIT_CONFIG_PATH` or `KNIT_TARGETS_PATH` to select the target inventory. Se
 
 Set the MySQL connection variables from the [configuration guide](docs/knit-config-guide.md#environment-variables). Set `KNIT_SESSION_SECRET` for encrypted sessions. Apply [`schema.sql`](schema.sql) to the MariaDB 12.3.4 database before startup.
 
-Set `ELID_ISSUER_URL`, `ELID_CLIENT_ID`, `ELID_CLIENT_SECRET`, `ELID_ALLOWED_SUBJECT`, `ELID_REDIRECT_URI`, and `ELID_SCOPES` for EliD sign-in. Knit allows only the configured EliD subject. Set `https://knit.eliware.org/auth/callback` as the client callback URL. Store the client secret and allowed subject in the runtime secret manager.
+Set `ELID_ISSUER_URL`, `ELID_CLIENT_ID`, `ELID_CLIENT_SECRET`, `ELID_ALLOWED_SUBJECT`, `ELID_REDIRECT_URI`, and `ELID_SCOPES` for elid sign-in. @eliware/knit allows only the configured elid subject. Set `https://knit.eliware.org/auth/callback` as the client callback URL. Store the client secret and allowed subject in the runtime secret manager.
 
 Read the [configuration guide](docs/knit-config-guide.md) for all settings and examples.
 
@@ -96,7 +96,7 @@ Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access.
 
 The `clientReady` event logs that the Discord client started. The `interactionCreate` event routes chat input commands and ignores other interaction types.
 
-For GitHub push events, Knit runs configured branch deployments and sends a result notice. Matching version tags send a notice without running commands. Knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
+For GitHub push events, @eliware/knit runs configured branch deployments and sends a result notice. Matching version tags send a notice without running commands. @eliware/knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
 
 ### Notification-only workflows
 
@@ -114,11 +114,11 @@ on:
 
 ## Intents and permissions
 
-Knit uses only the `Guilds` intent. Grant the bot the `Administrator` permission so it can access all channels. Do not add the bot to channel allowlists.
+@eliware/knit uses only the `Guilds` intent. Grant the bot the `Administrator` permission so it can access all channels. Do not add the bot to channel allowlists.
 
 ## Routes
 
-Knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /webhooks/github` for GitHub webhooks. The health route returns HTTP 503 when MariaDB is unavailable. Authenticated API routes list runs, show run details, and read step logs. EliD sign-in protects dashboard data.
+@eliware/knit provides the run dashboard at `/`. It provides `/health` for readiness and `POST /webhooks/github` for GitHub webhooks. The health route returns HTTP 503 when MariaDB is unavailable. Authenticated API routes list runs, show run details, and read step logs. elid sign-in protects dashboard data.
 
 ## Assets
 
@@ -126,7 +126,7 @@ Store dashboard source code in `src/frontend/`. Store shared code in `src/shared
 
 ## Development server
 
-Run `npm start` to start Knit on port `1100`. Set `PORT` to select a different port.
+Run `npm start` to start @eliware/knit on port `1100`. Set `PORT` to select a different port.
 
 ## Build
 
@@ -134,7 +134,7 @@ Run `npm run build` to create the dashboard bundle in `dist/`.
 
 ## Deployment
 
-The GHCR workflow publishes the image for version tags. Use the immutable version tag and recorded SHA-256 digest in GitOps. Image publication does not deploy Knit.
+The GHCR workflow publishes the image for version tags. Use the immutable version tag and recorded SHA-256 digest in GitOps. Image publication does not deploy @eliware/knit.
 
 ## Support
 

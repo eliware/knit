@@ -87,13 +87,13 @@ test("reports API errors and removes runtime handlers", async () => {
   expect(
     await runCli(["runs"], {
       apiClientFactory: () => async () => {
-        throw new Error("Knit API returned HTTP 401");
+        throw new Error("@eliware/knit API returned HTTP 401");
       },
       setupRuntime: () => ({ removeHandlers }),
       writeError,
     }),
   ).toBe(1);
-  expect(writeError).toHaveBeenCalledWith("Knit API returned HTTP 401");
+  expect(writeError).toHaveBeenCalledWith("@eliware/knit API returned HTTP 401");
   expect(removeHandlers).toHaveBeenCalledTimes(1);
 });
 
@@ -103,7 +103,9 @@ test("requires KNIT_API_TOKEN for the default API client", async () => {
   try {
     const writeError = jest.fn();
     expect(await runCli(["runs"], { writeError })).toBe(1);
-    expect(writeError).toHaveBeenCalledWith("Set KNIT_API_TOKEN before using the Knit API.");
+    expect(writeError).toHaveBeenCalledWith(
+      "Set KNIT_API_TOKEN before using the @eliware/knit API.",
+    );
   } finally {
     if (previous !== undefined) process.env.KNIT_API_TOKEN = previous;
   }

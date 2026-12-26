@@ -68,12 +68,12 @@ test("reports the application as unavailable when MariaDB is unavailable", async
   });
 });
 
-test("serves the Knit landing page", async () => {
+test("serves the @eliware/knit landing page", async () => {
   await withApp({ version: "9.9.9" }, async (app) => {
     const response = await app.inject({ method: "GET", url: "/" });
     expect(response.statusCode).toBe(200);
-    expect(response.body).toContain("<title>Knit · Deployment history</title>");
-    expect(response.body).toContain("Running Knit 9.9.9");
+    expect(response.body).toContain("<title>@eliware/knit · Deployment history</title>");
+    expect(response.body).toContain("Running @eliware/knit 9.9.9");
     expect(response.body).toContain("/auth/login");
   });
 });
@@ -204,7 +204,7 @@ test("accepts signed deliveries only at the GitHub webhook route", async () => {
   }
 });
 
-test("serves authenticated run routes and EliD sign-in", async () => {
+test("serves authenticated run routes and elid sign-in", async () => {
   const dependencies = createDependencies();
   await withApp(dependencies, async (app) => {
     const denied = await app.inject({ method: "GET", url: "/api/runs" });

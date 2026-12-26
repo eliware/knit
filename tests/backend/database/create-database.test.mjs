@@ -1,7 +1,7 @@
 import { jest } from "@jest/globals";
 import createDatabase from "../../../src/backend/database/create-database.mjs";
 
-test("connects and checks for the applied Knit schema", async () => {
+test("connects and checks for the applied @eliware/knit schema", async () => {
   const pool = {
     execute: jest
       .fn()

@@ -28,7 +28,7 @@ function setup({ client, allowedSubject = "user-1" }) {
   return { app, sessions };
 }
 
-test("starts EliD sign-in and accepts a verified callback", async () => {
+test("starts elid sign-in and accepts a verified callback", async () => {
   const client = {
     createAuthorizationRequest: jest.fn().mockResolvedValue({
       authorizationUrl: "https://login.test",
@@ -132,8 +132,8 @@ test("reports unauthenticated sessions and handles sign-in provider errors", asy
   }
 });
 
-test("requires EliD client and allowed subject settings", () => {
-  expect(() => configureAuthRoutes(Fastify())).toThrow("An EliD client is required");
+test("requires elid client and allowed subject settings", () => {
+  expect(() => configureAuthRoutes(Fastify())).toThrow("An elid client is required");
   expect(() => configureAuthRoutes(Fastify(), { client: {} })).toThrow(
     "ELID_ALLOWED_SUBJECT is required",
   );

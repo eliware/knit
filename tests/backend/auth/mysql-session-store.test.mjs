@@ -139,7 +139,7 @@ test("calls a session callback only once after callback failure", async () => {
   await Promise.resolve();
   await Promise.resolve();
   expect(callback).toHaveBeenCalledTimes(1);
-  expect(log.error).toHaveBeenCalledWith("Knit session database operation failed", {
+  expect(log.error).toHaveBeenCalledWith("@eliware/knit session database operation failed", {
     operation: "sessionSet",
     code: undefined,
   });

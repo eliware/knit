@@ -18,6 +18,6 @@ test("hashes session IDs and encrypts session data", () => {
 
 test("rejects an unsupported session envelope version", () => {
   expect(() => createSessionCrypto("secret").decrypt({ version: 2 })).toThrow(
-    "Unsupported Knit session data version",
+    "Unsupported @eliware/knit session data version",
   );
 });

@@ -27,9 +27,9 @@ async function main({
   let server;
   let sessionCleanupTimer;
   try {
-    log.info("Knit is starting");
+    log.info("@eliware/knit is starting");
     if (!(await targetLoader.validateAll()))
-      throw new Error("Knit target configuration validation failed");
+      throw new Error("@eliware/knit target configuration validation failed");
     const retentionDays = Number(process.env.KNIT_LOG_RETENTION_DAYS || 30);
     if (!Number.isInteger(retentionDays) || retentionDays < 1 || retentionDays > 3650)
       throw new Error("KNIT_LOG_RETENTION_DAYS must be an integer from 1 to 3650");
@@ -46,7 +46,7 @@ async function main({
     sessionCleanupTimer = setInterval(
       () => {
         sessionPersistence.deleteExpired().catch((error) => {
-          log.warn("Expired Knit sessions could not be removed", { code: error?.code });
+          log.warn("Expired @eliware/knit sessions could not be removed", { code: error?.code });
         });
       },
       60 * 60 * 1000,
@@ -77,7 +77,10 @@ async function main({
           try {
             await close();
           } catch (error) {
-            log.warn("Knit could not close a resource", { resource: name, code: error?.code });
+            log.warn("@eliware/knit could not close a resource", {
+              resource: name,
+              code: error?.code,
+            });
           }
         }
         removeErrorHandlers.removeHandlers?.();
@@ -98,7 +101,7 @@ async function main({
 
 function start(runtime) {
   return main(runtime).catch((error) => {
-    log.error("Knit could not start", { code: error?.code, message: error?.message });
+    log.error("@eliware/knit could not start", { code: error?.code, message: error?.message });
     process.exit(1);
   });
 }

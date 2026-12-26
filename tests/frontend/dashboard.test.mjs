@@ -91,12 +91,12 @@ test("loads runs, shows step details, and reports API failures", async () => {
     elements["#details"].children.some((node) => node.textContent.includes("database size limit")),
   ).toBe(false);
   await elements["#runs"].children[1].listeners.click();
-  expect(elements["#message"].textContent).toBe("Knit could not load this run.");
+  expect(elements["#message"].textContent).toBe("@eliware/knit could not load this run.");
   await elements["#refresh"].listeners.click();
   await Promise.resolve();
   await Promise.resolve();
   await Promise.resolve();
-  expect(elements["#message"].textContent).toBe("Knit could not load run history.");
+  expect(elements["#message"].textContent).toBe("@eliware/knit could not load run history.");
   elements["#refresh"].listeners.click();
   await Promise.resolve();
   await Promise.resolve();

@@ -4,7 +4,7 @@ import { clearLocales, locales, setupLocales } from "@eliware/discord/locales";
 import help from "../../src/commands/help.mjs";
 
 const defaultHelpMessage =
-  "Knit verifies signed GitHub webhooks, runs approved workflows through SSH, and sends updates to Discord. Find setup and usage guides at https://github.com/eliware/knit/tree/main/docs.";
+  "@eliware/knit verifies signed GitHub webhooks, runs approved workflows through SSH, and sends updates to Discord. Find setup and usage guides at https://github.com/eliware/knit/tree/main/docs.";
 const silentLogger = { warn: jest.fn(), error: jest.fn() };
 const setup = () => {
   const { msg: lookup, loadedLocales } = setupLocales({ localesDir: path.resolve("locales") });
@@ -19,8 +19,8 @@ test("replies with the requested locale and complete help text", async () => {
   expect(loadedLocales).toHaveLength(32);
   for (const locale of loadedLocales) {
     const message = msg(locale, "help", defaultHelpMessage);
-    expect(message).not.toBe("Shows Knit help.");
-    expect(message).toContain("Knit");
+    expect(message).not.toBe("Shows @eliware/knit help.");
+    expect(message).toContain("@eliware/knit");
     expect(message).toContain("https://github.com/eliware/knit/tree/main/docs");
   }
 
@@ -39,7 +39,7 @@ test("uses useful English help for an unknown locale", async () => {
   expect(interaction.reply).toHaveBeenCalledWith(locales["en-US"].help);
   expect(interaction.reply.mock.calls[0][0]).toContain("signed GitHub webhooks");
   expect(interaction.reply.mock.calls[0][0]).not.toBe(
-    "Learn what Knit does and find setup guides.",
+    "Learn what @eliware/knit does and find setup guides.",
   );
 });
 

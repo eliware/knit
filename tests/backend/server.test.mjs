@@ -11,7 +11,7 @@ test("starts Fastify and logs the listener port", async () => {
   const log = { info: jest.fn() };
   await expect(startApp({ appInstance, PORT: 1234, log })).resolves.toBe(appInstance);
   expect(appInstance.listen).toHaveBeenCalledWith({ port: 1234, host: "0.0.0.0" });
-  expect(log.info).toHaveBeenCalledWith("Knit accepts connections on TCP endpoint 1234");
+  expect(log.info).toHaveBeenCalledWith("@eliware/knit accepts connections on TCP endpoint 1234");
 });
 
 test("rejects ports outside the valid TCP range", async () => {

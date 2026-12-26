@@ -8,7 +8,7 @@ function createMysqlSessionStore({ pool, secret, log }) {
   const sessionCrypto = createSessionCrypto(secret);
   const { hash } = sessionCrypto;
   const reportError = (operation, error, callback) => {
-    log?.error("Knit session database operation failed", {
+    log?.error("@eliware/knit session database operation failed", {
       operation,
       code: error?.code,
     });

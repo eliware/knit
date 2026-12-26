@@ -9,5 +9,5 @@ test("prints the CLI error and returns failure", () => {
 test("uses a default message for an empty error", () => {
   const errors = [];
   reportCliError({}, (message) => errors.push(message));
-  expect(errors).toEqual(["Knit could not contact or authenticate with the API."]);
+  expect(errors).toEqual(["@eliware/knit could not contact or authenticate with the API."]);
 });

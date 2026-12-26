@@ -83,7 +83,7 @@ describe("backend main", () => {
     startApp.mockResolvedValue(server);
     const main = (await import("../../src/backend/main.mjs")).default.main;
     await main(runtime);
-    expect(log.info).toHaveBeenCalledWith("Knit is starting");
+    expect(log.info).toHaveBeenCalledWith("@eliware/knit is starting");
     expect(runStore.markInterrupted).toHaveBeenCalled();
     expect(runStore.pruneBefore).toHaveBeenCalledWith(expect.any(String));
     expect(sessionStore.deleteExpired).toHaveBeenCalled();
@@ -113,7 +113,10 @@ describe("backend main", () => {
     expect(stopDiscordClient).toHaveBeenCalled();
     expect(database.end).toHaveBeenCalled();
     expect(errorHandlers.removeHandlers).toHaveBeenCalled();
-    expect(log.warn).toHaveBeenCalledWith("Knit could not close a resource", expect.any(Object));
+    expect(log.warn).toHaveBeenCalledWith(
+      "@eliware/knit could not close a resource",
+      expect.any(Object),
+    );
   });
 
   test("propagates startup errors and closes resources", async () => {
@@ -132,7 +135,7 @@ describe("backend main", () => {
   test("rejects invalid target configuration before opening MariaDB", async () => {
     validateAll.mockResolvedValueOnce(false);
     await expect((await import("../../src/backend/main.mjs")).default.main()).rejects.toThrow(
-      "Knit target configuration validation failed",
+      "@eliware/knit target configuration validation failed",
     );
     expect(databaseFactory).not.toHaveBeenCalled();
   });
@@ -154,7 +157,7 @@ describe("backend main", () => {
       await (await import("../../src/backend/main.mjs")).default.main(runtime);
       callbacks[0]();
       await Promise.resolve();
-      expect(log.warn).toHaveBeenCalledWith("Expired Knit sessions could not be removed", {
+      expect(log.warn).toHaveBeenCalledWith("Expired @eliware/knit sessions could not be removed", {
         code: "ER_DB",
       });
       await registerSignals.mock.calls.at(-1)[0].shutdownHook("SIGTERM");
@@ -202,7 +205,7 @@ describe("backend main", () => {
     createApp.mockRejectedValue(error);
     const exit = jest.spyOn(process, "exit").mockImplementation(() => undefined);
     await (await import("../../src/backend/main.mjs")).default.start(runtime);
-    expect(log.error).toHaveBeenCalledWith("Knit could not start", {
+    expect(log.error).toHaveBeenCalledWith("@eliware/knit could not start", {
       code: undefined,
       message: "startup failed",
     });

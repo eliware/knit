@@ -7,7 +7,7 @@ function createReply() {
   return reply;
 }
 
-test("allows a valid bearer token or an allowed EliD session", async () => {
+test("allows a valid bearer token or an allowed elid session", async () => {
   const auth = createAuthMiddleware({ token: "secret", allowedSubject: "user-1" });
   const bearerReply = createReply();
   await expect(

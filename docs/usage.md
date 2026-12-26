@@ -1,6 +1,6 @@
-# Knit usage
+# @eliware/knit usage
 
-Knit accepts signed GitHub webhook requests. It reads trusted target settings at startup. It reads each repository workflow at the commit in a push event. It runs approved commands through SSH and sends results to Discord when Discord is enabled.
+@eliware/knit accepts signed GitHub webhook requests. It reads trusted target settings at startup. It reads each repository workflow at the commit in a push event. It runs approved commands through SSH and sends results to Discord when Discord is enabled.
 
 ## Requirements
 
@@ -8,13 +8,13 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 - Use MariaDB 12.3.4 for run history and web sessions.
 - Provide a GitHub webhook secret.
 - Provide the MariaDB connection variables and a session secret.
-- Create a Knit client at `https://auth.eliware.org`.
+- Create a @eliware/knit client at `https://auth.eliware.org`.
 - Provide a valid target inventory.
 - Allow outbound network access to GitHub and each SSH target.
 - Configure Discord to receive Discord notices.
-- Configure an SSH server to accept the Knit environment variables in this guide.
+- Configure an SSH server to accept the @eliware/knit environment variables in this guide.
 
-## Start Knit from a checkout
+## Start @eliware/knit from a checkout
 
 1. Install Node.js 26 or later.
 2. Clone this repository.
@@ -26,9 +26,9 @@ Knit accepts signed GitHub webhook requests. It reads trusted target settings at
 8. Run `npm run build` to create the dashboard bundle.
 9. Run `npm start`.
 
-Knit listens on TCP port `1100` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
+@eliware/knit listens on TCP port `1100` by default. Set `PORT` to select a different port. Keep the process active so it can accept webhook requests.
 
-## Start Knit from a container
+## Start @eliware/knit from a container
 
 Use the GHCR image after release publication:
 
@@ -62,7 +62,7 @@ Replace each source path with a host file or directory. Put `targets.yaml` in `/
 
 The image uses production settings. Set `MYSQL_SSL=true` as described in the [configuration guide](knit-config-guide.md#environment-variables). Set `KNIT_API_TOKEN` for CLI access.
 
-The image uses Node.js 26 and listens on TCP port `1100` by default. Set `KNIT_VERSION` to a published version. The image runs Knit. It does not deploy Knit.
+The image uses Node.js 26 and listens on TCP port `1100` by default. Set `KNIT_VERSION` to a published version. The image runs @eliware/knit. It does not deploy @eliware/knit.
 Use GitOps to deploy the image by its immutable version tag and recorded digest.
 
 ## Configure the GitHub webhook
@@ -76,17 +76,17 @@ Use GitOps to deploy the image by its immutable version tag and recorded digest.
 7. Use GitHub to send a ping event.
 8. Confirm that GitHub reports HTTP 200 for the ping.
 
-Knit also has handlers for other GitHub event types. The current installation uses push events only. Subscribe to other event types only when you enable their notices.
+@eliware/knit also has handlers for other GitHub event types. The current installation uses push events only. Subscribe to other event types only when you enable their notices.
 
-## Check Knit status
+## Check @eliware/knit status
 
-Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. Knit returns HTTP 503 when MariaDB is unavailable. Open `GET /` to view the application page. GitHub sends events to `POST /webhooks/github`.
+Open `GET /health`. A healthy response contains `status` set to `ok` and the running version. @eliware/knit returns HTTP 503 when MariaDB is unavailable. Open `GET /` to view the application page. GitHub sends events to `POST /webhooks/github`.
 
 ## Deployment history
 
-Open the dashboard at `/`. Select **Sign in with EliD** and use the configured subject. Select a run to view its command steps and redacted output. Select **Refresh** to load recent runs.
+Open the dashboard at `/`. Select **Sign in with elid** and use the configured subject. Select a run to view its command steps and redacted output. Select **Refresh** to load recent runs.
 
-Knit shows a warning when the storage limit prevents it from saving command output. A run with the `unknown` status did not complete before the Knit process stopped.
+@eliware/knit shows a warning when the storage limit prevents it from saving command output. A run with the `unknown` status did not complete before the @eliware/knit process stopped.
 
 The API accepts an authenticated browser session or a bearer token. Use `GET /api/runs` to list runs. Set `limit` from 1 to 100 and `offset` to a nonnegative integer for pagination.
 
@@ -97,32 +97,32 @@ Use `GET /api/runs/:id` to read a run and its steps. Use `GET /api/runs/:id/logs
 The webhook path is a breaking change. Earlier versions accept GitHub events at `POST /`. The new version reserves `/` for the dashboard.
 
 1. Disable the GitHub webhook during the change.
-2. Deploy the new Knit version through the approved deployment process.
-3. Configure the `Ingress` resource to route `/webhooks/github` to Knit.
+2. Deploy the new @eliware/knit version through the approved deployment process.
+3. Configure the `Ingress` resource to route `/webhooks/github` to @eliware/knit.
 4. Change the GitHub payload URL to `https://HOST/webhooks/github`.
 5. Enable the GitHub webhook.
 6. Send a ping from the GitHub webhook settings.
 7. Confirm that the ping returns HTTP 200.
 8. Examine missed events before you redeliver any push events.
 
-To restore the previous version, disable the webhook first. Restore the previous Knit version and its routing rules. Restore the payload URL to `https://HOST/`. Enable the webhook after the previous route becomes active. Send a ping to verify the restored route.
+To restore the previous version, disable the webhook first. Restore the previous @eliware/knit version and its routing rules. Restore the payload URL to `https://HOST/`. Enable the webhook after the previous route becomes active. Send a ping to verify the restored route.
 
-Knit returns HTTP 200 after it verifies and queues a valid request. It does not wait for event processing to complete. Knit rejects a missing or invalid signature with HTTP 400. It rejects malformed JSON with HTTP 400.
-If the 1,000-task pending queue is full, Knit returns HTTP 503 immediately and does not queue the request.
+@eliware/knit returns HTTP 200 after it verifies and queues a valid request. It does not wait for event processing to complete. @eliware/knit rejects a missing or invalid signature with HTTP 400. It rejects malformed JSON with HTTP 400.
+If the 1,000-task pending queue is full, @eliware/knit returns HTTP 503 immediately and does not queue the request.
 
 ## Event behavior
 
-For a branch push, Knit reads `.knit/deploy.yaml` and `package.json` at the webhook commit. It runs the configured deployments in order. A nonzero command result fails the deployment. Knit stops after the first failed deployment by default.
+For a branch push, @eliware/knit reads `.knit/deploy.yaml` and `package.json` at the webhook commit. It runs the configured deployments in order. A nonzero command result fails the deployment. @eliware/knit stops after the first failed deployment by default.
 
-For a tag push, Knit sends a notice when the tag matches a configured `tags` entry. Knit does not run commands for a tag push. An unmatched tag does not select a workflow action.
+For a tag push, @eliware/knit sends a notice when the tag matches a configured `tags` entry. @eliware/knit does not run commands for a tag push. An unmatched tag does not select a workflow action.
 
-Knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. Knit ignores events without a repository name or a resolved target.
+@eliware/knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. @eliware/knit ignores events without a repository name or a resolved target.
 
-Knit does not retry a failed webhook request. Knit ignores a repeated webhook ID after it queues that request. A processing failure appears in the application logs and, when configured, in Discord.
+@eliware/knit does not retry a failed webhook request. @eliware/knit ignores a repeated webhook ID after it queues that request. A processing failure appears in the application logs and, when configured, in Discord.
 
 ## Use the CLI
 
-Set `KNIT_API_TOKEN` before you use the CLI. Set `KNIT_API_URL` when Knit does not use `http://127.0.0.1:1100`. Use HTTPS for remote API URLs. The CLI reads `/eliware/knit/.env` by default. Set `KNIT_ENV_PATH` to select a separate environment file.
+Set `KNIT_API_TOKEN` before you use the CLI. Set `KNIT_API_URL` when @eliware/knit does not use `http://127.0.0.1:1100`. Use HTTPS for remote API URLs. The CLI reads `/eliware/knit/.env` by default. Set `KNIT_ENV_PATH` to select a separate environment file.
 
 | Command                     | Result                                     | Exit code                          |
 | --------------------------- | ------------------------------------------ | ---------------------------------- |
@@ -138,7 +138,7 @@ The CLI uses `KNIT_API_TOKEN` as a bearer token. Keep that token in the runtime 
 
 ## SSH environment values
 
-Knit sends these values through SSH environment requests for each remote command:
+@eliware/knit sends these values through SSH environment requests for each remote command:
 
 | Name               | Value                                                        |
 | ------------------ | ------------------------------------------------------------ |
@@ -148,21 +148,21 @@ Knit sends these values through SSH environment requests for each remote command
 | `KNIT_EVENT`       | The GitHub event name, or empty text when unavailable.       |
 | `KNIT_DELIVERY_ID` | The GitHub webhook ID, or empty text when unavailable.       |
 
-Configure the SSH server to accept these values with `AcceptEnv KNIT_*`. Knit sends each command without an `export` prefix.
+Configure the SSH server to accept these values with `AcceptEnv KNIT_*`. @eliware/knit sends each command without an `export` prefix.
 
 ## Discord channels and status
 
-Use `/help` to learn how Knit verifies signed GitHub webhooks, runs approved workflows through SSH, and sends updates to Discord. The command links to setup and usage guides. Knit uses the `Guilds` intent.
+Use `/help` to learn how @eliware/knit verifies signed GitHub webhooks, runs approved workflows through SSH, and sends updates to Discord. The command links to setup and usage guides. @eliware/knit uses the `Guilds` intent.
 
-Knit uses the repository name after the owner slash as the channel name. It lowercases the name and keeps only letters, numbers, and hyphens. It drops unsupported characters without replacement text and adds no hash suffix. Repositories with the same normalized name and visibility share a channel. Knit creates separate channels for public and private repositories. Knit sets channel permissions from repository visibility and sets the topic from package metadata before it posts.
+@eliware/knit uses the repository name after the owner slash as the channel name. It lowercases the name and keeps only letters, numbers, and hyphens. It drops unsupported characters without replacement text and adds no hash suffix. Repositories with the same normalized name and visibility share a channel. @eliware/knit creates separate channels for public and private repositories. @eliware/knit sets channel permissions from repository visibility and sets the topic from package metadata before it posts.
 
 The bot needs the `Administrator` permission. This permission lets the bot access all channels. Do not add the bot to channel allowlists.
 
-The bot shows the Knit version when idle. It shows a repository name during push work and a result after push work. Other event types do not change the bot status.
+The bot shows the @eliware/knit version when idle. It shows a repository name during push work and a result after push work. Other event types do not change the bot status.
 
-## Stop Knit
+## Stop @eliware/knit
 
-Send `SIGINT` or `SIGTERM` to the process. Knit closes the HTTP server and Discord client. Use the process manager or container platform to send the signal.
+Send `SIGINT` or `SIGTERM` to the process. @eliware/knit closes the HTTP server and Discord client. Use the process manager or container platform to send the signal.
 
 ## More help
 
