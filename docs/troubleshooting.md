@@ -30,7 +30,7 @@ Do not share secrets or private keys in logs or support requests.
 
 Confirm that the event has `repository.full_name`. Confirm that the repository has an allowed target. Confirm that the event type has a configured handler. Events without repository names do not run repository workflows.
 
-The current GitHub webhook setup uses push events only. @eliware/knit ignores a tag push unless its tag matches a `tags` entry in `.knit/deploy.yaml`.
+For branch and tag deployments, subscribe to GitHub push events. Select other events to receive their notices. @eliware/knit ignores a tag push unless its tag matches a `tags` entry in `.knit/deploy.yaml`.
 
 @eliware/knit uses the repository name after the owner slash for its channel name. Different repository names can share a channel when they normalize to the same name.
 

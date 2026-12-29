@@ -84,7 +84,7 @@ Read the [configuration guide](docs/knit-config-guide.md) for all settings and e
 
 ## Commands
 
-Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access. Set `KNIT_API_URL` when the API does not use `http://127.0.0.1:1100`. Use HTTPS for remote API URLs. Read the [CLI guide](docs/usage.md#use-the-cli) for commands and exit codes. The Discord `/help` command explains webhook and deployment notices.
+Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access. Set `KNIT_API_URL` when the API does not use `http://127.0.0.1:1100`. Use HTTPS for remote API URLs. Read the [CLI guide](docs/usage.md#use-the-cli) for commands and exit codes. The Discord `/help` command explains notices and links to setup guides.
 
 ## Exit codes
 
@@ -98,23 +98,7 @@ Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access.
 
 The `clientReady` event logs that the Discord client started. The `interactionCreate` event routes chat input commands and ignores other interaction types.
 
-The `/help` command explains webhook and deployment notices and links to setup guides.
-
 For GitHub push events, @eliware/knit runs configured branch deployments and sends a result notice. Matching version tags run configured deployments and send a result notice. Empty tag deployment lists send a notice without opening an SSH connection. @eliware/knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
-
-### Notification-only workflows
-
-Use empty deployment lists to send Discord notices without SSH commands.
-
-```yaml
-version: 1
-on:
-  push:
-    deployments: []
-  tags:
-    v*:
-      deployments: []
-```
 
 ## Intents and permissions
 

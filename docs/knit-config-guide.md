@@ -19,7 +19,7 @@
 | `MYSQL_PASSWORD`            | Yes           | None                                             | Supplies the database password.                                                                           |
 | `MYSQL_DATABASE`            | Yes           | None                                             | Selects the database.                                                                                     |
 | `MYSQL_SSL`                 | In production | `false`                                          | Enables verified TLS.                                                                                     |
-| `NODE_ENV`                  | No            | `development`                                    | Set `production` to require `MYSQL_SSL=true`.                                                             |
+| `NODE_ENV`                  | No            | None                                             | Set `production` to require `MYSQL_SSL=true`.                                                             |
 | `MYSQL_TLS_CA_FILE`         | No            | None                                             | Selects a trusted CA file.                                                                                |
 | `KNIT_SESSION_SECRET`       | Yes           | None                                             | Signs cookies and encrypts stored web sessions. Use 48 random bytes encoded as base64url.                 |
 | `KNIT_LOG_RETENTION_DAYS`   | No            | `30`                                             | Sets how many days @eliware/knit keeps run history.                                                       |
@@ -29,7 +29,7 @@
 | `KNIT_API_TOKEN`            | No            | None                                             | Allows bearer token access for API and CLI clients.                                                       |
 | `KNIT_API_URL`              | No            | `http://127.0.0.1:1100`                          | Selects the CLI API URL. Use HTTPS for remote URLs.                                                       |
 | `KNIT_ENV_PATH`             | No            | `/eliware/knit/.env`                             | Selects the environment file that the CLI reads.                                                          |
-| `KNIT_TRUST_PROXY`          | No            | `false`                                          | Set `true` only when a trusted proxy removes client-supplied forwarding headers.                          |
+| `KNIT_TRUST_PROXY`          | No            | `false`                                          | Enables trust in forwarded headers.                                                                       |
 | `ELID_ISSUER_URL`           | Yes           | None                                             | Sets the elid issuer URL. Use `https://auth.eliware.org`.                                                 |
 | `ELID_CLIENT_ID`            | Yes           | None                                             | Identifies the registered @eliware/knit client.                                                           |
 | `ELID_CLIENT_SECRET`        | Yes           | None                                             | Authenticates @eliware/knit with the elid issuer.                                                         |
@@ -37,6 +37,8 @@
 | `ELID_REDIRECT_URI`         | Yes           | None                                             | Sets the registered callback URL. Use `https://knit.eliware.org/auth/callback`.                           |
 | `ELID_SCOPES`               | No            | `openid profile`                                 | Sets the requested elid scopes.                                                                           |
 | `ELID_RESOURCE`             | No            | None                                             | Selects the resource for the elid client.                                                                 |
+
+By default, @eliware/knit ignores forwarded headers. If you use a proxy, prevent direct access to the server. Configure the proxy to replace all forwarding headers from clients. Only then set `KNIT_TRUST_PROXY=true`.
 
 Keep both Discord values unset to disable Discord notices. Set both values to enable Discord. @eliware/knit stops at startup if only one value exists.
 
@@ -69,7 +71,8 @@ ELID_REDIRECT_URI=https://knit.eliware.org/auth/callback
 # Optional: KNIT_API_TOKEN=replace-with-a-long-random-token
 # Optional: KNIT_API_URL=http://127.0.0.1:1100
 # Optional: KNIT_ENV_PATH=/eliware/knit/.env
-# Optional: KNIT_TRUST_PROXY=true
+# Optional: KNIT_TRUST_PROXY=false
+# Optional: ELID_RESOURCE=https://api.example.org
 # Optional: KNIT_LOG_RETENTION_DAYS=30
 # Optional: KNIT_MAX_RUN_OUTPUT_BYTES=67108864
 ```
@@ -82,7 +85,7 @@ Set `MYSQL_TLS_CA_FILE` to the trusted CA file when your database uses a private
 
 @eliware/knit stores run data, redacted command output, and encrypted elid sessions in MariaDB. It hashes session IDs before storage. Set `KNIT_SESSION_SECRET` to 48 random bytes encoded as base64url. Create a value with `node --input-type=module -e "import { randomBytes } from 'node:crypto'; console.log(randomBytes(48).toString('base64url'))"`. Keep a copy of the secret in the runtime secret store because @eliware/knit cannot read existing sessions after the secret changes.
 
-@eliware/knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It caps stored command output for each run according to `KNIT_MAX_RUN_OUTPUT_BYTES`. When a run exceeds that cap, @eliware/knit marks the run as failed. It stores an omission message only when the remaining limit allows it.
+@eliware/knit prunes run history at startup according to `KNIT_LOG_RETENTION_DAYS`. It caps stored command output for each run according to `KNIT_MAX_RUN_OUTPUT_BYTES`. When a run exceeds that cap, @eliware/knit marks the run as failed. If a command result exceeds the cap, @eliware/knit skips later deployments despite `stopOnError: false`. It stores an omission message only when the remaining limit allows it.
 
 ## Migrate database settings
 
@@ -92,7 +95,7 @@ Set `MYSQL_SSL=true` for production. Use a trusted CA file and set `MYSQL_TLS_CA
 
 ## Target inventory
 
-Create `repos/targets.yaml`, or set `KNIT_TARGETS_PATH` to a different file. @eliware/knit requires a `guildId` and at least one target when Discord notices are disabled.
+Create `repos/targets.yaml`, or set `KNIT_TARGETS_PATH` to a different file. @eliware/knit requires a `guildId` and at least one target with or without Discord notices.
 Each target requires `host`, `user`, `identity`, `knownHosts`, and `hostCa` values. Use absolute paths for SSH files. `allowedCwdRoot` limits the working directory. `allowedRepositories` limits the repositories that can use the target.
 
 Use a YAML list of full repository names for `allowedRepositories`. @eliware/knit rejects invalid lists at startup. An empty list denies access to every repository.
@@ -150,7 +153,7 @@ Set `stopOnError: false` on the push action to continue to later deployments aft
 
 Set `timeoutMs` to a value from `1` to `300000` milliseconds. The timeout applies to each remote command. Use a script with its own overall deadline for longer work.
 
-@eliware/knit accepts `tags` entries with the keys `v` or `v*`. Both keys match tags in the `vMAJOR.MINOR.PATCH` format. A matching tag push runs its configured deployments in order and sends a notice with the results. Use an empty deployment list to send a notice without opening an SSH connection. Each tag entry must contain a valid `deployments` list because the workflow format requires one.
+If you configure `tags`, select one key, `v` or `v*`. @eliware/knit rejects workflows that specify both keys. Both keys match tags in the `vMAJOR.MINOR.PATCH` format. A matching tag push runs its configured deployments in order and sends a notice with the results. Use an empty deployment list to send a notice without opening an SSH connection. Each tag entry must contain a valid `deployments` list because the workflow format requires one.
 
 Use empty lists for notification-only workflows. @eliware/knit sends a notice for each matching event without opening an SSH connection.
 
@@ -164,7 +167,7 @@ on:
       deployments: []
 ```
 
-@eliware/knit validates every deployment entry under `push` and `tags`. Unmatched tags do not select an action.
+@eliware/knit validates every deployment entry under `push` and `tags`. Only the selected action requires target authorization. Unmatched tags do not select an action.
 
 ## GitHub workflow access
 

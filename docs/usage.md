@@ -39,6 +39,7 @@ docker run --rm -p 1100:1100 \
   --env GITHUB_WEBHOOK_SECRET \
   --env MYSQL_HOST --env MYSQL_PORT --env MYSQL_USER --env MYSQL_PASSWORD --env MYSQL_DATABASE \
   --env MYSQL_SSL --env MYSQL_TLS_CA_FILE \
+  --env KNIT_TRUST_PROXY --env ELID_SCOPES --env ELID_RESOURCE \
   --env KNIT_API_TOKEN \
   --env KNIT_SESSION_SECRET \
   --env ELID_ISSUER_URL \
@@ -111,13 +112,15 @@ To restore the previous version, disable the webhook first. Restore the previous
 @eliware/knit returns HTTP 200 after it verifies and queues a valid request. It does not wait for event processing to complete. @eliware/knit rejects a missing or invalid signature with HTTP 400. It rejects malformed JSON with HTTP 400.
 If the 1,000-task pending queue is full, @eliware/knit returns HTTP 503 immediately and does not queue the request.
 
+If @eliware/knit cannot create a run, it returns HTTP 503. Other unexpected errors after signature verification return HTTP 500.
+
 ## Event behavior
 
 For a branch push, @eliware/knit reads `.knit/deploy.yaml` and `package.json` at the webhook commit. It runs the configured deployments in order. A nonzero command result fails the deployment. @eliware/knit stops after the first failed deployment by default.
 
 For a matching version tag, @eliware/knit runs configured deployments and sends a result notice. An empty deployment list sends a notice without opening an SSH connection. An unmatched tag does not select a workflow action.
 
-@eliware/knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. Events without a repository name are ignored. Repository events with no configured target fail, except unmatched tag pushes, which receive a neutral ignored result.
+@eliware/knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. For events other than pushes, @eliware/knit ignores organization events without a target. Repository events with no configured target fail, except unmatched tag pushes, which receive a neutral ignored result.
 
 @eliware/knit does not retry a failed webhook request. @eliware/knit ignores a repeated webhook ID after it queues that request. A processing failure appears in the application logs and, when configured, in Discord.
 
@@ -159,7 +162,7 @@ Use `/help` to learn how @eliware/knit verifies signed GitHub webhooks, runs app
 
 The bot needs the `Administrator` permission. This permission lets the bot access all channels. Do not add the bot to channel allowlists.
 
-The bot shows the @eliware/knit version when idle. It shows a repository name during push work and a result after push work. Other event types do not change the bot status.
+The bot shows the @eliware/knit version when idle. The bot shows the repository during webhook processing and reports the result. After ten minutes without webhook events, the bot shows the version again.
 
 ## Stop @eliware/knit
 
