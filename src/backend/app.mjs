@@ -52,7 +52,7 @@ async function createApp({
 } = {}) {
   const app = Fastify({
     logger: false,
-    trustProxy: true,
+    trustProxy: process.env.KNIT_TRUST_PROXY === "true",
     bodyLimit: 25 * 1024 * 1024,
     ajv: { customOptions: { removeAdditional: false } },
   });

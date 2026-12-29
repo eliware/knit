@@ -20,6 +20,7 @@ function validateWorkflow({ config, log = logger }) {
     (tags &&
       typeof tags === "object" &&
       Object.keys(tags).length > 0 &&
+      !(Object.hasOwn(tags, "v") && Object.hasOwn(tags, "v*")) &&
       Object.keys(tags).every((pattern) => /^v\*?$/.test(pattern) && validAction(tags[pattern])));
   const valid = config?.version === 1 && validAction(config?.on?.push) && validTags;
   if (!valid) log.error("ConfigValidator::validateWorkflow failed: invalid .knit/deploy.yaml");

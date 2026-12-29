@@ -89,8 +89,6 @@ async function processRepositoryPush({
       ...context,
       stage,
       durationMs: Date.now() - startedAt,
-      errorName: error.name,
-      errorCode: error?.code ?? null,
       error: redactText(error.message, {
         maxOutputLength: 300,
       }),

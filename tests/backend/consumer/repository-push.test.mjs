@@ -184,7 +184,7 @@ test("reports route exceptions as terminal failures", async () => {
   expect(presence.terminal).toHaveBeenCalledWith("foo failure", true, "delivery-1");
   expect(presence.end).toHaveBeenCalled();
 });
-test("logs an SSH error code when repository updates reject", async () => {
+test("does not log unredacted SSH error metadata", async () => {
   const error = Object.assign(new Error("connection reset"), {
     code: "ECONNRESET",
   });
@@ -208,10 +208,12 @@ test("logs an SSH error code when repository updates reject", async () => {
   expect(log.error).toHaveBeenCalledWith(
     "[Consumer] Repository update failed",
     expect.objectContaining({
-      errorCode: "ECONNRESET",
       stage: "deployment",
+      error: "connection reset",
     }),
   );
+  expect(log.error.mock.calls[0][1]).not.toHaveProperty("errorCode");
+  expect(log.error.mock.calls[0][1]).not.toHaveProperty("errorName");
 });
 test("does not route an organization push to a fallback repository", async () => {
   message.parsed = {};

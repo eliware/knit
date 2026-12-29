@@ -126,3 +126,13 @@ test("accepts empty push and tag lists and rejects invalid entries", () => {
   config.on.push.deployments.push(null);
   expect(validateWorkflow({ config, log: { error: jest.fn() } })).toBe(false);
 });
+
+test("rejects ambiguous version tag patterns", () => {
+  const action = { deployments: [] };
+  expect(
+    validateWorkflow({
+      config: { version: 1, on: { push: action, tags: { v: action, "v*": action } } },
+      log: { error: jest.fn() },
+    }),
+  ).toBe(false);
+});

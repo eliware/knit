@@ -9,6 +9,8 @@ async function processSpecializedEvent({
   log,
   HandlersMod,
   presence,
+  runId,
+  runStore,
 }) {
   log.info("[Consumer] Non-push event routed for specialized handling", {
     event,
@@ -16,13 +18,15 @@ async function processSpecializedEvent({
     ref: post?.ref || null,
     deliveryId,
   });
-  const result = await HandlersMod.dispatch({
-    event,
-    post,
-    target,
-    deliveryId,
-    log,
-  });
+  if (runId && runStore) await runStore.startRun(runId);
+  let result;
+  try {
+    result = await HandlersMod.dispatch({ event, post, target, deliveryId, log });
+  } catch (error) {
+    if (runId && runStore) await runStore.finishRun(runId, "failed");
+    throw error;
+  }
+  if (runId && runStore) await runStore.finishRun(runId, result ? "succeeded" : "failed");
   await finishConsumerOutcome({
     presence,
     outcome: {

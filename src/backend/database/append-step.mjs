@@ -15,7 +15,11 @@ async function appendStep(pool, id, step, { timestamp, maxOutputBytes }) {
     const stderr = redactText(step.stderr || "");
     const outputBytes =
       Buffer.byteLength(command) + Buffer.byteLength(stdout) + Buffer.byteLength(stderr);
+    const remainingBytes = Math.max(0, maxOutputBytes - Number(usage[0].output_bytes));
     const storageLimitReached = Number(usage[0].output_bytes) + outputBytes > maxOutputBytes;
+    const marker = storageLimitReached
+      ? Buffer.from(`${maxOutputBytes}-byte limit reached.`).subarray(0, remainingBytes).toString()
+      : "";
     await connection.execute(
       "INSERT INTO steps (run_id, position, command, status, exit_code, duration_ms, stdout, stderr) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       [
@@ -26,12 +30,7 @@ async function appendStep(pool, id, step, { timestamp, maxOutputBytes }) {
         storageLimitReached ? (step.exitCode ?? 1) : (step.exitCode ?? null),
         step.durationMs || 0,
         storageLimitReached ? "" : stdout,
-        storageLimitReached
-          ? `${maxOutputBytes}-byte limit reached.`.slice(
-              0,
-              Math.max(0, maxOutputBytes - Number(usage[0].output_bytes)),
-            )
-          : stderr,
+        storageLimitReached ? marker : stderr,
       ],
     );
     if (storageLimitReached)

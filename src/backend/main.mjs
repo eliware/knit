@@ -26,6 +26,7 @@ async function main({
   let discordClient;
   let server;
   let sessionCleanupTimer;
+  let shutdownStarted = false;
   try {
     log.info("@eliware/knit is starting");
     if (!(await targetLoader.validateAll()))
@@ -68,6 +69,8 @@ async function main({
     removeSignalHandlers = registerSignals({
       log,
       shutdownHook: async (signal) => {
+        if (shutdownStarted) return;
+        shutdownStarted = true;
         clearInterval(sessionCleanupTimer);
         for (const [name, close] of [
           ["HTTP server", () => server.close()],

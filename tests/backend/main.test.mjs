@@ -98,9 +98,11 @@ describe("backend main", () => {
     expect(startApp).toHaveBeenCalledWith({ appInstance: app, log });
     const signalOptions = registerSignals.mock.calls.at(-1)[0];
     await signalOptions.shutdownHook("SIGTERM");
+    await signalOptions.shutdownHook("SIGINT");
     expect(server.close).toHaveBeenCalled();
     expect(stopDiscordClient).toHaveBeenCalledWith(null);
     expect(database.end).toHaveBeenCalled();
+    expect(database.end).toHaveBeenCalledTimes(1);
     expect(errorHandlers.removeHandlers).toHaveBeenCalled();
   });
 

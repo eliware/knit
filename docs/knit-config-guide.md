@@ -19,6 +19,7 @@
 | `MYSQL_PASSWORD`            | Yes           | None                                             | Supplies the database password.                                                                           |
 | `MYSQL_DATABASE`            | Yes           | None                                             | Selects the database.                                                                                     |
 | `MYSQL_SSL`                 | In production | `false`                                          | Enables verified TLS.                                                                                     |
+| `NODE_ENV`                  | No            | `development`                                    | Set `production` to require `MYSQL_SSL=true`.                                                             |
 | `MYSQL_TLS_CA_FILE`         | No            | None                                             | Selects a trusted CA file.                                                                                |
 | `KNIT_SESSION_SECRET`       | Yes           | None                                             | Signs cookies and encrypts stored web sessions. Use 48 random bytes encoded as base64url.                 |
 | `KNIT_LOG_RETENTION_DAYS`   | No            | `30`                                             | Sets how many days @eliware/knit keeps run history.                                                       |
@@ -89,7 +90,7 @@ Set `MYSQL_SSL=true` for production. Use a trusted CA file and set `MYSQL_TLS_CA
 
 ## Target inventory
 
-Create `repos/targets.yaml`, or set `KNIT_TARGETS_PATH` to a different file. @eliware/knit requires a `guildId` and at least one target.
+Create `repos/targets.yaml`, or set `KNIT_TARGETS_PATH` to a different file. @eliware/knit requires a `guildId` and at least one target when Discord notices are disabled.
 Each target requires `host`, `user`, `identity`, `knownHosts`, and `hostCa` values. Use absolute paths for SSH files. `allowedCwdRoot` limits the working directory. `allowedRepositories` limits the repositories that can use the target.
 
 Use a YAML list of full repository names for `allowedRepositories`. @eliware/knit rejects invalid lists at startup. An empty list denies access to every repository.

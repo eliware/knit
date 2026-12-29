@@ -5,6 +5,7 @@
 ## Requirements
 
 - Use Node.js 26 or later.
+- Use npm 12 or later.
 - Use MariaDB 12.3.4 for run history and web sessions.
 - Provide a GitHub webhook secret.
 - Provide the MariaDB connection variables and a session secret.
@@ -114,9 +115,9 @@ If the 1,000-task pending queue is full, @eliware/knit returns HTTP 503 immediat
 
 For a branch push, @eliware/knit reads `.knit/deploy.yaml` and `package.json` at the webhook commit. It runs the configured deployments in order. A nonzero command result fails the deployment. @eliware/knit stops after the first failed deployment by default.
 
-For a tag push, @eliware/knit sends a notice when the tag matches a configured `tags` entry. @eliware/knit does not run commands for a tag push. An unmatched tag does not select a workflow action.
+For a matching version tag, @eliware/knit runs configured deployments and sends a result notice. An empty deployment list sends a notice without opening an SSH connection. An unmatched tag does not select a workflow action.
 
-@eliware/knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. @eliware/knit ignores events without a repository name or a resolved target.
+@eliware/knit sends specialized Discord notices for release, workflow, pull request, issue, and deployment events when GitHub sends those event types. It sends a general notice for other repository events. Events without a repository name are ignored. Repository events with no configured target fail, except unmatched tag pushes, which receive a neutral ignored result.
 
 @eliware/knit does not retry a failed webhook request. @eliware/knit ignores a repeated webhook ID after it queues that request. A processing failure appears in the application logs and, when configured, in Discord.
 
