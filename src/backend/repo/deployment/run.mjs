@@ -1,4 +1,5 @@
 import __knitModule0 from "../../../shared/webhook/environment.mjs";
+import { redactText } from "@eliware/common";
 import __knitModule1 from "./log.mjs";
 import __knitModule2 from "./output.mjs";
 import __knitModule3 from "../target-policy.mjs";
@@ -93,7 +94,7 @@ async function runDeployments({
           exitCode: error.code || 1,
           durationMs: Date.now() - startedAt,
           stdout: "",
-          stderr: error.message || "",
+          stderr: redactText(error.message || ""),
         });
         failed = true;
         for (const pending of deployment.commands.slice(commandIndex + 1))

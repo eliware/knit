@@ -1,3 +1,4 @@
+import { redactText } from "@eliware/common";
 import __knitModule0 from "./release/crosspost.mjs";
 const { crosspostReleaseAnnouncement } = __knitModule0;
 async function deliverDiscordMessage({ discordClient, channelId, embed, post, event, log }) {
@@ -19,7 +20,7 @@ async function deliverDiscordMessage({ discordClient, channelId, embed, post, ev
     });
   } catch (error) {
     log.error?.("[Notifier] Discord channel send failed", {
-      error,
+      error: redactText(error?.message || error, { maxOutputLength: 300 }),
       event,
       channelId,
       repository: post.repository?.full_name,

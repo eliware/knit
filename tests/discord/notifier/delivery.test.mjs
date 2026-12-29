@@ -64,7 +64,7 @@ test("logs and rethrows a failed Discord delivery", async () => {
   expect(log.error).toHaveBeenCalledWith(
     "[Notifier] Discord channel send failed",
     expect.objectContaining({
-      error,
+      error: "offline",
       repository: "o/r",
     }),
   );
@@ -94,6 +94,23 @@ test.each([
   ).rejects.toThrow("Discord channel is not sendable: channel");
   expect(log.error).toHaveBeenCalled();
 });
+test("logs primitive Discord errors safely", async () => {
+  const log = { info: jest.fn(), error: jest.fn() };
+  await expect(
+    deliverDiscordMessage({
+      discordClient: { channels: { fetch: jest.fn().mockRejectedValue("offline") } },
+      channelId: "channel",
+      embed: {},
+      post: {},
+      event: "push",
+      log,
+    }),
+  ).rejects.toBe("offline");
+  expect(log.error).toHaveBeenCalledWith(
+    "[Notifier] Discord channel send failed",
+    expect.objectContaining({ error: "offline" }),
+  );
+});
 test("logs send failures with channel and repository context", async () => {
   const error = new Error("discord down");
   const log = {
@@ -121,7 +138,7 @@ test("logs send failures with channel and repository context", async () => {
     }),
   ).rejects.toBe(error);
   expect(log.error).toHaveBeenCalledWith("[Notifier] Discord channel send failed", {
-    error,
+    error: "discord down",
     event: "push",
     channelId: "channel",
     repository: "foo/bar",
