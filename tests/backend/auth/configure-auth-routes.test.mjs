@@ -101,7 +101,7 @@ test("rejects callbacks without an authorization code", async () => {
       url: "/auth/callback?state=state-1",
       headers: { cookie: "knit_session=test-session" },
     });
-    expect(callback.statusCode).toBe(400);
+    expect(callback.statusCode).toBe(401);
     expect(client.exchangeAuthorizationCode).not.toHaveBeenCalled();
   } finally {
     await app.close();

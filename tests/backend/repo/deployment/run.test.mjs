@@ -135,6 +135,28 @@ test("omits later output and stops after the database reaches its size limit", a
   expect(result.failed).toBe(true);
   expect(steps.map((step) => step.status)).toEqual(["succeeded", "skipped", "skipped"]);
 });
+
+test("stops later deployments at the output cap when stopOnError is false", async () => {
+  const steps = [];
+  const sshExec = jest
+    .fn()
+    .mockResolvedValue([
+      { command: "first", result: "ok", stdout: "ok", stderr: "", code: 0, duration: 1 },
+    ]);
+  const result = await runDeployments({
+    deployments: [deployment({ commands: ["first"] }), deployment({ commands: ["next"] })],
+    targets: { dev: target },
+    body,
+    event: "push",
+    sshExec,
+    stopOnError: false,
+    log: { info: jest.fn(), error: jest.fn() },
+    onStep: (step) => (steps.push(step), steps.length === 1),
+  });
+  expect(result.failed).toBe(true);
+  expect(sshExec).toHaveBeenCalledTimes(1);
+  expect(steps.map((step) => step.status)).toEqual(["succeeded", "skipped"]);
+});
 test("records an error when SSH returns no command result", async () => {
   const steps = [];
   const result = await runDeployments({

@@ -78,6 +78,8 @@ Set the MySQL connection variables from the [configuration guide](docs/knit-conf
 
 Set `ELID_ISSUER_URL`, `ELID_CLIENT_ID`, `ELID_CLIENT_SECRET`, `ELID_ALLOWED_SUBJECT`, `ELID_REDIRECT_URI`, and `ELID_SCOPES` for elid sign-in. @eliware/knit allows only the configured elid subject. Set `https://knit.eliware.org/auth/callback` as the client callback URL. Store the client secret and allowed subject in the runtime secret manager.
 
+Set `ELID_RESOURCE` when the elid provider requires a resource claim. Set `KNIT_TRUST_PROXY=true` only behind a trusted proxy that removes client forwarding headers. Set `KNIT_ENV_PATH` to select the CLI environment file.
+
 Read the [configuration guide](docs/knit-config-guide.md) for all settings and examples.
 
 ## Commands
@@ -95,6 +97,8 @@ Run `knit-cli --help` to view CLI commands. Set `KNIT_API_TOKEN` for CLI access.
 ## Events
 
 The `clientReady` event logs that the Discord client started. The `interactionCreate` event routes chat input commands and ignores other interaction types.
+
+The `/help` command explains webhook and deployment notices and links to setup guides.
 
 For GitHub push events, @eliware/knit runs configured branch deployments and sends a result notice. Matching version tags run configured deployments and send a result notice. Empty tag deployment lists send a notice without opening an SSH connection. @eliware/knit also sends specialized notices for release, workflow, pull request, issue, and deployment events when GitHub sends them.
 

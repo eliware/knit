@@ -26,7 +26,7 @@ function configureAuthRoutes(server, { client, allowedSubject, log } = {}) {
             error: { type: "string" },
             error_description: { type: "string" },
           },
-          required: ["code", "state"],
+          required: ["state"],
           additionalProperties: false,
         },
       },
@@ -38,6 +38,8 @@ function configureAuthRoutes(server, { client, allowedSubject, log } = {}) {
         await request.session.destroy();
         return reply.code(400).send("The sign-in transaction is invalid or expired.");
       }
+      if (request.query.error || !request.query.code)
+        return reply.code(401).send("Sign-in failed.");
       try {
         const tokens = await client.exchangeAuthorizationCode({
           code: request.query.code,

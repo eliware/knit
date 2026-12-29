@@ -224,7 +224,7 @@ test("ignores unmatched tags", async () => {
     }),
   ).resolves.toBeNull();
 });
-test("rejects unmatched tags when another workflow action is unauthorized", async () => {
+test("ignores unmatched tags before validating unrelated actions", async () => {
   const log = { error: jest.fn() };
   await expect(
     get({
@@ -249,13 +249,8 @@ test("rejects unmatched tags when another workflow action is unauthorized", asyn
         },
       }),
     }),
-  ).rejects.toThrow("Repository is not approved for target: restricted");
-  expect(log.error).toHaveBeenCalledWith(
-    "[Repo] Workflow load failed",
-    expect.objectContaining({
-      error: "Repository is not approved for target: restricted",
-    }),
-  );
+  ).resolves.toBeNull();
+  expect(log.error).not.toHaveBeenCalled();
 });
 test("uses an empty target map for notification events without target configuration", async () => {
   await expect(

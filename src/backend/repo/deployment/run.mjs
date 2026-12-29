@@ -29,6 +29,7 @@ async function runDeployments({
 }) {
   const output = createDeploymentOutput();
   let failed = false;
+  let storageLimitReached = false;
   const context = {
     repository: body?.repository?.full_name || null,
     ref: body?.ref || null,
@@ -55,7 +56,7 @@ async function runDeployments({
         if (!result) throw new Error("SSH client returned no command result");
         logDeploymentCommand({ log, context, deployment, result });
         output.appendResult(result);
-        const storageLimitReached = await onStep?.({
+        const stepLimitReached = await onStep?.({
           command,
           status: result.code === 0 ? "succeeded" : "failed",
           exitCode: result.code,
@@ -63,8 +64,9 @@ async function runDeployments({
           stdout: result.stdout ?? result.result ?? "",
           stderr: result.stderr ?? "",
         });
-        if (storageLimitReached) {
+        if (stepLimitReached) {
           failed = true;
+          storageLimitReached = true;
           for (const pending of deployment.commands.slice(commandIndex + 1))
             await skippedStep(pending, onStep);
           break;
@@ -99,7 +101,7 @@ async function runDeployments({
         break;
       }
     }
-    if (failed && stopOnError) {
+    if (failed && (stopOnError || storageLimitReached)) {
       for (const pendingDeployment of deployments.slice(deploymentIndex + 1))
         for (const pending of pendingDeployment.commands) await skippedStep(pending, onStep);
       break;

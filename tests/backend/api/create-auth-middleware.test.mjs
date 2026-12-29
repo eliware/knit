@@ -7,7 +7,7 @@ function createReply() {
   return reply;
 }
 
-test("allows a valid bearer token or an allowed elid session", async () => {
+test("allows a valid bearer token or the configured elid session", async () => {
   const auth = createAuthMiddleware({ token: "secret", allowedSubject: "user-1" });
   const bearerReply = createReply();
   await expect(
@@ -45,9 +45,9 @@ test("allows a bearer token when no session exists", async () => {
   ).resolves.toBeUndefined();
 });
 
-test("uses defaults and allows a session when no subject restriction exists", async () => {
+test("rejects a session when no subject restriction exists", async () => {
   const auth = createAuthMiddleware();
   const reply = createReply();
   await auth({ headers: {}, session: { get: () => ({ subject: "any-subject" }) } }, reply);
-  expect(reply.send).not.toHaveBeenCalled();
+  expect(reply.code).toHaveBeenCalledWith(401);
 });

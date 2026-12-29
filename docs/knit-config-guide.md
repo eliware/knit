@@ -29,6 +29,7 @@
 | `KNIT_API_TOKEN`            | No            | None                                             | Allows bearer token access for API and CLI clients.                                                       |
 | `KNIT_API_URL`              | No            | `http://127.0.0.1:1100`                          | Selects the CLI API URL. Use HTTPS for remote URLs.                                                       |
 | `KNIT_ENV_PATH`             | No            | `/eliware/knit/.env`                             | Selects the environment file that the CLI reads.                                                          |
+| `KNIT_TRUST_PROXY`          | No            | `false`                                          | Set `true` only when a trusted proxy removes client-supplied forwarding headers.                          |
 | `ELID_ISSUER_URL`           | Yes           | None                                             | Sets the elid issuer URL. Use `https://auth.eliware.org`.                                                 |
 | `ELID_CLIENT_ID`            | Yes           | None                                             | Identifies the registered @eliware/knit client.                                                           |
 | `ELID_CLIENT_SECRET`        | Yes           | None                                             | Authenticates @eliware/knit with the elid issuer.                                                         |
@@ -68,6 +69,7 @@ ELID_REDIRECT_URI=https://knit.eliware.org/auth/callback
 # Optional: KNIT_API_TOKEN=replace-with-a-long-random-token
 # Optional: KNIT_API_URL=http://127.0.0.1:1100
 # Optional: KNIT_ENV_PATH=/eliware/knit/.env
+# Optional: KNIT_TRUST_PROXY=true
 # Optional: KNIT_LOG_RETENTION_DAYS=30
 # Optional: KNIT_MAX_RUN_OUTPUT_BYTES=67108864
 ```

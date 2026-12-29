@@ -12,7 +12,7 @@ function createAuthMiddleware({ token = process.env.KNIT_API_TOKEN || "", allowe
       crypto.timingSafeEqual(supplied, expected);
     if (bearerValid) return;
     const identity = request.session?.get("identity");
-    if (identity && (!allowedSubject || identity.subject === allowedSubject)) return;
+    if (identity && allowedSubject && identity.subject === allowedSubject) return;
     return reply.code(401).send({ error: "Authentication required" });
   };
 }
