@@ -2,14 +2,34 @@
 
 ## 27.0.0 — 2026-12-29
 
+### Breaking changes
+
+- Matching version tags run configured deployments and report results. For notices without SSH commands, use `deployments: []`.
+- If you configure tags, select `v` or `v*`. Workflows with both keys fail validation.
+- @eliware/knit ignores forwarded headers by default. Before you enable `KNIT_TRUST_PROXY`, follow the [proxy instructions](docs/knit-config-guide.md#environment-variables).
+
 ### Changed
 
-- Update @eliware/common, @eliware/discord, @eliware/elid-client, and @eliware/ssh-client to 27.0.0.
-- Update @eliware/test to 27.0.0.
-- Update js-yaml and webpack.
-- Make @eliware/knit return server errors when webhook processing fails.
-- Run configured deployments for matching version tags and report their results.
-- Update reader-facing names for eliware projects.
+- Check target access only for the selected action. Ignore unmatched tags after workflow validation.
+- Make both command entry points executable.
+- Update the eliware runtime packages and @eliware/test to 27.0.0.
+- Update inquirer, js-yaml, webpack, and webpack-cli.
+- Standardize project names in messages, translations, and documentation.
+- Clarify webhook results, deployment settings, and Discord behavior in the guides.
+- Separate startup errors, database helpers, and Discord embed limits into focused modules. Expand regression tests.
+
+### Fixed
+
+- Return HTTP 503 when run creation fails. Return HTTP 500 for other unexpected webhook errors after signature verification.
+- Record specialized event results in run history.
+- Apply pagination defaults to run queries.
+- Report sign-in errors without an authorization code. Reject browser sessions without a configured subject.
+- Limit omission messages to the remaining output bytes. Stop later deployments when a command result exceeds the cap despite `stopOnError: false`.
+- Prevent repeated shutdown signals from closing resources more than once.
+
+### Security
+
+- Redact SSH errors before storage and Discord errors before logging. Omit error names and codes from repository update logs.
 
 ## 25.0.0 — 2026-12-23
 
