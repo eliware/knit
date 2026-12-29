@@ -9,6 +9,6 @@ if (args[0] === "--help") {
   process.stderr.write("Unsupported argument. Run knit --help for usage.\n");
   process.exitCode = 2;
 } else {
-  const { default: mainModule } = await import("../src/backend/main.mjs");
-  mainModule.start();
+  const { default: start } = await import("../src/backend/startup.mjs");
+  start();
 }

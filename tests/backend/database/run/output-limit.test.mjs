@@ -1,4 +1,4 @@
-import configureStorageLimit from "../../../src/backend/database/configure-storage-limit.mjs";
+import configureStorageLimit from "../../../../src/backend/database/run/output-limit.mjs";
 
 test("uses the default per-run output limit", () => {
   expect(configureStorageLimit()).toBe(64 * 1024 * 1024);

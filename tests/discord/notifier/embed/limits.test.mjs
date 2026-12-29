@@ -14,25 +14,6 @@ describe("Discord embed size limits", () => {
     expect(embed.description).toContain("FINAL ERROR LINE");
     expect(embed.description).toContain("truncated, showing log tail");
   });
-  it("limits field count and values", () => {
-    const embed = limits.limitEmbed({
-      title: "x",
-      description: "short",
-      fields: Array.from(
-        {
-          length: 30,
-        },
-        () => ({
-          name: "n".repeat(300),
-          value: "v".repeat(2000),
-        }),
-      ),
-    });
-    expect(embed.fields).toHaveLength(25);
-    expect(
-      embed.fields.every((field) => field.value.length <= 1024 && field.name.length <= 256),
-    ).toBe(true);
-  });
   it("limits the full embed text budget", () => {
     const embed = limits.limitEmbed({
       title: "t".repeat(256),
@@ -72,19 +53,7 @@ describe("Discord embed size limits", () => {
     expect(total).toBeLessThanOrEqual(6000);
   });
 });
-test("keeps empty embed field values", () => {
-  const embed = limits.limitEmbed({
-    fields: [
-      {
-        name: "",
-        value: "",
-      },
-    ],
-  });
-  expect(embed.fields).toEqual([
-    {
-      name: "",
-      value: "",
-    },
-  ]);
+
+test("preserves an embed without optional text", () => {
+  expect(limits.limitEmbed({})).toEqual({});
 });

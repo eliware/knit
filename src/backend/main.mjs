@@ -102,12 +102,5 @@ async function main({
   }
 }
 
-function start(runtime) {
-  return main(runtime).catch((error) => {
-    log.error("@eliware/knit could not start", { code: error?.code, message: error?.message });
-    process.exit(1);
-  });
-}
-
 export default main;
-Object.assign(main, { main, start });
+Object.assign(main, { main });

@@ -1,9 +1,8 @@
 import textLimit from "../text-limit.mjs";
-const DISCORD_EMBED_TOTAL_LIMIT = 6000;
 function textLength(value) {
   return typeof value === "string" ? value.length : 0;
 }
-function limitEmbedBudget(embed) {
+function limitEmbedBudget(embed, totalLimit) {
   const textSize = () =>
     textLength(embed.title) +
     textLength(embed.description) +
@@ -15,7 +14,7 @@ function limitEmbedBudget(embed) {
     );
   const reduceText = (get, set) => {
     const value = get();
-    const excess = textSize() - DISCORD_EMBED_TOTAL_LIMIT;
+    const excess = textSize() - totalLimit;
     if (excess > 0 && typeof value === "string")
       set(textLimit(value, Math.max(0, value.length - excess)));
   };

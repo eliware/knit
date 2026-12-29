@@ -1,14 +1,11 @@
 import createRunQueries from "./queries.mjs";
 import appendStep from "../append-step.mjs";
-import configureStorageLimit from "../configure-storage-limit.mjs";
-
-function mysqlTimestamp(value) {
-  return new Date(value).toISOString().replace("T", " ").replace("Z", "");
-}
+import configureStorageLimit from "./output-limit.mjs";
+import mysqlTimestamp from "./timestamp.mjs";
 
 function createRunStore(
   pool,
-  { createId, now = () => new Date().toISOString(), maxOutputBytes = configureStorageLimit() } = {},
+  { createId, now = () => new Date().toISOString(), maxOutputBytes } = {},
 ) {
   maxOutputBytes = configureStorageLimit(maxOutputBytes);
   const timestamp = () => mysqlTimestamp(now());
@@ -99,4 +96,4 @@ function createRunStore(
 }
 
 export default createRunStore;
-Object.assign(createRunStore, { createRunStore, mysqlTimestamp });
+Object.assign(createRunStore, { createRunStore });

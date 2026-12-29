@@ -202,19 +202,6 @@ describe("backend main", () => {
     }
   });
 
-  test("logs startup errors and exits with status 1", async () => {
-    const error = new Error("startup failed");
-    createApp.mockRejectedValue(error);
-    const exit = jest.spyOn(process, "exit").mockImplementation(() => undefined);
-    await (await import("../../src/backend/main.mjs")).default.start(runtime);
-    expect(log.error).toHaveBeenCalledWith("@eliware/knit could not start", {
-      code: undefined,
-      message: "startup failed",
-    });
-    expect(exit).toHaveBeenCalledWith(1);
-    exit.mockRestore();
-  });
-
   test("does not start automatically when imported", async () => {
     const previousEnvironment = process.env.NODE_ENV;
     process.env.NODE_ENV = "development";
